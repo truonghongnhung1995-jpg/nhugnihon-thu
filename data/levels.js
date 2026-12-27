@@ -7,7 +7,7 @@ JP.data.levels = [
     areas: {plaza: "Hẹn bạn, rủ rê, từ chối khéo", maingoi: "Thuê nhà, đổ rác đúng ngày, sửa đồ hỏng", huongvi: "Đặt bàn, dị ứng món ăn, đổi trả hàng", ga: "Lỡ tàu, quên đồ, mua vé tháng", congso: "Phỏng vấn làm thêm, xin nghỉ", thaoduoc: "Kể triệu chứng, đặt lịch khám", thapchu: "Đọc thông báo ngắn, làm thẻ thư viện", doiden: "Chuẩn bị lễ hội, tục lệ năm mới"}},
   {id: "N3", status: "open", support: {romaji: "off", vi: "tap", hint: true}, talk: "Tốc độ gần tự nhiên, có nói tắt và lảng tránh.",
     areas: {plaza: "Hoạt động tình nguyện", maingoi: "Phàn nàn hàng xóm một cách lịch sự", huongvi: "Phục vụ khách khó tính", ga: "Đổi lịch trình vì bão", congso: "Họp nhóm, nhận việc qua điện thoại", thaoduoc: "Bảo hiểm và giấy tờ viện", thapchu: "Đọc báo có furigana", doiden: "Chuyện cổ và di tích"}},
-  {id: "N2", status: "planned", support: {romaji: "off", vi: "ask", hint: false}, talk: "Tốc độ tự nhiên, kính ngữ trong công việc.",
+  {id: "N2", status: "open", support: {romaji: "off", vi: "ask", hint: false}, talk: "Tốc độ tự nhiên, kính ngữ trong công việc.",
     areas: {congso: "Thư công việc, thương lượng", thapchu: "Bài xã luận, so sánh ý kiến", plaza: "Tranh luận việc của thị trấn"}},
   {id: "N1", status: "planned", support: {romaji: "off", vi: "ask", hint: false}, talk: "Ẩn ý, thành ngữ, phương ngữ nhẹ của cư dân.",
     areas: {thapchu: "Văn chương và phê bình", doiden: "Lịch sử, tư tưởng", congso: "Thuyết trình, đàm phán"}}
