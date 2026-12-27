@@ -15,7 +15,7 @@ window.W3Rooms = (T, CH, K) => {
   const prim = D => { const b = D.b, G = D.glow; return {
     at: (x, y, z, rx, ry, rz, k, fn) => { const q = [b.base, G.base, D.sg.base], m = b.base.clone().multiply(mx(x, y, z, rx, ry, rz, k, k, k)); b.base = G.base = D.sg.base = m; try { fn(); } finally { [b.base, G.base, D.sg.base] = q; } },
     b: (c, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0, r) => { const m = Math.min(w, h, d); return m < .018 ? bx(b, c, x, y, z, w, h, d, rx, ry, rz) : b.add(rbox(w, h, d, r || Math.min(.028, m * .24)), c, mx(x, y, z, rx, ry, rz)); },
-    c: (...a) => cy(b, ...a), s: (...a) => sp(b, ...a), g: (...a) => bx(G, ...a), gs: (...a) => sp(G, ...a),
+    c: (...a) => { if (a.length > 10) a.splice(9, 1); return cy(b, ...a); }, s: (...a) => sp(b, ...a), g: (...a) => bx(G, ...a), gs: (...a) => sp(G, ...a),
     cone: (c, x, y, z, r, h, sg = 14, rx = 0, rz = 0) => b.add(new T.ConeGeometry(r, h, sg), c, mx(x, y, z, rx, 0, rz)),
     t: (c, x, y, z, r, r2, rx = 0, ry = 0, arc = 6.2832, rz = 0) => b.add(new T.TorusGeometry(r, r2, 8, 24, arc), c, mx(x, y, z, rx, ry, rz)),
     l: (c, L, x = 0, y = 0, z = 0, rx = 0, rz = 0, n = 22) => b.add(new T.LatheGeometry(L.map(p => new T.Vector2(p[0], p[1])), n), c, mx(x, y, z, rx, 0, rz)),
@@ -137,7 +137,7 @@ window.W3Rooms = (T, CH, K) => {
   if (window.W3Items) W3Items(def); /* mẫu dựng kỹ, thay mẫu cũ cùng tên */
   /* phần 2, 3: chỉ thêm từ chưa có mẫu, không đè mẫu đã có */
   const more = (n, f, big) => { const L = n.split(" ").filter(x => x && !M[x]); if (f && L.length) def(L.join(" "), f, big); };
-  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more);
+  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more); if (window.W3Items4) W3Items4(more);
 
   /* ----- Khung cảnh theo loại nơi ----- */
   const KIND = {home: "kazoku apato kagu ocha hotel onsen kimono shodo kosodate", kitchen: "daidoko", bath: "ofuro", shop: "yubin yaoya panya sakana okashi niku super bunbogu honya kusuri miyage furuhon kampo obento", eat: "ramen resto", office: "kaisha ginko yotei kuko kippu jikoku yubinkyoku shinbun rekishi clinic karada", class: "kyoshitsu kaiwa toshokan ongaku", shrine: "jinja"}, kindOf = id => Object.keys(KIND).find(k => KIND[k].split(" ").includes(id)) || "shop";

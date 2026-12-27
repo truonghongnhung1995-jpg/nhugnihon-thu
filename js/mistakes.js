@@ -115,7 +115,7 @@ JP.mistakes = (() => {
       <div class="mk-top"><b class="mk-name jp" lang="ja">${u.esc(label(x))}</b><span class="badge${x.status === "fixed" ? " ok" : x.status === "open" ? " verify" : ""}">${STATUS.find(s => s[0] === x.status)[1]}</span>${x.again && x.status === "open" ? `<span class="badge verify">Tái xuất hiện</span>` : ""}</div>
       <p class="small">${line}</p>
       <p class="muted small">${u.esc([x.group === "other" ? "" : GROUPS[x.group], skill, sourceName(x.src), "sai " + x.count + " lần", new Date(x.t).toLocaleDateString("vi-VN")].filter(Boolean).join(" · "))}</p>
-      ${m && (m.ask || m.why) ? `<details><summary class="small">Câu hỏi và giải thích</summary><p class="small">${u.esc(m.ask)}</p>${m.why ? `<p class="small">${u.esc(m.why)}</p>` : ""}</details>` : ""}
+      ${m && (m.ask || m.why) ? `<details><summary class="small">Câu hỏi và giải thích</summary><p class="small">${u.ruby(m.ask)}</p>${m.why ? `<p class="small">${u.esc(m.why)}</p>` : ""}</details>` : ""}
       <div class="row wrap">${JP.gen.forMistake(x) ? `<button class="btn small" data-do="one">Luyện lại</button>` : `<span class="muted small">Luyện lại trong ${x.src.startsWith("game:") ? "trò chơi" : "bài học"} đã sai.</span>`}
       <button class="btn small ghost" data-do="${x.status === "hidden" ? "show" : "hide"}">${x.status === "hidden" ? "Hiện lại" : "Ẩn"}</button></div></article>`;
   }

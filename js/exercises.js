@@ -389,7 +389,7 @@ JP.quiz = (() => {
     /* Một chú heo nhỏ ở góc: tư thế theo dạng câu khi chưa trả lời, đổi theo kết quả sau khi trả lời */
     function qPig(q, pose) { return JP.mascot.svg(pose || (q.listenOnly ? "listen" : q.kind === "write" ? "write" : "think"), {size: 56, still: true}); }
     function promptHTML(q) {
-      let h = (q.section ? `<p class="eyebrow">${u.esc(q.section)}</p>` : "") + `<p class="q-ask">${u.esc(q.ask)}</p>`;
+      let h = (q.section ? `<p class="eyebrow">${u.esc(q.section)}</p>` : "") + `<p class="q-ask">${u.ruby(q.ask)}</p>`;
       if (q.listenOnly) h += `<button class="speak big" data-say aria-label="Nghe lại">${SPK}</button>`;
       if (q.img) h += `<img class="q-img" src="${u.esc(q.img)}" alt="Hình cần đoán" width="120" height="120">`;
       if (q.big) { const n = [...u.plain(q.big)].length; h += `<div class="q-big jp${n > 6 ? " xlong" : n > 3 ? " long" : ""}" lang="ja">${u.ruby(q.big)}</div>`; }
@@ -523,7 +523,7 @@ JP.quiz = (() => {
       <p class="eyebrow">Kết quả${res.stopped ? " (đã dừng giữa chừng)" : ""}</p>
       <div class="score num">${res.score}/${res.total}<small>${p}%</small></div>${passTxt}
       ${res.total ? `<div class="result-chips"><span class="badge ok">Đúng ${res.score} câu</span>${res.total - res.score ? `<span class="badge verify">Cần ôn ${res.total - res.score} câu</span>` : ""}</div>` : ""}
-      ${res.wrong.length ? `<h3>Câu cần xem lại</h3><ul class="wrong-list">${res.wrong.map(q => `<li><b>${u.esc(q.ask)}</b> <span class="jp">${u.ruby(q.big || q.bigLatin || q.bigVi || q.target || q.sentence || "")}</span> <span class="muted">→ ${u.ruby(answerText(q))}</span></li>`).join("")}</ul><p class="muted small">Các mục sai đã được đưa vào danh sách ôn tập sớm.</p>` : (res.total ? `<p>Không có câu sai.</p>` : "")}
+      ${res.wrong.length ? `<h3>Câu cần xem lại</h3><ul class="wrong-list">${res.wrong.map(q => `<li><b>${u.ruby(q.ask)}</b> <span class="jp">${u.ruby(q.big || q.bigLatin || q.bigVi || q.target || q.sentence || "")}</span> <span class="muted">→ ${u.ruby(answerText(q))}</span></li>`).join("")}</ul><p class="muted small">Các mục sai đã được đưa vào danh sách ôn tập sớm.</p>` : (res.total ? `<p>Không có câu sai.</p>` : "")}
       <div class="row center">${opts.again ? `<button class="btn" id="rAgain">Làm lại</button>` : ""}<button class="btn primary" id="rBack">${u.esc(opts.backLabel || "Xong")}</button></div></div>`;
     const chip = document.getElementById("voiceChip"); if (chip) chip.hidden = true; /* không che chú heo ở màn kết quả */
     const a = u.$("#rAgain", root); if (a) a.onclick = opts.again;

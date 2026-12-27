@@ -254,7 +254,7 @@
     const prompt = listen ? `<button class="speak big" id="gSay" aria-label="Nghe lại">${JP.ICON_SPK}</button>` : q.sentence ? `<span class="q-sentence jp" lang="ja">${u.ruby(q.sentence)}</span>${q.aid ? `<span class="muted small g-aid">Romaji: ${u.esc(q.aid)}</span>` : ""}${q.vi ? `<span class="muted g-vi">${u.esc(q.vi)}</span>` : ""}` : q.vi && !q.show ? `<span class="q-vi">${u.esc(q.vi)}</span>` : `<span class="${q.long ? "q-sentence" : "q-big"} jp" lang="ja">${u.esc(q.show || "")}</span>`;
     const secs = q.limit ? Math.max(6, q.limit - st.level - Math.floor(st.streak / 3)) : Math.max(5, 14 - st.level * 2 - Math.floor(st.streak / 3)) + (q.type === "ro" ? 0 : 5);
     const falling = challenge && (st.game === "rain" || !!q.limit);
-    card.innerHTML = `<div class="g-askrow"><p class="q-ask">${u.esc(q.ask)}</p><span class="g-pig" id="gPig">${JP.mascot.svg(listen ? "listen" : "think", {size: 48, still: true})}</span></div>
+    card.innerHTML = `<div class="g-askrow"><p class="q-ask">${u.ruby(q.ask)}</p><span class="g-pig" id="gPig">${JP.mascot.svg(listen ? "listen" : "think", {size: 48, still: true})}</span></div>
       <div class="sky${falling ? " falling" : ""}${st.game === "rain" && !q.sentence ? "" : " flat"}"><div class="drop"${falling ? ` style="animation-duration:${secs}s"` : ""}>${prompt}</div></div>
       ${q.type === "choice" ? `<div class="opts${q.opts.some(o => o.length > 10) ? " one" : ""}">${q.opts.map((o, j) => `<button class="opt jp" data-j="${j}">${u.esc(o)}</button>`).join("")}</div>
           <div class="row center">${listen && !challenge ? `<button class="btn ghost small" id="gSlow">Nghe chậm hơn</button>` : ""}<button class="btn ghost small" id="gSkip">Chưa biết</button></div>`

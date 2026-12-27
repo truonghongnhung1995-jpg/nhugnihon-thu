@@ -15,7 +15,7 @@ JP.topics = (() => {
 
   /* Phân loại từ trong giáo trình. JLPT không công bố danh sách chính thức: "cốt lõi" dựa trên bài học của app và danh sách N5 tham khảo. */
   const CLASS = {core: "Cốt lõi (trong bài của cấp)", topic: "Cốt lõi N5 (học theo chủ đề)", support: "Bổ trợ (học chữ, từ ngoài cấp)", beyond: "Vượt trình độ"};
-  const classify = w => /^n[1-4]$/.test(w.set) ? "core" : w.level === "N4" ? "beyond" : w.level !== "N5" ? "support" : inLesson.has(w.id) ? "core" : "topic";
+  const classify = w => /^n[1-4]$/.test(w.set) ? "core" : /^N[1-4]$/.test(w.level) ? "beyond" : w.level !== "N5" ? "support" : inLesson.has(w.id) ? "core" : "topic";
 
   /* Phiên bản nội dung: FNV-1a trên các trường hiển thị */
   function rev(item) {

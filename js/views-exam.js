@@ -119,7 +119,7 @@ JP.exam = (() => {
       <p class="muted small">${nameOf(o.set)} · ${qs.length} câu · ${PARTS[p][1]} phút. Hết giờ app tự nộp phần này.${p === 2 ? " Mỗi đoạn chỉ nghe được một lần." : ""}</p>
       ${p === 2 && !voice.ok ? `<div class="callout warn"><p>${u.esc(voice.reason)} Không thể thi phần nghe trên máy này.</p><button class="btn" id="exSkip">Bỏ qua phần nghe và xem kết quả</button></div>` : ""}
       ${qs.map((q, i) => { const head = q.passage && q.passage !== lastPassage ? `<section class="card"><p class="sk-text jp" lang="ja">${u.ruby(q.passage).replace(/\n/g, "<br>")}</p></section>` : ""; if (q.passage) lastPassage = q.passage;
-        return `${head}<fieldset class="card ex-q" data-i="${i}"><legend class="sr-only">Câu ${i + 1}</legend><p><b>${i + 1}.</b> ${u.esc(q.ask)}</p>
+        return `${head}<fieldset class="card ex-q" data-i="${i}"><legend class="sr-only">Câu ${i + 1}</legend><p><b>${i + 1}.</b> ${u.ruby(q.ask)}</p>
           ${q.big ? `<p class="q-sentence jp" lang="ja">${u.ruby(q.big)}</p>` : ""}${q.sentence ? `<p class="q-sentence jp" lang="ja">${u.ruby(q.sentence)}</p>` : ""}${q.bigVi ? `<p class="q-vi">${u.esc(q.bigVi)}</p>` : ""}
           ${q.say ? `<button class="btn small" data-play="${i}" ${o.played[i] || !voice.ok ? "disabled" : ""}>${JP.ICON_SPK} ${o.played[i] ? "Đã nghe" : "Nghe (1 lần)"}</button>` : ""}
           <div class="opts">${q.opts.map(x => `<button class="opt jp" data-v="${u.esc(x.val)}" aria-pressed="${o.answers[p][i] === x.val}">${u.ruby(x.label)}</button>`).join("")}</div></fieldset>`; }).join("")}
