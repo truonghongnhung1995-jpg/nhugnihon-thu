@@ -73,3 +73,10 @@ button,a.b{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14p
 
 #mBox{position:absolute;left:10px;top:150px;padding:7px 12px;min-height:44px;font-size:13px;font-weight:700;color:var(--ac2);cursor:pointer}.inroom #mBox,.talking #mBox,.pano #mBox,.mapon #mBox,#ui:has(.pan) #mBox{display:none}@media(max-height:460px){#mBox{display:none}}
 #tmap .tb [data-out]{position:absolute;right:0;top:calc(100% + 7px);width:auto;padding:0 14px;font-size:15px;font-weight:800;white-space:nowrap}
+
+#dpad{position:absolute;pointer-events:none;z-index:1}#dpad[hidden]{display:none}#dpad button{position:absolute;width:46px;height:46px;min-height:46px;padding:0;border-radius:14px;background:#fffdf6e6;color:var(--ac2);border:1px solid #0001;box-shadow:0 2px 8px #0002;pointer-events:auto;touch-action:none;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#dpad button.on{background:var(--ac2);color:#fff}#dpad svg{width:22px;height:22px;fill:currentColor}
+#dpad .d svg{transform:rotate(180deg)}#dpad .l svg{transform:rotate(-90deg)}#dpad .r svg{transform:rotate(90deg)}
+.talking #dpad,.pano #dpad,.mapon #dpad,#ui:has(.pan) #dpad{display:none!important}.inroom #dpad .c{display:none}
+#dpad{right:max(8px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:162px;height:162px}#dpad button{width:52px;height:52px;min-height:52px}#dpad .u{left:55px;top:0}#dpad .d{left:55px;bottom:0}#dpad .l{left:0;top:55px}#dpad .r{right:0;top:55px}#dpad .c{left:59px;top:59px;border-radius:50%;width:44px;height:44px;min-height:44px}
+#act.act{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 174px);right:max(12px,env(safe-area-inset-right))}
+@media(max-height:430px){#dpad{transform:scale(.88);transform-origin:right bottom}#act.act{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 152px)}}

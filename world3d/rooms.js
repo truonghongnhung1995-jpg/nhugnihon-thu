@@ -4,6 +4,27 @@ window.W3Rooms = (T, CH, K) => {
   const {begin, finish, bx, cy, sp, mx, col, shoji, lattice, lantern, noren, pot, shelf, pick, paving} = K, PER = 10;
   /* Nơi vốn ở ngoài trời thì không có phòng */
   const OUT = new Set("plaza.info plaza.cam plaza.hana plaza.sora ga.bus thaoduoc.undo thapchu.sekihi thapchu.kanban doiden.matsuri doiden.iro doiden.doubutsu".split(" "));
+  /* ----- Bộ khối dựng hình. Hộp luôn bo cạnh; có thêm khối tiện tròn (l), khối cắt theo hình (x), ống cong (u), chữ (w) để vật ra đúng dáng thật ----- */
+  const rbox = (w, h, d, r) => { r = Math.min(r, w * .49, h * .49, d * .49); const a = w / 2 - r, c = h / 2 - r, e = d / 2 - r, k = r * .7071, P = [], I = [];
+    /* mỗi mặt một ô phẳng, mỗi cạnh một dải vát, mỗi góc một tam giác */
+    const T3 = (A, B, C) => { const q = P.length / 3; P.push(...A, ...B, ...C); const nx = (B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), ny = (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]), nz = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]); nx * (A[0] + B[0] + C[0]) + ny * (A[1] + B[1] + C[1]) + nz * (A[2] + B[2] + C[2]) < 0 ? I.push(q, q + 2, q + 1) : I.push(q, q + 1, q + 2); }, Q4 = (A, B, C, D) => { T3(A, B, C); T3(A, C, D); };
+    const X = w / 2, Y = h / 2, Z = d / 2; for (const s of [-1, 1]) { Q4([s * X, -c, -e], [s * X, c, -e], [s * X, c, e], [s * X, -c, e]); Q4([-a, s * Y, -e], [a, s * Y, -e], [a, s * Y, e], [-a, s * Y, e]); Q4([-a, -c, s * Z], [a, -c, s * Z], [a, c, s * Z], [-a, c, s * Z]);
+      for (const t of [-1, 1]) { Q4([s * X, t * c, -e], [s * a, t * Y, -e], [s * a, t * Y, e], [s * X, t * c, e]); Q4([s * X, -c, t * e], [s * X, c, t * e], [s * a, c, t * Z], [s * a, -c, t * Z]); Q4([-a, s * Y, t * e], [a, s * Y, t * e], [a, s * c, t * Z], [-a, s * c, t * Z]); for (const q of [-1, 1]) T3([s * X, t * c, q * e], [s * a, t * Y, q * e], [s * a, t * c, q * Z]); } }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+  const shp = L => { const s = new T.Shape(); L.forEach((p, i) => i ? p.length === 4 ? s.quadraticCurveTo(p[0], p[1], p[2], p[3]) : s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); s.closePath(); return s; };
+  const prim = D => { const b = D.b, G = D.glow; return {
+    at: (x, y, z, rx, ry, rz, k, fn) => { const q = [b.base, G.base, D.sg.base], m = b.base.clone().multiply(mx(x, y, z, rx, ry, rz, k, k, k)); b.base = G.base = D.sg.base = m; try { fn(); } finally { [b.base, G.base, D.sg.base] = q; } },
+    b: (c, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0, r) => { const m = Math.min(w, h, d); return m < .018 ? bx(b, c, x, y, z, w, h, d, rx, ry, rz) : b.add(rbox(w, h, d, r || Math.min(.028, m * .24)), c, mx(x, y, z, rx, ry, rz)); },
+    c: (...a) => cy(b, ...a), s: (...a) => sp(b, ...a), g: (...a) => bx(G, ...a), gs: (...a) => sp(G, ...a),
+    cone: (c, x, y, z, r, h, sg = 14, rx = 0, rz = 0) => b.add(new T.ConeGeometry(r, h, sg), c, mx(x, y, z, rx, 0, rz)),
+    t: (c, x, y, z, r, r2, rx = 0, ry = 0, arc = 6.2832, rz = 0) => b.add(new T.TorusGeometry(r, r2, 8, 24, arc), c, mx(x, y, z, rx, ry, rz)),
+    l: (c, L, x = 0, y = 0, z = 0, rx = 0, rz = 0, n = 22) => b.add(new T.LatheGeometry(L.map(p => new T.Vector2(p[0], p[1])), n), c, mx(x, y, z, rx, 0, rz)),
+    x: (c, L, d, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, bv = .012) => { const g = new T.ExtrudeGeometry(shp(L), {depth: Math.max(.004, d - bv * 2), bevelEnabled: bv > 0, bevelSize: bv, bevelThickness: bv, bevelSegments: 1, curveSegments: 6}); g.translate(0, 0, -Math.max(.004, d - bv * 2) / 2); return b.add(g, c, mx(x, y, z, rx, ry, rz)); },
+    u: (c, L, r, x = 0, y = 0, z = 0) => b.add(new T.TubeGeometry(new T.CatmullRomCurve3(L.map(p => new T.Vector3(...p))), Math.max(6, L.length * 4), r, 7), c, mx(x, y, z)),
+    w: (t, w, h, x, y, z, o = {}, rx = 0, ry = 0, rz = 0) => D.sg.text(t, w, h, mx(x, y, z, rx, ry, rz), o)}; };
+  /* Đặt một mẫu vào cảnh (dùng cho kệ ngoài phố và ảnh kiểm tra) */
+  const item = (D, n, x, y, z, k = 1, ry = 0) => { const f = M[n]; if (!f) return false; const m0 = D.b.base, m = m0.clone().multiply(mx(x, y, z, 0, ry, 0, k, k, k)); D.b.base = D.glow.base = D.sg.base = m; f(prim(D)); D.b.base = D.glow.base = D.sg.base = m0; return true; };
+  const one = L => { const D = begin({id: "room", seed: 7}); L.forEach(([n, x, y, z, k, ry]) => item(D, n, x, y, z, k, ry)); D.sp = [6, 11, 9]; return finish(D, "medium", 1); };
   /* ----- Mẫu đồ vật. Gốc ở đáy; b = hộp, c = trụ, s = cầu, g = phát sáng ----- */
   const M = {}, def = (names, f, big) => f && names.split(" ").forEach(n => M[n] = Object.assign((...a) => f(...a), {big: !!big}));
   const legs = (o, k, w, d, h, r = .03) => { for (const x of [-1, 1]) for (const z of [-1, 1]) o.c(k, x * w, h / 2, z * d, r, r, h, 8); };
@@ -113,6 +134,8 @@ window.W3Rooms = (T, CH, K) => {
   def("かれ だんせい ごしゅじん", doll("#5b7fb8", BK, 1.05, 0)); def("かのじょ じょせい かない おじょうさん", doll("#e08098", BR, 1, 1)); def("かれら", group(["#5b7fb8", BK, .9, 0, -.18], ["#e08098", BR, .86, 1, .18])); def("おや", group(["#5b7fb8", BK, 1, 0, -.18], ["#e08098", BR, .95, 1, .18])); def("あかちゃん あかんぼう", doll("#fff3d8", BR, .6, 0)); def("こうこうせい だいがくせい せんぱい", doll("#55668f", BR, .95, 0)); def("こどもたち", group(["#f7a83c", BR, .66, 0, -.2], ["#e08098", BK, .62, 1, .02], ["#5fae7a", BR, .7, 0, .22]));
   def("かんごし", o => { doll("#ffffff", BR, .98, 1)(o); o.b("#ffffff", 0, .74, .02, .16, .07, .08); o.b("#e2443c", 0, .74, .065, .05, .02, .01); }); def("はいしゃ", o => { doll("#dff0f4", BK, 1.02, 0)(o); o.s("#ffffff", .32, .14, .08, .09, .11, .07); }); def("うんてんしゅ", o => { doll("#3f4c70", BK, 1.02, 0)(o); o.c("#3f4c70", 0, .73, .02, .16, .16, .07, 20); }); def("ぶちょう かちょう こうちょう こうむいん", o => { doll("#46528f", GY, 1.04, 0)(o); o.b("#d8483c", 0, .32, .17, .04, .14, .02); }); def("アナウンサー", o => { doll("#5fae7a", BK, 1, 1)(o); o.c("#3a3440", .2, .36, .16, .025, .02, .16, 8); o.s("#8a94a4", .2, .46, .16, .04); }); def("どろぼう すり", o => { doll("#4a4350", "#4a4350", 1, 0)(o); o.s("#fff3d8", .3, .2, .05, .13, .15, .12); }); def("おきゃくさま", doll("#b98ad8", BR, 1.02, 1));
 
+  if (window.W3Items) W3Items(def); /* mẫu dựng kỹ, thay mẫu cũ cùng tên */
+
   /* ----- Khung cảnh theo loại nơi ----- */
   const KIND = {home: "kazoku apato kagu ocha hotel onsen kimono shodo kosodate", kitchen: "daidoko", bath: "ofuro", shop: "yubin yaoya panya sakana okashi niku super bunbogu honya kusuri miyage furuhon kampo obento", eat: "ramen resto", office: "kaisha ginko yotei kuko kippu jikoku yubinkyoku shinbun rekishi clinic karada", class: "kyoshitsu kaiwa toshokan ongaku", shrine: "jinja"}, kindOf = id => Object.keys(KIND).find(k => KIND[k].split(" ").includes(id)) || "shop";
   const PAL = {maingoi: ["#fbe9d2", "#d8783f", "#b0673c"], huongvi: ["#fff0d8", "#d8483c", "#c07a3e"], ga: ["#f1eafb", "#8f74cc", "#a58ac4"], congso: ["#eaf3fb", "#4f7fc4", "#8a9ab8"], thaoduoc: ["#eef7e6", "#4f9a6c", "#8a9a5c"], thapchu: ["#f3ead9", "#46528f", "#7a5a6a"], doiden: ["#fdeedb", "#c8483a", "#8a5a3c"]};
@@ -154,7 +177,7 @@ window.W3Rooms = (T, CH, K) => {
     /* đồ vật học từ: 5 chỗ mỗi bên tường, quay mặt vào lối đi */
     ws.forEach((w, i) => { const s = i % 2 ? 1 : -1, z = -3.45 + (i >> 1) * 1.62, x = s * (HW - .72), ry = -s * Math.PI / 2, f = M[w.m === undefined ? w.r : w.m], big = f && f.big, y = big ? 0 : .72; D.at(x, z, ry);
       if (!big) { bx(b, wood, 0, .34, 0, 1.06, .68, .74); bx(b, "#fff3e0", 0, .7, 0, 1.12, .05, .8); }
-      if (f) { const k = big ? .98 : 1.18, m = D.b.base.clone().multiply(mx(0, y, big ? -.12 : -.02, 0, 0, 0, k, k, k)); D.b.base = m; D.glow.base = m; const o = {b: (...a) => bx(b, ...a), c: (...a) => cy(b, ...a), s: (...a) => sp(b, ...a), g: (...a) => bx(D.glow, ...a), gs: (...a) => sp(D.glow, ...a), cone: (c, X, Y, Z, r, h, sg = 14, rx = 0, rz = 0) => b.add(new T.ConeGeometry(r, h, sg), c, mx(X, Y, Z, rx, 0, rz)), t: (c, X, Y, Z, r, r2) => b.add(new T.TorusGeometry(r, r2, 8, 24), c, mx(X, Y, Z))}; f(o); D.at(x, z, ry); }
+      if (f) { const k = big ? .98 : 1.18, m = D.b.base.clone().multiply(mx(0, y, big ? -.12 : -.02, 0, 0, 0, k, k, k)); D.b.base = m; D.glow.base = m; D.sg.base = m; const o = prim(D); f(o); D.at(x, z, ry); }
       else { const im = imgs[w.id]; bx(b, wood, 0, 1.24, -.06, .98, 1.02, .06, -.1); D.sg.put((g, W, H) => { g.fillStyle = "#fffaf0"; g.fillRect(0, 0, W, H); g.fillStyle = acc; g.fillRect(0, 0, W, 8); if (im) g.drawImage(im, W * .22, H * .1, W * .56, W * .56); g.fillStyle = "#4a3340"; g.textAlign = "center"; g.textBaseline = "middle"; const t = w.r, F = z1 => `900 ${z1}px "Hiragino Maru Gothic ProN","Yu Gothic UI","Noto Sans CJK JP","Noto Sans JP",sans-serif`; let z1 = im ? 34 : 54; g.font = F(z1); const mw = g.measureText(t).width; if (mw > W * .86) { z1 *= W * .86 / mw; g.font = F(z1); } if (w.t && !im) { /* cấp trên N5: chữ Hán lớn, cách đọc nhỏ ở dưới */ let z2 = 62; g.font = F(z2); const m2 = g.measureText(w.t).width; if (m2 > W * .86) g.font = F(z2 *= W * .86 / m2); g.fillText(w.t, W / 2, H * .43); g.fillStyle = acc; g.font = F(Math.min(26, z1 * .62)); g.fillText(t, W / 2, H * .8); } else g.fillText(t, W / 2, im ? H * .83 : H / 2); }, 180, 186, mx(0, 1.24, -.02, -.1, 0, 0, .9, .93, 1)); }
       /* bảng tên */
       const L = Math.min(1.04, .2 * [...w.r].length + .24); if (f) { bx(b, "#5f4840", 0, big ? .16 : .5, big ? .62 : .385, L + .06, .3, .03, big ? -.35 : 0); D.sg.text(w.r, L, .25, mx(0, big ? .165 : .5, big ? .645 : .405, big ? -.35 : 0), {bg: "#fffaf0", fg: "#4a3340"}); }
@@ -166,5 +189,5 @@ window.W3Rooms = (T, CH, K) => {
     D.sp = [6, 11, 9]; return finish(D, q, 1);
   }
   const floors = p => Math.max(1, (p.lvs || [["N5", p.w]]).reduce((n, [, L]) => n + Math.ceil(L.length / PER), 0));
-  return {build, floors, PER, has: p => !!p && !!p.w && !OUT.has(p.id), model: r => !!M[r], count: Object.keys(M).length};
+  return {build, floors, item, one, big: n => !!(M[n] && M[n].big), names: () => Object.keys(M), PER, has: p => !!p && !!p.w && !OUT.has(p.id), model: r => !!M[r], count: Object.keys(M).length};
 };

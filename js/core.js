@@ -1,7 +1,7 @@
 /* Lõi ứng dụng: không gian tên, tiện ích, mạng, giọng nói. Không phụ thuộc thư viện ngoài. */
 window.JP = window.JP || {};
 JP.data = JP.data || {};
-JP.VERSION = "3.1.0-n4.1.3";
+JP.VERSION = "3.2.0-n4.1.4";
 
 /* ---------- Tiện ích ---------- */
 JP.u = (() => {

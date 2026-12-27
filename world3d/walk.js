@@ -18,5 +18,13 @@ window.W3Walk = (() => {
     /* kéo thẳng đường gấp khúc */
     const O = []; let x = sx, z = sz, i = 0; while (i < P.length) { let j = Math.min(P.length - 1, i + 40); while (j > i && !clear(B, x, z, P[j][0], P[j][1])) j--; O.push(P[j]); [x, z] = P[j]; i = j + 1; } return O;
   }
-  return {find, clear};
+  /* Nhìn xuyên: bỏ các điểm ảnh nằm giữa máy quay và nhân vật, trong một vùng tròn quanh nhân vật, viền thưa dần. Không đụng mặt đất. */
+  const U = {seeC: {value: null}, seeF: {value: null}, seeP: {value: null}, seeQ: {value: null}};
+  function see(m) {
+    m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSee;").replace("#include <project_vertex>", "#include <project_vertex>\nvec4 seeW=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nseeW=instanceMatrix*seeW;\n#endif\nvSee=(modelMatrix*seeW).xyz;");
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vSee;uniform vec3 seeC,seeF;uniform vec4 seeP;uniform vec2 seeQ;").replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif(seeP.w>0.){float sd=dot(vSee-seeC,seeF);if(sd<seeP.z-.55&&vSee.y>seeQ.y+.35){vec2 sq=(gl_FragCoord.xy-seeP.xy)/seeP.w;sq.y*=.72;float sr=length(sq);if(sr<1.){float sh=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(sh>smoothstep(.62,1.,sr)*.98)discard;}}}"); };
+    m.customProgramCacheKey = () => "see"; return m;
+  }
+  function seeInit(T) { U.seeC.value = new T.Vector3(); U.seeF.value = new T.Vector3(); U.seeP.value = new T.Vector4(); U.seeQ.value = new T.Vector2(); }
+  return {find, clear, see, seeInit, U};
 })();

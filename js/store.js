@@ -382,6 +382,14 @@ JP.S = (() => {
       t.oncomplete = resolve; t.onerror = t.onabort = () => reject(t.error);
     });
   };
+  /* Gộp từ tệp: điền thêm phần máy này còn trống (tên, bộ sưu tập, xu quán cà phê); không đổi thứ người học đã tự chỉnh ở đây */
+  S.fillFrom = o => {
+    const from = (o.kv && o.kv.settings) || {}, to = S.settings;
+    Object.entries(from).forEach(([k, v]) => { if (k !== "mode" && (to[k] === undefined || to[k] === "")) to[k] = JSON.parse(JSON.stringify(v)); });
+    const a = to.cafe, b = from.cafe;
+    if (isObj(a) && isObj(b)) { a.coins = Math.max(a.coins || 0, b.coins || 0); a.own = u.uniq((a.own || []).concat(b.own || [])); }
+    S.setSetting("name", to.name || "");
+  };
   /* Nhập tệp luôn làm trên tiến độ thật, không trộn kết quả chơi thử */
   const importReal = S.importData;
   S.importData = async (o, mode) => { if (real) restoreReal(); try { await importReal(o, mode); } finally { S.syncMode(); } };

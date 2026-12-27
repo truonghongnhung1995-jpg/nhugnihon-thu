@@ -229,7 +229,7 @@
           <p class="muted small">Gộp: giữ cả hai, phần nào mới hơn được ưu tiên. Thay thế: xóa dữ liệu hiện tại trên máy này và dùng dữ liệu trong tệp. Nên xuất bản sao lưu hiện tại trước khi thay thế.</p></div>`;
         const empty = S.isEmptyBackup(o);
         if (empty) box.insertAdjacentHTML("afterbegin", `<div class="callout warn"><b>Tệp này không có tiến độ nào</b><p>Nếu chọn “Thay thế toàn bộ”, tiến độ trên máy này sẽ bị xóa trống. Khi xác nhận, app tải trước một bản sao lưu của dữ liệu hiện tại.</p></div>`);
-        u.$("#impMerge", box).onclick = async () => { try { await S.backupBeforeImport(); await S.importData(o, "merge"); u.toast("Đã gộp dữ liệu. Có thể hoàn tác ở mục Sao lưu."); JP.views.profile(u.$("#view"), "data"); } catch (err) { u.toast("Không gộp được: " + err.message, 6000); } };
+        u.$("#impMerge", box).onclick = async () => { try { await S.backupBeforeImport(); await S.importData(o, "merge"); S.fillFrom(o); u.toast("Đã gộp dữ liệu. Có thể hoàn tác ở mục Sao lưu."); JP.views.profile(u.$("#view"), "data"); } catch (err) { u.toast("Không gộp được: " + err.message, 6000); } };
         u.$("#impRep", box).onclick = async ev => {
           const b = ev.currentTarget; if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = empty ? "Xác nhận: xóa trống toàn bộ tiến độ" : "Xác nhận: xóa dữ liệu hiện tại và thay thế"; return; }
           if (empty) u.download("nhugnihon-truoc-khi-thay-" + u.dayKey() + ".json", S.exportData());
