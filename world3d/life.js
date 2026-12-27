@@ -273,7 +273,7 @@
   const HELLO = {day: ["こんにちは。", "Xin chào."], dusk: ["こんばんは。", "Chào buổi tối."], night: ["こんばんは。", "Chào buổi tối."], am: ["おはようございます。", "Chào buổi sáng."]};
   const items = s => s.split(/ (?=[ぁ-んァ-ヶ一-龯])/).map(x => { const [a, vi] = x.split("="), [r, un] = a.split(":"); return {r, un: un || "つ", vi}; });
   const acts = s => s.split(/ (?=[^\s:=,]+:)/).map(x => { const k = x.indexOf(":"); return {r: x.slice(0, k), a: x.slice(k + 1).split(",").map(y => y.split("="))}; });
-  Object.assign(W, {BUY, ORDER, ACT, TALK, STREET, _items: items, _acts: acts});
+  Object.assign(W, {BUY, ORDER, ACT, TALK, STREET, _items: items, _acts: acts, LACT: ACT, _lacts: acts});
   /* Mọi câu có thể được đọc lên, dùng để tạo giọng và để kiểm tra không sót câu nào */
   W.lifeTexts = () => { const o = [], p = x => o.push(x); Object.values(BUY).forEach(s => items(s).forEach(i => { p(i.r); QT[i.un].forEach(q => p(`${i.r}を ${q} ください。`)); })); Object.values(QT).flat().forEach(p); Object.values(ORDER).forEach(a => a.forEach(s => items(s).forEach(i => { p(i.r); p(`${i.r}を おねがいします。`); }))); Object.values(ACT).forEach(s => acts(s).forEach(i => { p(i.r); i.a.forEach(v => p(`${i.r}を ${v[0]} ください。`)); }));
     Object.values(TALK).concat([STREET]).forEach(L => L.forEach(t => { p(t.ja); t.r.forEach(r => { p(r[0]); p(r[2]); }); })); BODY.forEach(b => { p(b[0]); p(`${b[0]}が いたいです。`); }); DOC.when.forEach(x => p(x[0])); Object.values(DOC.tail).forEach(x => p(x[0])); Object.values(CM).forEach(x => p(x[0])); [...NUMR, ...TASTE, ...Object.values(TR), ...Object.values(HELLO)].forEach(x => p(x[0])); W.PRICES.forEach(n => p(W.NUM(n) + "えん です。")); ["はい、 おねがいします。", "いいえ、 けっこうです。", "はい、 あります。", "いいえ、 ありません。", "ありがとう ございます。", "はい。"].forEach(p); W.WAY.forEach(w => p(w[0])); return o; };
