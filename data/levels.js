@@ -9,7 +9,7 @@ JP.data.levels = [
     areas: {plaza: "Hoạt động tình nguyện", maingoi: "Phàn nàn hàng xóm một cách lịch sự", huongvi: "Phục vụ khách khó tính", ga: "Đổi lịch trình vì bão", congso: "Họp nhóm, nhận việc qua điện thoại", thaoduoc: "Bảo hiểm và giấy tờ viện", thapchu: "Đọc báo có furigana", doiden: "Chuyện cổ và di tích"}},
   {id: "N2", status: "open", support: {romaji: "off", vi: "ask", hint: false}, talk: "Tốc độ tự nhiên, kính ngữ trong công việc.",
     areas: {congso: "Thư công việc, thương lượng", thapchu: "Bài xã luận, so sánh ý kiến", plaza: "Tranh luận việc của thị trấn"}},
-  {id: "N1", status: "planned", support: {romaji: "off", vi: "ask", hint: false}, talk: "Ẩn ý, thành ngữ, phương ngữ nhẹ của cư dân.",
+  {id: "N1", status: "open", support: {romaji: "off", vi: "ask", hint: false}, talk: "Ẩn ý, thành ngữ, phương ngữ nhẹ của cư dân.",
     areas: {thapchu: "Văn chương và phê bình", doiden: "Lịch sử, tư tưởng", congso: "Thuyết trình, đàm phán"}}
 ];
 JP.levels = (() => {
