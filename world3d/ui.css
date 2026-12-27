@@ -23,7 +23,7 @@ button,a.b{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14p
 #load{position:fixed;inset:0;background:linear-gradient(#fbe3e4,#efe2f7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;transition:opacity .4s}#load i{width:220px;height:9px;border-radius:9px;background:#fff}#load u{display:block;height:100%;width:8%;border-radius:9px;background:var(--ac);transition:width .3s}#load small{color:var(--mut)}
 [hidden]{display:none!important}
 @media(min-width:900px) and (hover:hover){.joy{opacity:.55}}
-@media(max-width:640px){.war{grid-template-columns:1fr}.war canvas{height:250px;z-index:2}.dlg.n{right:10px;left:10px;width:auto;max-height:36vh}.dlg.y{left:10px;right:10px;width:auto;max-height:46vh}.pin{font-size:11px;padding:3px 7px;min-height:36px;border-radius:11px}.pin small{display:none}}
+@media(max-width:640px){.war{grid-template-columns:1fr}.war canvas{height:250px;z-index:2}.dlg.n{right:10px;left:10px;width:auto;max-height:43vh}.dlg.y{left:10px;right:10px;width:auto;max-height:46vh}.pin{font-size:11px;padding:3px 7px;min-height:36px;border-radius:11px}.pin small{display:none}}
 @media(max-height:460px){.quest{display:none}.dlg.n{max-height:calc(100vh - 80px);left:50%;right:10px;width:auto}.dlg.y{max-height:calc(100vh - 80px);right:51%;width:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -80,3 +80,4 @@ button,a.b{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14p
 #dpad{right:max(8px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:162px;height:162px}#dpad button{width:52px;height:52px;min-height:52px}#dpad .u{left:55px;top:0}#dpad .d{left:55px;bottom:0}#dpad .l{left:0;top:55px}#dpad .r{right:0;top:55px}#dpad .c{left:59px;top:59px;border-radius:50%;width:44px;height:44px;min-height:44px}
 #act.act{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 174px);right:max(12px,env(safe-area-inset-right))}
 @media(max-height:430px){#dpad{transform:scale(.88);transform-origin:right bottom}#act.act{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 152px)}}
+.dlg .mic.sm{flex:none;padding:5px 14px;min-height:36px;font-size:14px;border-radius:18px;background:#f6e3e1;color:#a83630}

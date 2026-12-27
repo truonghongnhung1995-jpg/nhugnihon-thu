@@ -1,7 +1,7 @@
 /* Lõi ứng dụng: không gian tên, tiện ích, mạng, giọng nói. Không phụ thuộc thư viện ngoài. */
 window.JP = window.JP || {};
 JP.data = JP.data || {};
-JP.VERSION = "3.2.6-n4.1.10";
+JP.VERSION = "3.2.7-n4.1.11";
 
 /* ---------- Tiện ích ---------- */
 JP.u = (() => {
@@ -237,12 +237,14 @@ JP.speech = (() => {
   }
   /* Thu giọng để tự nghe lại: chỉ nằm trong máy, không gửi đi đâu, không chấm điểm */
   const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  let taping = null;
   async function record(max = 8000) {
+    if (taping) taping.stop(); /* chỉ thu một câu một lúc */
     stop(); const stream = await navigator.mediaDevices.getUserMedia({audio: true}), chunks = [], r = new MediaRecorder(stream);
     r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     const done = new Promise(res => { r.onstop = () => { stream.getTracks().forEach(t => t.stop()); res(chunks.length ? URL.createObjectURL(new Blob(chunks, {type: r.mimeType || chunks[0].type})) : ""); }; });
     r.start(); const t = setTimeout(() => { if (r.state === "recording") r.stop(); }, max);
-    return {done, stop: () => { clearTimeout(t); if (r.state === "recording") r.stop(); }};
+    return taping = {done, stop: () => { clearTimeout(t); if (r.state === "recording") r.stop(); }};
   }
   /* Phát lại bản thu bằng máy phát đã mở khóa, vì iPhone chặn máy phát mới tạo sau khi thu */
   function playUrl(url) { stop(); ++seq; const a = current = getPlayer(); a.src = url; a.playbackRate = 1; return a.play(); }
