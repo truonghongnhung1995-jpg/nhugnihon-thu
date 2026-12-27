@@ -98,7 +98,7 @@ JP.S = (() => {
      Vào Tự do hoặc Khám phá tối đa: giữ lại bản tiến độ thật (real); mọi kết quả sau đó chỉ nằm tạm trong bộ nhớ.
      Quay về Theo việc học: bỏ phần tạm, trả lại đúng bản thật. Yêu thích, ghi chú và tùy chọn vẫn lưu như thường. */
   const REAL = ["lessons", "daily", "tests", "placement", "sessions", "mistakeLog"];
-  S.W3PREF = ["v", "av", "pet", "romaji", "tod", "quality", "hudQuest", "fade", "preview", "seen", "rmTip", "bench", "area", "x", "z"];
+  S.W3PREF = ["v", "turn", "av", "pet", "romaji", "tod", "quality", "hudQuest", "fade", "preview", "seen", "rmTip", "bench", "area", "x", "z"];
   const copy = v => v === undefined ? v : JSON.parse(JSON.stringify(v)), isBox = v => !!v && typeof v === "object";
   let real = null;
   S.trial = () => !!real;
