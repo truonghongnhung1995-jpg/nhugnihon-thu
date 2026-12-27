@@ -135,6 +135,9 @@ window.W3Rooms = (T, CH, K) => {
   def("かんごし", o => { doll("#ffffff", BR, .98, 1)(o); o.b("#ffffff", 0, .74, .02, .16, .07, .08); o.b("#e2443c", 0, .74, .065, .05, .02, .01); }); def("はいしゃ", o => { doll("#dff0f4", BK, 1.02, 0)(o); o.s("#ffffff", .32, .14, .08, .09, .11, .07); }); def("うんてんしゅ", o => { doll("#3f4c70", BK, 1.02, 0)(o); o.c("#3f4c70", 0, .73, .02, .16, .16, .07, 20); }); def("ぶちょう かちょう こうちょう こうむいん", o => { doll("#46528f", GY, 1.04, 0)(o); o.b("#d8483c", 0, .32, .17, .04, .14, .02); }); def("アナウンサー", o => { doll("#5fae7a", BK, 1, 1)(o); o.c("#3a3440", .2, .36, .16, .025, .02, .16, 8); o.s("#8a94a4", .2, .46, .16, .04); }); def("どろぼう すり", o => { doll("#4a4350", "#4a4350", 1, 0)(o); o.s("#fff3d8", .3, .2, .05, .13, .15, .12); }); def("おきゃくさま", doll("#b98ad8", BR, 1.02, 1));
 
   if (window.W3Items) W3Items(def); /* mẫu dựng kỹ, thay mẫu cũ cùng tên */
+  /* phần 2, 3: chỉ thêm từ chưa có mẫu, không đè mẫu đã có */
+  const more = (n, f, big) => { const L = n.split(" ").filter(x => x && !M[x]); if (f && L.length) def(L.join(" "), f, big); };
+  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more);
 
   /* ----- Khung cảnh theo loại nơi ----- */
   const KIND = {home: "kazoku apato kagu ocha hotel onsen kimono shodo kosodate", kitchen: "daidoko", bath: "ofuro", shop: "yubin yaoya panya sakana okashi niku super bunbogu honya kusuri miyage furuhon kampo obento", eat: "ramen resto", office: "kaisha ginko yotei kuko kippu jikoku yubinkyoku shinbun rekishi clinic karada", class: "kyoshitsu kaiwa toshokan ongaku", shrine: "jinja"}, kindOf = id => Object.keys(KIND).find(k => KIND[k].split(" ").includes(id)) || "shop";

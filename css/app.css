@@ -935,3 +935,11 @@ body.forest-playing .view > * { max-width: 960px; }
 .pg-scraps .pg-paper { display: block; width: 100%; text-align: left; font-size: 1.1rem; border: 1px solid #e3d6f2; cursor: pointer; min-height: 48px; }
 .pg-scraps small { display: block; font-size: .85rem; }
 .pg-order { margin: .6rem 0 0 1.4rem; display: grid; gap: .3rem; font-size: 1.05rem; }
+/* Mạch "Học hôm nay" */
+.btn.flow-go { display: flex; flex-flow: column nowrap; align-items: center; gap: 2px; width: 100%; margin: 12px 0 8px; padding: 12px; }
+.flow-go b { font-size: 1.1rem; } .flow-go small { opacity: .9; font-weight: 500; }
+#flowBar { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; width: max-content; max-width: 94vw; padding: 7px 8px 7px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 22px #0003; }
+#flowBar span { display: flex; flex-direction: column; line-height: 1.2; } #flowBar small { color: var(--ink-2); }
+@media (min-width: 900px) { #flowBar { bottom: 18px; } }
+.flow-go b, .flow-go small { display: block; }
+body.flowing .net-badge.on { display: none; }

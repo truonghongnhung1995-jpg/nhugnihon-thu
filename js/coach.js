@@ -118,13 +118,35 @@ JP.coach = (() => {
     return `<section class="card plan" id="coach">
       <div class="plan-head"><div><p class="eyebrow">Kế hoạch hôm nay</p><h2>Khoảng ${p.total} phút</h2><p class="muted small">${u.esc(p.note)} Đây là gợi ý, không bắt buộc.</p></div>
         ${JP.views.ring(p.minutes ? spent / p.minutes : 0, spent + "/" + p.minutes, "phút")}</div>
-      ${nextTask ? `<a class="btn primary" id="coachGo" href="${nextTask.href}">Tiếp tục: ${u.esc(nextTask.title)}</a>` : `<p class="ok-text">Đã xong kế hoạch hôm nay.</p>`}
+      <button class="btn primary flow-go" data-flow><b>Học hôm nay</b><small>${flowSteps().map(x => x.short).join(" → ")}</small></button>
+      ${nextTask ? `<a class="btn ghost" id="coachGo" href="${nextTask.href}">Tiếp tục: ${u.esc(nextTask.title)}</a>` : `<p class="ok-text">Đã xong kế hoạch hôm nay.</p>`}
       <ol class="plan-list">${shown.map(t => `<li class="${t.done ? "done" : ""}"><span class="plan-dot" aria-hidden="true">${t.done ? "✓" : ""}</span><div><b>${u.esc(t.title)}</b><span class="muted small">${t.minutes} phút${t.done ? " · đã xong" : ""} · ${u.esc(t.why)}</span></div>
         <span class="plan-act"><a class="btn small ${t.done ? "ghost" : ""}" href="${t.href}">${t.done ? "Làm thêm" : "Bắt đầu"}</a>${t.done ? "" : `<button class="btn small ghost" data-skip="${t.id}">Bỏ qua</button>`}</span></li>`).join("")}</ol>
       ${list.length > shown.length ? `<button class="btn small ghost" id="coachUnskip">Hiện lại ${list.length - shown.length} việc đã bỏ qua</button>` : ""}
       <div class="row wrap" role="group" aria-label="Thời gian học mỗi ngày">${[15, 30, 45, 60].map(m => `<button class="chip" data-min="${m}" aria-pressed="${p.minutes === m}">${m} phút</button>`).join("")}</div>
     </section>`;
   }
+  /* Học hôm nay: nối ôn → bài mới → vào phố thành một mạch. Thanh nhỏ phía dưới dẫn sang bước kế; lúc nào cũng thoát được */
+  function flowSteps() {
+    const L = status(plan()).filter(t => !t.skipped && !t.done), one = (ids, short) => { const t = L.find(x => ids.includes(x.id)); return t && {short, title: t.title, href: t.href}; };
+    return [one(["check"], "Kiểm tra"), one(["review"], "Ôn"), one(["pre", "weak"], "Sửa lỗi"), one(["learn", "topic"], "Bài mới"), {short: "Vào phố", title: "Dùng tiếng Nhật ở Sakura-machi", href: "#world3d"}].filter(Boolean);
+  }
+  let flow = null;
+  const flowBar = () => {
+    let b = document.getElementById("flowBar"); const h = location.hash, x = flow && flow.L[flow.i];
+    if (!flow || /^#\/?(world3d|home)?$/.test(h)) { if (/world3d/.test(h) || (flow && !x)) flow = null; document.body.classList.remove("flowing"); if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "flowBar"; b.setAttribute("role", "status"); document.body.append(b); }
+    document.body.classList.add("flowing");
+    const n = flow.L[flow.i + 1];
+    b.innerHTML = `<span><small>Bước ${flow.i + 1}/${flow.L.length}</small><b>${u.esc(x.short)}</b></span><button class="btn primary small" data-flownext>Xong, sang ${u.esc(n ? n.short.toLowerCase() : "trang chủ")}</button><button class="btn ghost small" data-flowend aria-label="Dừng mạch học">×</button>`;
+  };
+  const flowTo = i => { flow.i = i; const x = flow.L[i]; if (!x) { flow = null; location.hash = "#home"; } else if (location.hash === x.href) window.dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = x.href; };
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-flow]")) { flow = {L: flowSteps(), i: 0}; flowTo(0); }
+    else if (e.target.closest("[data-flownext]") && flow) flowTo(flow.i + 1);
+    else if (e.target.closest("[data-flowend]")) { flow = null; flowBar(); }
+  });
+  window.addEventListener("hashchange", () => setTimeout(flowBar, 0));
   /* Một bộ bắt sự kiện chung cho khối kế hoạch */
   document.addEventListener("click", e => {
     const b = e.target.closest("#coach [data-skip], #coach [data-min], #coachUnskip"); if (!b) return;
@@ -148,5 +170,5 @@ JP.coach = (() => {
     JP.timer.set(null);
     root.innerHTML = `<header class="page-head">${JP.mascot.side("wave")}<h1>Kế hoạch hôm nay</h1></header>${card()}<p class="small"><a href="#adapt">Xem app đang điều chỉnh độ khó thế nào</a></p>`;
   };
-  return {plan, status, gap, modeOf, sample, card, skip, RETURN_CAP, PER_REVIEW};
+  return {flowSteps, plan, status, gap, modeOf, sample, card, skip, RETURN_CAP, PER_REVIEW};
 })();
