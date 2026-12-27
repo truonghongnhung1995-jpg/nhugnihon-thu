@@ -4,21 +4,21 @@
   const W = window.W3D;
   W.PLACE = W.PLACE || {}; W.TALKS = W.TALKS || {};
   W.PLACE.N1 = `
-plaza.info: 自治体 住民票 平等 公平 共存 多様性 価値観 庶民 貧富 格差 掲示 警備 騒動 行列
+plaza.info: 自治体 住民票 平等 公平 共存 多様性 価値観 庶民 貧富 格差 掲示 警備 騒動 行列 振る舞う 装う 欺く 仰ぐ 免れる
 plaza.cam: 鑑賞 映像 撮影 光景 絶景 微笑ましい 散策 人混み
 plaza.hana: 春めく 香り 鮮やか 木漏れ日 儚い 日ごとに 調和 憩い
 plaza.sora: 夜空 輝く 見上げる 夕焼け 吹雪 酷暑 穏やか 漂う
 maingoi.yubin: 拝啓 敬具 末筆 近況 趣旨 経緯 了承
 maingoi.ocha: 縁側 囲炉裏 のどか 情緒 手土産 見舞う 温もり さりげない
-maingoi.kazoku: 孫 絆 支え 支える 恩 恩返し 真心 生き甲斐 宿命 運命 人生 余生
+maingoi.kazoku: 孫 絆 支え 支える 恩 恩返し 真心 生き甲斐 宿命 運命 人生 余生 慕う 諭す 促す 戒める 委ねる 携わる
 maingoi.apato: 立ち退く 騒音 侵入 放置 開けっ放し 幽霊 外観 警戒
 maingoi.kagu: 片付け 隅々 細部 漆 陶器 織物 耐久性 機能
 maingoi.daidoko: 旬 風味 持ち味 生かす 粗末 買い出し
 maingoi.ofuro: 汗 血まみれ 整える 身動き うとうと 耳を澄ます
 huongvi.ramen: 老舗 閉店 殺到 立ちっぱなし 散々
-huongvi.yaoya: 市場 独占 競合 動向 余儀ない
+huongvi.yaoya: 市場 独占 競合 動向 余儀ない 肥料 土壌 栽培 品種 出荷 豊作 凶作
 huongvi.panya: 職人 念入り 素朴 昔ながら 妥協点
-huongvi.sakana: 生計 生き物 貯水池 実情 厳重
+huongvi.sakana: 生計 生き物 貯水池 実情 厳重 漁業 恵み
 huongvi.okashi: 満喫 気晴らし 誇張 現場 些細
 huongvi.niku: 偏る 欲望 余計 省く 今さら
 huongvi.super: 売り上げ 弁償 性能 不始末 無難
@@ -30,30 +30,31 @@ ga.kuko: 海外 国内 国外 難民 移民 受け入れる 撤退 飛び立つ
 ga.hotel: 手配 下見 貴重品 面目 言うまでもない
 ga.yubinkyoku: 暴露 発覚 監視 審査 終了
 ga.obento: 道草 寄り道 ぼんやり ふと 忘却
-congso.kaisha: 事業 設立 創立 進出 拡大 縮小 着手 昇進 人事 採用 解雇 抜擢 適任 業績 辞任 不祥事 不正 追及 処分 賠償 補償 汚職 御社 社会人
+congso.kaisha: 事業 設立 創立 進出 拡大 縮小 着手 昇進 人事 採用 解雇 抜擢 適任 業績 辞任 不祥事 不正 追及 処分 賠償 補償 汚職 御社 社会人 立証 矛先 弁明 見込み 独自 削減
 congso.bunbogu: 体裁 緻密 精密 円滑 一新
-congso.ginko: 財産 資産 負債 浪費 賭け 賭ける 慰謝料 富裕
+congso.ginko: 財産 資産 負債 浪費 賭け 賭ける 慰謝料 富裕 財政 税収 歳出 投資 融資 株価 為替 金利 停滞 促進 規制 緩和 打撃 破綻
 congso.honya: 脚本 字幕 著名 逸話 伝説 怪談 夢想 想像上 余韻
-congso.kyoshitsu: 博士 模範 手本 素質 教訓 反復 繰り返す こつこつ 根気 飽きっぽい 真理 探る 明白 自明 試行錯誤 暗中模索
+congso.kyoshitsu: 博士 模範 手本 素質 教訓 反復 繰り返す こつこつ 根気 飽きっぽい 真理 探る 明白 自明 試行錯誤 暗中模索 言及 示唆 指摘 反論 論点 前提 仮説 概念 抽象的
 congso.kaiwa: 謙虚 人柄 軽率 発言 述べる 配慮 謹む 賜る 察する 推察 冷静 口癖 唐突 沈黙 口実
 congso.yotei: 見直す 断念 厳守 柔軟 行き詰まる 打開 最善 予期 左右 相乗効果 相性
-thaoduoc.kusuri: 依存 用心 油断 一滴 行き来
-thaoduoc.karada: 生まれつき 涙もろい 悲鳴 倒れ込む 持ちつ持たれつ
-thaoduoc.clinic: 救う 使命 尽くす 果たす 妨げる
+thaoduoc.kusuri: 依存 用心 油断 一滴 行き来 処方 摂取 蓄積
+thaoduoc.karada: 生まれつき 涙もろい 悲鳴 倒れ込む 持ちつ持たれつ 衛生 清潔 飢餓 寿命 老化
+thaoduoc.clinic: 救う 使命 尽くす 果たす 妨げる 遺伝 細胞 免疫 治癒 臨床 発症 潜伏 投与 持病
 thaoduoc.kampo: 心境 心情 切ない 憂鬱 心細い 心強い くよくよ 諦め 未練 悔い 悔やむ
 thaoduoc.undo: 戦う 逆境 困難 克服 粘り強い やり遂げる 挫折 再起 足取り 匹敵 白熱
 thaoduoc.onsen: 愉快 痛快 不愉快 感激 歓喜 感無量
 thaoduoc.kosodate: 賢い 賢明 嘆く 慈悲 愚か 無責任 意地 見栄
 thapchu.shinbun: 憲法 条約 訴訟 改正 廃止 施行 首脳 外交 指導者 権力 腐敗 統治 非難 懸念 反発 世間 是正 弱者 悲惨 結ぶ
-thapchu.furuhon: 悪習 偏見 独断 過信 怠慢 自惚れ 迷信 失踪 償う
-thapchu.toshokan: 楽観 悲観 没頭 執着 完璧 誇り 誇る 情熱 尊重 認める 価値 複雑さ 寂しさ 唯一
+thapchu.furuhon: 悪習 偏見 独断 過信 怠慢 自惚れ 迷信 失踪 償う 随筆 風刺 比喩 描写 執筆 題材 筆者 叙述 文体 古典 盗作
+thapchu.toshokan: 楽観 悲観 没頭 執着 完璧 誇り 誇る 情熱 尊重 認める 価値 複雑さ 寂しさ 唯一 本質 側面 究明 検証 根底
 thapchu.rekishi: 由来 発祥 起源 変遷 遺跡 発掘 跡 名残 王 君臨 功績 起伏
-doiden.jinja: 言い伝え 込める 威厳 品格 自覚 立ち入り 看過 孤立
+doiden.jinja: 言い伝え 込める 威厳 品格 自覚 立ち入り 看過 孤立 覆す 滞る 紛れる 阻む 募る 潤う
 doiden.matsuri: 巡業 公演 継ぐ 存続 伝統工芸 匠 一斉に 騒然 慶事
 doiden.miyage: 信頼 称賛 名誉 賞 表彰 見事 卓越 酷評 報いる 光栄
 doiden.doubutsu: 及ぶ 迫る 溢れ出す 失う 多岐 尻拭い
 doiden.ongaku: 祝辞 弔辞 貢献 尽力 遺憾 転機 踏み切る
-`;
+thapchu.shodo: 口語 朗読 感受性 創作 簡潔 味わい
+maingoi.kinjo: 開拓 開発 過疎 集落 伐採 農耕 担い手 後継者`;
   W.TALKS.N1 = {
     "plaza.info": `じちたいが あきやを がくせいに かしだす ことに したそうです。|Nghe nói chính quyền quyết định cho sinh viên mượn nhà trống.
 おもいきった こころみですね。|Một thử nghiệm mạnh dạn nhỉ.|ええ。 じんこうは ふえないまでも、 にぎやかに なりますよ。|Vâng. Dân số tuy không tăng nhưng sẽ nhộn nhịp.

@@ -413,10 +413,10 @@ JP.quiz = (() => {
       else if (q.kind === "speak") body = speakBody(q);
       root.innerHTML = `<div class="quiz">${head()}<div class="q-card">${promptHTML(q)}${body}<p class="feedback" id="fb" aria-live="polite"></p></div>
         <div class="row center q-nav"><button class="btn ghost" id="qStop">Dừng</button><button class="btn primary" id="qNext" hidden>${st.i + 1 < qs.length ? "Câu tiếp" : "Xem kết quả"}</button></div></div>`;
-      u.$$("[data-say]", root).forEach(b => b.onclick = () => JP.speech.speak(q.say || q.target));
+      u.$$("[data-say]", root).forEach(b => b.onclick = () => q.sayLines ? JP.speech.speakLines(q.sayLines) : JP.speech.speak(q.say || q.target));
       u.$("#qStop", root).onclick = () => opts.onStop ? opts.onStop() : finish(true);
       u.$("#qNext", root).onclick = () => { st.i++; render(); };
-      if (q.listenOnly) setTimeout(() => JP.speech.speak(q.say), 250);
+      if (q.listenOnly) setTimeout(() => q.sayLines ? JP.speech.speakLines(q.sayLines) : JP.speech.speak(q.say), 250);
       if (q.kind === "mc") u.$$(".opt", root).forEach(b => b.onclick = () => {
         if (st.answered) return;
         const v = q.opts[+b.dataset.j].val, ok = v === q.answer;

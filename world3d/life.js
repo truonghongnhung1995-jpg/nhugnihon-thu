@@ -265,7 +265,40 @@
 
       あついですね。 なにか のみませんか。|Nóng nhỉ. Uống gì không?
       いいですね。 のみましょう。|Hay đấy. Uống thôi.|じゃあ、 カフェへ いきましょう。|Vậy ra quán cà phê đi.
-      ありがとう。 でも、 だいじょうぶです。|Cảm ơn, nhưng mình ổn.|じゃあ、 また。|Vậy hẹn gặp lại.`);
+      ありがとう。 でも、 だいじょうぶです。|Cảm ơn, nhưng mình ổn.|じゃあ、 また。|Vậy hẹn gặp lại.
+
+      ベトナムから きましたか。|Bạn từ Việt Nam sang à?
+      はい、 ハノイから きました。|Vâng, mình từ Hà Nội sang.|ハノイは どんな まち ですか。 いって みたいです。|Hà Nội là thành phố thế nào? Mình muốn tới thử.
+      はい、 みなみの ほうから きました。|Vâng, mình ở phía Nam.|じゃあ、 いつも あたたかい ですね。|Vậy quanh năm ấm nhỉ.
+      はい。 まだ にほんごが へたです。|Vâng. Tiếng Nhật mình còn kém.|とんでもない。 じょうず ですよ。|Đâu có. Bạn nói giỏi mà.
+
+      ベトナムの おしょうがつは いつ ですか。|Tết Việt Nam vào lúc nào?
+      いちがつか にがつ です。|Tháng Một hoặc tháng Hai.|にほんは いちがつ ついたち です。|Nhật thì mùng 1 tháng 1.
+      まいとし ちがいます。|Mỗi năm một khác.|へえ、 おもしろい ですね。|Ồ, hay nhỉ.
+      かぞくと ごはんを たべます。|Mình ăn cơm với gia đình.|にほんも おなじ です。|Ở Nhật cũng vậy.
+
+      フォーは あさ たべますか。|Phở ăn buổi sáng à?
+      はい、 あさ よく たべます。|Vâng, buổi sáng hay ăn.|あさから スープ、 いいですね。|Sáng ra đã có nước dùng, thích nhỉ.
+      いつでも たべます。|Lúc nào cũng ăn.|わたしの ラーメンと おなじ です。|Giống mình với mì ramen.
+      こんど いっしょに たべましょう。|Hôm nào mình cùng ăn nhé.|ぜひ。 たのしみに して います。|Nhất định rồi. Mình mong lắm.
+
+      きょうは もえる ごみの ひ ですよ。|Hôm nay là ngày đổ rác cháy được đấy.
+      あ、 そうですか。 ありがとう ございます。|Ơ, vậy ạ. Cảm ơn bác.|あさ はちじ までに だして ください。|Hãy mang ra trước 8 giờ sáng nhé.
+      ペットボトルは いつ ですか。|Chai nhựa thì hôm nào ạ?|すいようび です。 キャップは はずして ください。|Thứ Tư. Nhớ tháo nắp ra nhé.
+      どこに だしますか。|Mang ra đâu ạ?|あそこの あみの したです。|Dưới tấm lưới đằng kia.
+
+      しごとは いそがしい ですか。|Công việc bận không?
+      はい、 すこし いそがしいです。|Vâng, hơi bận.|むりを しないで くださいね。|Đừng làm quá sức nhé.
+      いいえ、 だいじょうぶ です。|Không, vẫn ổn ạ.|それは よかった。|Thế thì tốt.
+      きょうは やすみ です。|Hôm nay mình nghỉ.|じゃあ、 ゆっくり して ください。|Vậy cứ thong thả nhé.
+
+      ここで たばこを すっても いいですか。|Hút thuốc ở đây được không?
+      いいえ、 ここは だめです。|Không, ở đây không được.|すみません。 しりませんでした。|Xin lỗi, mình không biết.
+      あそこに すう ところが あります。|Đằng kia có chỗ hút.|ありがとう。 いって きます。|Cảm ơn. Mình ra đó.
+
+      でんしゃの なかで でんわを しても いいですか。|Trên tàu gọi điện thoại được không?
+      でないほうが いいです。|Không nên nghe máy.|わかりました。 メールに します。|Hiểu rồi. Mình nhắn tin vậy.
+      ちいさい こえなら。|Nói nhỏ thôi thì…|にほんでは しずかに のります。|Ở Nhật mọi người đi tàu giữ yên lặng.`);
   const BODY = [["あたま", 60, 22, "đầu"], ["め", 49, 34, "mắt"], ["みみ", 82, 38, "tai"], ["は", 60, 49, "răng"], ["くび", 60, 62, "cổ"], ["むね", 60, 84, "ngực"], ["おなか", 60, 110, "bụng"], ["て", 16, 118, "tay"], ["こし", 82, 124, "thắt lưng"], ["ひざ", 48, 158, "đầu gối"], ["あし", 74, 184, "chân"]];
   const DOC = {when: [["きのうから です。", "Từ hôm qua."], ["けさから です。", "Từ sáng nay."], ["せんしゅうから です。", "Từ tuần trước."]], tail: {"あたま": ["きょうは はやく ねて ください。", "Hôm nay hãy đi ngủ sớm."], "め": ["スマホを みないで ください。", "Đừng nhìn điện thoại."], "は": ["あまい ものを たべないで ください。", "Đừng ăn đồ ngọt."], "おなか": ["つめたい ものを のまないで ください。", "Đừng uống đồ lạnh."], "": ["ゆっくり やすんで ください。", "Hãy nghỉ ngơi cho thoải mái."]}};
   const CM = {what: ["どうしましたか。", "Bạn bị sao thế?"], when: ["いつから ですか。", "Từ khi nào?"], heat: ["ねつは ありますか。", "Bạn có sốt không?"], med: ["くすりを だします。 いちにち さんかい のんで ください。", "Tôi kê thuốc. Uống ngày ba lần nhé."], bye: ["おだいじに。", "Chúc bạn mau khỏe."], what2: ["なにに しますか。", "Bạn dùng gì?"], num: ["なんめいさま ですか。", "Quý khách mấy người ạ?"], drink: ["のみものは。", "Đồ uống thì sao ạ?"], here: ["はい、 どうぞ。", "Vâng, mời bạn."], taste: ["おいしいですか。", "Có ngon không?"], thx: ["ありがとう ございました。", "Cảm ơn quý khách."], bag: ["ふくろは いりますか。", "Bạn có cần túi không?"], less: ["すみません、 すこし たりません。", "Xin lỗi, còn thiếu một chút."], change: ["おつりです。", "Tiền thừa đây ạ."], eat: ["いただきます。", "Mình xin phép ăn."], done: ["ごちそうさま でした。", "Cảm ơn vì bữa ăn."], count: ["いくつ ですか。", "Mấy cái ạ?"], huh: ["え、 それは ちがいますよ。", "Ơ, không phải cái đó."], ok: ["ありがとう。 たすかりました。", "Cảm ơn. Đỡ quá."], walk: ["そっちじゃ ないですよ。", "Không phải lối đó đâu."], got: ["つきました。 ありがとう。", "Tới nơi rồi. Cảm ơn."], where: ["すみません、 えきは どこですか。", "Xin lỗi, nhà ga ở đâu?"]};
@@ -279,10 +312,12 @@
     Object.values(TALK).concat([STREET]).forEach(L => L.forEach(t => { p(t.ja); t.r.forEach(r => { p(r[0]); p(r[2]); }); })); BODY.forEach(b => { p(b[0]); p(`${b[0]}が いたいです。`); }); DOC.when.forEach(x => p(x[0])); Object.values(DOC.tail).forEach(x => p(x[0])); Object.values(CM).forEach(x => p(x[0])); [...NUMR, ...TASTE, ...Object.values(TR), ...Object.values(HELLO)].forEach(x => p(x[0])); W.PRICES.forEach(n => p(W.NUM(n) + "えん です。")); ["はい、 おねがいします。", "いいえ、 けっこうです。", "はい、 あります。", "いいえ、 ありません。", "ありがとう ございます。", "はい。"].forEach(p); W.WAY.forEach(w => p(w[0])); return o; };
 
   /* ================= Chạy tình huống ================= */
+  /* người đang nói là nam hay nữ: dân phố xem dáng, người trông tiệm theo đúng cách game.js dựng mẫu */
+  const MEN = (p, who) => who && who.g ? !!who.g.userData.male : !!(p.id && p.id !== "walk" && W.PL.some(q => q.id === p.id) && W.kit.male(p.id));
   function stage(p, who) {
     const {el, lock, jaHtml, bindJa, say, esc, st, face, unface, save, focus, progress} = W.kit; lock(1); face(who); let dead = false; const met = new Map(), nb = el("card dlg n", ""), yb = el("card dlg y", "");
-    const V = {dead: () => dead, met, yb, esc, say};
-    V.npc = (l, name) => { nb.innerHTML = `<h4><span>${esc(name || p.name)}</span><span class="hb"><button data-s>Nghe</button><button data-v aria-pressed="${st.vi !== false}">Nghĩa</button><button data-q aria-label="Rời đi">✕</button></span></h4>${jaHtml(l[0])}<p class="vi" ${st.vi === false ? "hidden" : ""}>${esc(l[1])}</p>`; bindJa(nb); W.kit.alsoSay(nb, l[0]); say(l[0]); nb.querySelector("[data-s]").onclick = () => say(l[0]); nb.querySelector("[data-v]").onclick = e => { st.vi = st.vi === false; nb.querySelector(".vi").hidden = !st.vi; e.currentTarget.setAttribute("aria-pressed", st.vi); save(); }; nb.querySelector("[data-q]").onclick = V.end; };
+    const V = {dead: () => dead, met, yb, esc, say, male: MEN(p, who)};
+    V.npc = (l, name) => { nb.innerHTML = `<h4><span>${esc(name || p.name)}</span><span class="hb"><button data-s>Nghe</button><button data-v aria-pressed="${st.vi !== false}">Nghĩa</button><button data-q aria-label="Rời đi">✕</button></span></h4>${jaHtml(l[0])}<p class="vi" ${st.vi === false ? "hidden" : ""}>${esc(l[1])}</p>`; bindJa(nb); W.kit.alsoSay(nb, l[0]); say(l[0], V.male); nb.querySelector("[data-s]").onclick = () => say(l[0], V.male); nb.querySelector("[data-v]").onclick = e => { st.vi = st.vi === false; nb.querySelector(".vi").hidden = !st.vi; e.currentTarget.setAttribute("aria-pressed", st.vi); save(); }; nb.querySelector("[data-q]").onclick = V.end; };
     V.end = () => { if (dead) return; dead = true; if (V.S) V.S.close(); nb.remove(); yb.remove(); unface(); lock(-1); focus(); progress(); };
     /* mở cảnh 3D đúng kiểu nơi này; máy không có 3D thì trả về null */
     V.set = kind => { if (!W.show) return null; let S = null; try { S = W.show(p, kind); if (!S) return null; if (kind === "home") { S.home(); S.ready(); innerHeight > innerWidth * 1.15 ? S.who(0, -1.85, 0, .28) : S.who(1.75, -.95, -.35); if (!S.stock(acts(ACT[p.id]), 1)) throw new Error("thiếu mẫu"); } else if (kind === "clinic") { S.clinic(); S.ready(); S.who(.62, -.35, -.35); S.body(BODY.map(b => b[0])); } else { S.shop(); S.ready(); S.who(0, -1.22, 0, .16); S.tray(); if (BUY[p.id]) S.stock(items(BUY[p.id])); else { S.trayShow(false); S.stock(items(ORDER[p.id][0])); } } } catch (e) { console.warn("Cảnh 3D:", e && e.message); if (S) S.close(); return null; } return V.S = S; };
@@ -291,7 +326,7 @@
     V.choose = (title, L) => new Promise(res => { yb.innerHTML = `<h4>${esc(title)}</h4><div data-o></div>`; L.forEach(l => { const b = document.createElement("button"); b.className = "opt"; b.innerHTML = `<b lang="ja">${esc(l[0])}</b><small class="vi" style="display:block">${esc(l[1])}</small>`; b.onclick = () => res(l); yb.querySelector("[data-o]").append(b); }); });
     V.said = (ja, vi, next = "Tiếp") => new Promise(res => { yb.innerHTML = `<h4>Bạn nói</h4>${jaHtml(ja)}<p class="vi">${esc(vi)}</p><div class="row"><button class="mic" data-m>Bấm để nói</button><button data-s>Nghe</button><button class="g" data-n>${next}</button></div><p class="vi" data-h hidden></p>`; bindJa(yb); say(ja); yb.querySelector("[data-s]").onclick = () => say(ja); yb.querySelector("[data-m]").onclick = () => W.kit.shadow(yb, ja); const n = yb.querySelector("[data-n]"); n.onclick = res; n.focus({preventScroll: true}); });
     V.hear = (txt = "Tiếp") => new Promise(res => { yb.innerHTML = `<div class="row" style="margin:0"><button class="g" data-n style="flex:1">${txt}</button></div>`; const n = yb.querySelector("[data-n]"); n.onclick = res; n.focus({preventScroll: true}); });
-    V.meet = r => { const w = word(r); met.set(r, w); return w; };
+    V.meet = r => { const w = word(r); met.set(r, w); if (w) { const M = W.kit.st.met = W.kit.st.met || {}, k = W.kit.today(); if (!M[k]) { for (const x in M) delete M[x]; M[k] = []; } if (!M[k].includes(w.reading)) M[k].push(w.reading); } return w; }; V.word = word;
     return V;
   }
   const word = r => { const L = W.kit.JP.C.vocabList; return L.find(w => w.reading === r) || L.find(w => w.jp === r) || null; };
@@ -331,9 +366,14 @@
   const kind = id => BUY[id] ? "buy" : ORDER[id] ? "order" : ACT[id] ? "act" : /karada|clinic/.test(id) ? "body" : id === "plaza.info" ? "way" : TALK[id] ? "talk" : id === "ga.kippu" ? "ticket" : null;
   BUY["ga.kippu"] = "きっぷ:まい ちず:まい おべんとう おちゃ:ほん しんぶん:まい ガム=kẹo cao su";
   W.lifeKind = kind;
-  W.live = async (p, who, list) => { const quick = !!list; const {el, lock, esc, known, focus, say, u} = W.kit, V = stage(p, who); W._V = V; const lv = W.kit.JP.lv.cur(), up = !list && lv !== "N5" && talkUp(lv, p.id); if (up) { V.npc([p.ja, p.vi]); const c = await V.choose("Bạn muốn làm gì?", [["はなしを する。", `Trò chuyện tình huống ${lv}`], ["いつもの ように する。", "Làm như thường ngày"]]); if (V.dead()) return; if (c[0].startsWith("はなし")) list = u.shuffle(up.slice()).slice(0, 2); } const k = list ? "talk" : kind(p.id); await RUN[k](p, V, list || TALK[p.id]); if (V.dead()) return; V.end(); if (quick) return; lock(1); const m = [...V.met.keys()].slice(0, 8), d = el("card cen stu", `<h2>${esc(p.name)}</h2>${m.length ? `<p class="vi">Đồ vật bạn vừa chạm. Chạm lại để nghe.</p><div class="shf">${m.map(r => `<button data-r="${esc(r)}">${pic(r)}<b lang="ja">${esc(r)}</b></button>`).join("")}</div>` : "<p>Một cuộc trò chuyện vui.</p>"}<div class="row" style="justify-content:center"><button data-t>Ôn thêm ở đây</button><button data-a>Trải nghiệm lại</button><button class="p" data-x>Đi tiếp</button></div>`); const c = () => { d.remove(); lock(-1); focus(); }; d.querySelectorAll("[data-r]").forEach(b => b.onclick = () => say(b.dataset.r)); d.querySelector("[data-x]").onclick = c; d.querySelector("[data-t]").onclick = () => { c(); W.study(p); }; d.querySelector("[data-a]").onclick = () => { c(); W.live(p, who); }; };
+  W.live = async (p, who, list, trip) => { const MN = trip === "manner", quick = !!list || MN, TP = !list && W.trips && W.trips[p.id]; const {el, lock, esc, known, focus, say, u} = W.kit, V = stage(p, who); W._V = V; const lv = W.kit.JP.lv.cur(), up = !list && lv !== "N5" && talkUp(lv, p.id); let ride = TP && trip; if ((up || TP) && !ride) { V.npc([p.ja, p.vi]); const c = await V.choose("Bạn muốn làm gì?", [...(TP ? [[TP.ja, TP.vi]] : []), ...(up ? [["はなしを する。", `Trò chuyện tình huống ${lv}`]] : []), ["いつもの ように する。", "Làm như thường ngày"]]); if (V.dead()) return; if (TP && c[0] === TP.ja) ride = 1; else if (c[0].startsWith("はなし")) list = u.shuffle(up.slice()).slice(0, 2); }
+    if (MN) await W.manner(V); else if (ride) { const r = await W.trip(TP.id, V, p); if (V.dead()) return; const st = W.kit.st; (st.trips = st.trips || {})[TP.id] = (st.trips[TP.id] || 0) + 1; W.kit.save(); if (r && r.go) { V.end(); W.kit.go(r.go); return; } } else { const k = list ? "talk" : kind(p.id); await RUN[k](p, V, list || TALK[p.id]); } if (V.dead()) return; V.end(); if (quick) return; lock(1); const m = [...V.met.keys()].slice(0, 8), d = el("card cen stu", `<h2>${esc(p.name)}</h2>${m.length ? `<p class="vi">Đồ vật bạn vừa chạm. Chạm lại để nghe.</p><div class="shf">${m.map(r => `<button data-r="${esc(r)}">${pic(r)}<b lang="ja">${esc(r)}</b></button>`).join("")}</div>` : "<p>Một cuộc trò chuyện vui.</p>"}<div class="row" style="justify-content:center"><button data-t>Ôn thêm ở đây</button><button data-a>Trải nghiệm lại</button><button class="p" data-x>Đi tiếp</button></div>`); const c = () => { d.remove(); lock(-1); focus(); }; d.querySelectorAll("[data-r]").forEach(b => b.onclick = () => say(b.dataset.r)); d.querySelector("[data-x]").onclick = c; d.querySelector("[data-t]").onclick = () => { c(); W.study(p); }; d.querySelector("[data-a]").onclick = () => { c(); W.live(p, who, null, ride); }; };
   /* Túi đồ: xem, nghe, ăn uống */
   const FOOD = /りんご|もも|オレンジ|トマト|にんじん|だいこん|パン|ケーキ|たまご|チーズ|サンドイッチ|すし|おかし|アイス|チョコ|あめ|だんご|クッキー|ハム|コロッケ|からあげ|おにぎり|ラーメン|バナナ|おべんとう|とうふ|かに|えび|いか/, DR = /ぎゅうにゅう|みず|ジュース|おちゃ|コーヒー/;
   W.bagUI = panel => { const {st, esc, say, save, toast} = W.kit, b = st.bag || {}, L = Object.keys(b).filter(r => b[r].n > 0); const p = panel("Túi đồ của bạn", `<p class="vi">Đồ bạn mua trong thị trấn. Chạm để nghe tên, rồi dùng thử.</p>${L.length ? `<div class="shf">${L.map(r => `<button data-r="${esc(r)}">${pic(r)}<b lang="ja">${esc(r)}</b><small class="vi">${b[r].n} · ${esc(b[r].vi || "")}</small></button>`).join("")}</div><div data-c></div>` : "<p>Túi đang trống. Ghé một tiệm bất kỳ và mua món bạn thích nhé.</p>"}`); p.querySelectorAll("[data-r]").forEach(z => z.onclick = () => { const r = z.dataset.r, f = DR.test(r) ? "のみます" : FOOD.test(r) ? "たべます" : null; say(r); const c = p.querySelector("[data-c]"); c.innerHTML = `<p style="font-size:20px;font-weight:700;margin:10px 0" lang="ja">${esc(r)}</p>`; if (f) c.append(btn(f === "のみます" ? "Uống" : "Ăn", () => { say(`${r}を ${f}。`); b[r].n--; save(); toast(`${r}を ${f}。`); setTimeout(() => W.bagUI(panel), 1400); })); }); };
-  const _lt = W.lifeTexts; W.lifeTexts = () => _lt().concat(["はなしを する。", "いつもの ように する。"], ...Object.entries(W.TALKS || {}).map(([lv, o]) => Object.keys(o).flatMap(id => talkUp(lv, id).flatMap(t => [t.ja, ...t.r.flatMap(r => [r[0], r[2]])]))), ["これで おねがいします。", "もうすこし みます。"], [...new Set(Object.values(BUY).flatMap(s => items(s).map(i => i.r)))].filter(r => FOOD.test(r) || DR.test(r)).map(r => `${r}を ${DR.test(r) ? "のみます" : "たべます"}。`));
+  const _lt = W.lifeTexts; W.lifeTexts = () => _lt().concat(["はなしを する。", "いつもの ように する。"], ...Object.entries(W.TALKS || {}).map(([lv, o]) => Object.keys(o).flatMap(id => talkUp(lv, id).flatMap(t => [t.ja, ...t.r.flatMap(r => [r[0], r[2]])]))), ["これで おねがいします。", "もうすこし みます。"], W.tripTexts ? W.tripTexts() : [], W.capTexts ? W.capTexts() : [], W.mannerTexts ? W.mannerTexts() : [], [...new Set(Object.values(BUY).flatMap(s => items(s).map(i => i.r)))].filter(r => FOOD.test(r) || DR.test(r)).map(r => `${r}を ${DR.test(r) ? "のみます" : "たべます"}。`));
+  /* câu cần thêm giọng nam: lời của người trông tiệm là nam, khách qua đường, ba cư dân nam và tình huống "Nói cho phải" */
+  W.maleTexts = () => { const o = new Set(), p = x => x && o.add(x), M = W.kit.male; [...Object.values(CM), ...Object.values(TR), ...Object.values(HELLO)].forEach(x => p(x[0])); W.PRICES.forEach(n => p(W.NUM(n) + "えん です。")); STREET.forEach(t => { p(t.ja); t.r.forEach(r => p(r[2])); });
+    W.PL.filter(q => M(q.id)).forEach(q => { p(q.ja); (TALK[q.id] || []).forEach(t => { p(t.ja); t.r.forEach(r => p(r[2])); }); if (ACT[q.id]) acts(ACT[q.id]).forEach(i => i.a.forEach(v => p(`${i.r}を ${v[0]} ください。`))); for (const lv in W.TALKS || {}) (talkUp(lv, q.id) || []).forEach(t => { p(t.ja); t.r.forEach(r => p(r[2])); }); });
+    Object.values(W.MANNER || {}).flat().filter(m => M("cx" + m.who)).forEach(m => { p(m.ja); m.o.forEach(x => p(x.rj)); }); ["kenta", "daigo", "gen"].forEach(id => { [...Object.values(W.E || {}), ...Object.values(W.Q || {})].filter(x => x.npc === id || x.id === id || x.to === id).forEach(x => (x.steps || []).forEach(t => p(t[0]))); if (W.PLAZA[id]) p(W.PLAZA[id][0]); }); return [...o]; };
 })();

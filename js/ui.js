@@ -17,8 +17,9 @@ JP.ui = (() => {
   /* Romaji: hiện trực tiếp ở giai đoạn đầu, sau đó ẩn sau nút chạm để xem */
   const ro = text => !text ? "" : showRo() ? `<span class="ro">${u.esc(text)}</span>` : `<button class="ro-hidden" data-ro="${u.esc(text)}" aria-label="Hiện romaji">romaji</button>`;
   document.addEventListener("click", e => { const b = e.target.closest(".ro-hidden"); if (b) { b.outerHTML = `<span class="ro">${u.esc(b.dataset.ro)}</span>`; } });
-  document.addEventListener("click", e => { const b = e.target.closest("[data-speak]"); if (b) JP.speech.speak(b.dataset.speak, b.dataset.rate ? +b.dataset.rate : undefined); });
-  const spk = (text, label = "Nghe") => `<button class="speak" data-speak="${u.esc(text)}" aria-label="${label}">${SPK()}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-speak]"); if (!b) return; const r = b.dataset.rate ? +b.dataset.rate : undefined; if (b.dataset.talk) JP.speech.speakLines(JSON.parse(b.dataset.talk), r); else JP.speech.speak(b.dataset.speak, r, b.dataset.male); });
+  const isMale = (L, l) => [...new Set(L.map(x => x.who))].indexOf(l.who) % 2 === 1, talkAttr = L => ` data-talk="${u.esc(JSON.stringify(L.map(l => [l.who, l.jp])))}"`;
+  const spk = (text, label = "Nghe", male) => `<button class="speak" data-speak="${u.esc(text)}"${male ? ` data-male="1"` : ""} aria-label="${label}">${SPK()}</button>`;
 
   /* ----- Khối nội dung bài học ----- */
   function blocks(list, L) {
@@ -30,14 +31,14 @@ JP.ui = (() => {
         case "list": return `<ul class="bullets">${b.items.map(i => `<li>${u.fmt(i)}</li>`).join("")}</ul>`;
         case "table": return `<div class="table-wrap"><table><thead><tr>${b.head.map(h => `<th>${u.esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td class="${/[぀-ヿ一-龯]/.test(c) ? "jp" : ""}">${u.ruby(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         case "ex": return `<div class="examples">${b.items.map(x => `<div class="ex-row">${spk(x.jp)}<div><div class="jp ex-jp" lang="ja">${u.ruby(x.jp)}</div>${ro(x.ro)}<div class="ex-vi">${u.esc(x.vi)}</div>${x.note ? `<div class="muted small">${u.esc(x.note)}</div>` : ""}</div></div>`).join("")}</div>`;
-        case "dialog": return `<div class="dialog">${b.title ? `<p class="eyebrow">${u.esc(b.title)}</p>` : ""}${b.lines.map(l => `<div class="line"><span class="who">${u.esc(l.who)}</span><div>${spk(l.jp)} <span class="jp" lang="ja">${u.ruby(l.jp)}</span> ${ro(l.ro)}<div class="ex-vi">${u.esc(l.vi)}</div></div></div>`).join("")}
-          <div class="row"><button class="btn ghost small" data-speak="${u.esc(b.lines.map(l => l.jp).join(" "))}">${SPK()} Nghe cả đoạn</button></div></div>`;
+        case "dialog": return `<div class="dialog">${b.title ? `<p class="eyebrow">${u.esc(b.title)}</p>` : ""}${b.lines.map(l => `<div class="line"><span class="who">${u.esc(l.who)}</span><div>${spk(l.jp, "Nghe", isMale(b.lines, l))} <span class="jp" lang="ja">${u.ruby(l.jp)}</span> ${ro(l.ro)}<div class="ex-vi">${u.esc(l.vi)}</div></div></div>`).join("")}
+          <div class="row"><button class="btn ghost small" data-speak="${u.esc(b.lines.map(l => l.jp).join(" "))}"${talkAttr(b.lines)}>${SPK()} Nghe cả đoạn</button></div></div>`;
         /* Bài đọc: đọc trước, bản dịch ẩn để tự kiểm tra */
         case "reading": return `<div class="reading">${b.title ? `<p class="eyebrow">${u.esc(b.title)}</p>` : ""}<div class="reading-text jp" lang="ja">${b.text.split("\n").map(p => `<p>${u.ruby(p)}</p>`).join("")}</div>
           <div class="row wrap">${spk(b.text.replace(/\n/g, " "), "Nghe bài đọc")}<details class="small"><summary>Xem bản dịch</summary><p>${u.esc(b.vi)}</p></details></div></div>`;
         /* Bài nghe: nghe trước, lời thoại ẩn. Giọng đọc là giọng máy (ghi rõ trong app). */
         case "listen": return `<div class="listen">${b.title ? `<p class="eyebrow">${u.esc(b.title)}</p>` : ""}<p class="small muted">Nghe đoạn hội thoại rồi làm bài ở tab Kiểm tra. Chỉ xem lời thoại sau khi đã nghe ít nhất hai lần.</p>
-          <div class="row wrap"><button class="btn primary small" data-speak="${u.esc(b.lines.map(l => l.jp).join("。"))}">${SPK()} Nghe hội thoại</button><button class="btn ghost small" data-speak="${u.esc(b.lines.map(l => l.jp).join("。"))}" data-rate="0.75">Nghe chậm</button></div>
+          <div class="row wrap"><button class="btn primary small" data-speak="${u.esc(b.lines.map(l => l.jp).join("。"))}"${talkAttr(b.lines)}>${SPK()} Nghe hội thoại</button><button class="btn ghost small" data-speak="${u.esc(b.lines.map(l => l.jp).join("。"))}"${talkAttr(b.lines)} data-rate="0.75">Nghe chậm</button></div>
           <details><summary class="small">Xem lời thoại</summary>${b.lines.map(l => `<div class="line"><span class="who">${u.esc(l.who)}</span><div><span class="jp" lang="ja">${u.ruby(l.jp)}</span><div class="ex-vi">${u.esc(l.vi)}</div></div></div>`).join("")}</details></div>`;
         case "pairs": {
           const gs = C.confusables.filter(g => b.only ? g.chars.some(c => b.only.includes(c)) : g.chars.every(c => C.kana[c] && C.kana[c].script === b.script));

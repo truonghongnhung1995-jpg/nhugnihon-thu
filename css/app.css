@@ -955,3 +955,7 @@ body.flowing .net-badge.on { display: none; }
 .ls-bar{position:sticky;bottom:12px;display:flex;gap:10px;padding:10px;margin-top:14px;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 4px 18px rgba(80,60,120,.16);z-index:5}.ls-bar .btn{flex:1;min-height:50px}.ls-bar [data-n]{flex:2}
 @media(max-width:760px){.ls-bar{bottom:calc(72px + env(safe-area-inset-bottom))}}
 .ls-on .net-badge.on{display:none}.ls-in .lesson-head p,.ls-in .lesson-head svg,.ls-in .lesson-head .mascot,.ls-in .lesson-head~.callout.warn{display:none}.ls-in .lesson-head h1{font-size:1.15rem;margin:0}
+
+/* Mẹo đọc kana và đếm nhịp */
+.kn-l{display:grid;gap:8px;margin:10px 0}.kn-l button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--surface,#fff);border:1px solid var(--line,#e6dccf);border-radius:14px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer;min-height:56px}.kn-l b{font-size:32px;min-width:44px;text-align:center;font-weight:600}.kn-l span{line-height:1.45}
+.kn-w{font-size:44px;margin:12px 0 2px;letter-spacing:.06em}.kn-o{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.kn-b{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.kn-b span{min-width:46px;padding:8px 6px;border-radius:12px;background:#f3e6cf;text-align:center;font-size:24px;animation:knp .4s both}@keyframes knp{from{transform:scale(.4);opacity:0}}.kn-t{line-height:1.55;background:#f7eddb;color:#4a3828;border-radius:12px;padding:10px 13px}.card.kn{margin-top:22px}

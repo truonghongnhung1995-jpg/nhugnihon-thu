@@ -125,7 +125,7 @@ JP.exam = (() => {
           <div class="opts">${q.opts.map(x => `<button class="opt jp" data-v="${u.esc(x.val)}" aria-pressed="${o.answers[p][i] === x.val}">${u.ruby(x.label)}</button>`).join("")}</div></fieldset>`; }).join("")}
       <div class="row center wrap"><button class="btn ghost" id="exQuit">Hủy bài thi</button><button class="btn primary" id="exNext">${p < 2 ? "Nộp phần này" : "Nộp bài"}</button></div>`;
     u.$$(".ex-q", root).forEach(f => u.$$(".opt", f).forEach(b => b.onclick = () => { o.answers[p][f.dataset.i] = b.dataset.v; u.$$(".opt", f).forEach(x => x.setAttribute("aria-pressed", x === b)); save(o); }));
-    u.$$("[data-play]", root).forEach(b => b.onclick = () => { if (JP.speech.speak(qs[+b.dataset.play].say, 0.9)) { o.played[b.dataset.play] = true; b.disabled = true; b.textContent = "Đã nghe"; save(o); } });
+    u.$$("[data-play]", root).forEach(b => b.onclick = () => { const q = qs[+b.dataset.play]; if (q.sayLines ? JP.speech.speakLines(q.sayLines, 0.9) : JP.speech.speak(q.say, 0.9)) { o.played[b.dataset.play] = true; b.disabled = true; b.textContent = "Đã nghe"; save(o); } });
     const go = () => { const n = nextPart(o); if (n.done) drawResult(root, n); else { drawPart(root, n); window.scrollTo(0, 0); } };
     const confirmBtn = (sel, ask, fn) => { const b = u.$(sel, root); if (b) b.onclick = () => { if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = ask; return; } fn(); }; };
     confirmBtn("#exNext", "Xác nhận nộp (không quay lại được)", go);

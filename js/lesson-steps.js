@@ -14,6 +14,7 @@
     const S = [], goals = body.querySelector(".card"), art = body.querySelector("article.prose"), G = C.lessonGrammar(L), cards = [...body.querySelectorAll(".grammar-list > *")];
     if (goals) S.push([goals]);
     if (art) { let cur = null, len = 0; const flush = () => { if (cur && cur.childNodes.length) S.push([cur]); cur = null; len = 0; }; [...art.children].forEach(e => { const n = (e.textContent || "").trim().length, head = /^H[1-4]$/.test(e.tagName); if (!cur || head && len > 60 || len + n > 420) { flush(); cur = document.createElement("article"); cur.className = "card prose"; } cur.append(e); len += n; }); flush(); art.remove(); }
+    if (JP.kanaSay) { const ch = C.lessonChars(L).filter(c => C.kana[c]); if (ch.length && ch.length < 24) { const a = JP.kanaSay.screen(ch); if (a) S.push([a], [JP.kanaSay.beatScreen(ch)]); } }
     cards.forEach((c, i) => { if (c.tagName === "DETAILS") c.open = true; S.push([c]); const q = G[i] && G[i].quiz || []; q.slice(0, 2).forEach(x => { if (x && x.opts && x.q) S.push([quick(x)]); }); });
     return S;
   }

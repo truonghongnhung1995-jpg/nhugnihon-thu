@@ -230,7 +230,7 @@ window.W3Chars = T => {
     if (A.includes("umbrella")) { const g = B.foreR; cyl(g, "#8f79d6", 0, .32, .06, .009, .009, 1.2, [0, 0, 0], 1, 8); lathe(g, v => Math.sin(Math.atan2(v.x, v.z - .06) * 4) > 0 ? "#a78fe0" : "#c3b0ec", [[.5, .7], [.42, .84], [.24, .94], [.01, .98]], 1, 0, Math.PI * 2, mx(0, 0, .06), 32); }
     for (const n in J) if (B[n].p.length) { const m = B[n].mesh(mat); if (n === "head") m.receiveShadow = false; J[n].add(m); }
     if (A.includes("umbrella")) root.userData.hold = true;
-    root.scale.setScalar(o.h || 1); root.userData.J = J; root.userData.stride = stride; root.userData.face = head.children.find(m => m.material.map); root.userData.kind = "human"; root.userData.top = 1.95 * (o.h || 1);
+    root.scale.setScalar(o.h || 1); root.userData.J = J; root.userData.stride = stride; root.userData.face = head.children.find(m => m.material.map); root.userData.kind = "human"; root.userData.male = o.body === "m"; root.userData.top = 1.95 * (o.h || 1);
     return root;
   }
 

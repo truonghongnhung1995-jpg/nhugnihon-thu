@@ -1,7 +1,7 @@
 /* Lõi ứng dụng: không gian tên, tiện ích, mạng, giọng nói. Không phụ thuộc thư viện ngoài. */
 window.JP = window.JP || {};
 JP.data = JP.data || {};
-JP.VERSION = "3.9.0-n1.6.0";
+JP.VERSION = "4.0.0";
 
 /* ---------- Tiện ích ---------- */
 JP.u = (() => {
@@ -95,6 +95,12 @@ JP.speech = (() => {
      Mỗi gói là nhiều câu nối nhau; chỉ mục ghi [gói, vị trí đầu, độ dài]. */
   const packs = new Map(), urls = new Map(), VI = () => JP.data.voice || null;
   const packed = text => { const v = VI(); if (!v) return null; let k = audioKey(text); if (v.alias[k]) k = v.alias[k]; return Object.prototype.hasOwnProperty.call(v.at, k) ? v.at[k] : null; };
+  /* giọng nam (V.m) cho lời của nhân vật nam; câu chưa có giọng nam thì dùng giọng chung */
+  const packedM = text => { const v = VI(); if (!v || !v.m) return packed(text); let k = audioKey(text); if (v.alias[k]) k = v.alias[k]; return Object.prototype.hasOwnProperty.call(v.m, k) ? v.m[k] : packed(text); };
+  const GAP = "ー休ー";
+  /* cả đoạn hội thoại: người thứ nhất giọng nữ, người thứ hai giọng nam, nghỉ một nhịp giữa hai lượt */
+  const turns = lines => { const who = [...new Set(lines.map(l => l[0]))], gap = VI() && VI().at[GAP], out = []; for (const l of lines) { const at = who.indexOf(l[0]) % 2 ? packedM(l[1]) : packed(l[1]); if (!at) return null; if (out.length && gap) out.push(gap); out.push(at); } return out.length ? out : null; };
+  const speakLines = (lines, rate) => { const L = turns(lines); return L ? playPacked(L.length > 1 ? L : L[0], lines.map(l => l[1]).join(" "), rate) : speak(lines.map(l => JP.u.yomi(l[1])).join(" "), rate); };
   /* Câu ghép từ mẫu (số lượng, món, giờ…) không có sẵn cả câu: nối các đoạn có sẵn theo ranh giới cụm từ, lấy đoạn dài nhất trước */
   const pieces = text => {
     const T = String(text).match(/[^\s。、！？]+[。、！？]*/g) || [], out = [];
@@ -149,7 +155,7 @@ JP.speech = (() => {
     clearTimeout(chip.t); chip.t = setTimeout(() => { el.hidden = true; }, 1000);
   }
   function stop() { ++seq; /* tiếng đang tải dở cũng không được phát chen vào */ if (hearing) { hearing.off = true; try { hearing.r.abort(); } catch (e) {} } if (current) { current.pause(); current = null; } if (synth) synth.cancel(); }
-  function speak(text, rate) {
+  function speak(text, rate, male) {
     text = JP.u.yomi(text); /* Đọc theo furigana để giọng máy không đọc sai Kanji */
     const rec = recorded(text);
     if (rec) {
@@ -161,7 +167,7 @@ JP.speech = (() => {
         return true;
       } catch (e) { /* rơi xuống giọng máy */ }
     }
-    const at = packed(text) || (machine().ok ? null : pieces(text)); if (at) return playPacked(at, text, rate);
+    const at = (male ? packedM(text) : packed(text)) || pieces(text); if (at) return playPacked(at, text, rate);
     return tts(text, rate);
   }
   function tts(text, rate, why) {
@@ -248,5 +254,6 @@ JP.speech = (() => {
   }
   /* Phát lại bản thu bằng máy phát đã mở khóa, vì iPhone chặn máy phát mới tạo sau khi thu */
   function playUrl(url) { stop(); ++seq; const a = current = getPlayer(); a.src = url; a.playbackRate = 1; return a.play(); }
-  return {speak, stop, status, packed, pieces, packUrl, warm, unlock, machine, voices: () => voices, ranked, score, sourceLabel, recLabel, recorded, canSay, audioKey, audioFiles, savedCount, download, removeDownloads, recStatus, listen, listenStop, canRecord, record, playUrl, reload: load, lastSource: null};
+  const busy = () => !!(current && !current.paused && !current.ended) || !!(synth && synth.speaking);
+  return {speak, speakLines, busy, stop, status, packed, pieces, packUrl, warm, unlock, machine, voices: () => voices, ranked, score, sourceLabel, recLabel, recorded, canSay, audioKey, audioFiles, savedCount, download, removeDownloads, recStatus, listen, listenStop, canRecord, record, playUrl, reload: load, lastSource: null};
 })();

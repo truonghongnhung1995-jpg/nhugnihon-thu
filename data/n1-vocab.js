@@ -433,4 +433,112 @@ n1-405|貢献|こうけん|kouken|cống hiến|Danh từ|N1|{社会:しゃか�
 n1-406|謹む|つつしむ|tsutsushimu|kính cẩn|Động từ nhóm 1|N1|{謹:つつし}んで お{祝:いわ}い {申:もう}し{上:あ}げます。|tsutsushinde oiwai moushiagemasu.|Xin kính cẩn chúc mừng.|Thể て: つつしんで; thể ない: つつしまない.|
 n1-407|御社|おんしゃ|onsha|quý công ty (khi nói)|Danh từ|N1|{御社:おんしゃ}で {働:はたら}きたいです。|onsha de hatarakitai desu.|Tôi muốn làm ở quý công ty.|Từ của bài “Sự tình là vậy, được ban cho, tôi trộm nghĩ”.|
 n1-408|末筆|まっぴつ|mappitsu|cuối thư|Danh từ|N1|{末筆:まっぴつ}ながら {健康:けんこう}を お{祈:いの}りします。|mappitsunagara kenkou o oinorishimasu.|Cuối thư, chúc ông mạnh khỏe.|Từ của bài “Sự tình là vậy, được ban cho, tôi trộm nghĩ”.|
+#L6-32 
+n1-409|言及|げんきゅう|genkyuu|đề cập đến|Danh từ|N1|{首相:しゅしょう}は {税金:ぜいきん}の {問題:もんだい}に {言及:げんきゅう}しました。|shushou wa zeikin no mondai ni genkyuu shimashita.|Thủ tướng đã đề cập đến vấn đề thuế.|Thêm します thành động từ.|
+n1-410|示唆|しさ|shisa|gợi ý, ám chỉ|Danh từ|N1|この {結果:けっか}は {新:あたら}しい {可能:かのう}{性:せい}を {示唆:しさ}して います。|kono kekka wa atarashii kanousei o shisa shite imasu.|Kết quả này gợi ra một khả năng mới.|Thêm します thành động từ.|
+n1-411|指摘|してき|shiteki|chỉ ra|Danh từ|N1|{先生:せんせい}に {誤:あやま}りを {指摘:してき}されました。|sensei ni ayamari o shiteki saremashita.|Tôi được thầy chỉ ra lỗi sai.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-412|反論|はんろん|hanron|phản biện|Danh từ|N1|{彼:かれ}の {意見:いけん}に {反論:はんろん}しました。|kare no iken ni hanron shimashita.|Tôi đã phản biện ý kiến của anh ấy.|Thêm します thành động từ.|
+n1-413|論点|ろんてん|ronten|luận điểm, điểm tranh luận|Danh từ|N1|{論点:ろんてん}を {三:みっ}つに {絞:しぼ}りましょう。|ronten o mittsu ni shiborimashou.|Hãy thu về ba điểm tranh luận.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-414|前提|ぜんてい|zentei|tiền đề|Danh từ|N1|{結婚:けっこん}を {前提:ぜんてい}に {付:つ}き{合:あ}って います。|kekkon o zentei ni tsukiatte imasu.|Họ quen nhau với tiền đề là kết hôn.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-415|仮説|かせつ|kasetsu|giả thuyết|Danh từ|N1|{仮説:かせつ}を {立:た}てて {実験:じっけん}します。|kasetsu o tatete jikken shimasu.|Lập giả thuyết rồi thí nghiệm.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-416|検証|けんしょう|kenshou|kiểm chứng|Danh từ|N1|{安全:あんぜん}{性:せい}を {検証:けんしょう}する {必要:ひつよう}が あります。|anzensei o kenshou suru hitsuyou ga arimasu.|Cần kiểm chứng độ an toàn.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-417|立証|りっしょう|risshou|chứng minh|Danh từ|N1|{弁護:べんご}{士:し}は {彼:かれ}の {無実:むじつ}を {立証:りっしょう}しました。|bengoshi wa kare no mujitsu o risshou shimashita.|Luật sư đã chứng minh anh ấy vô tội.|Thêm します thành động từ.|
+n1-418|矛先|ほこさき|hokosaki|mũi nhọn (công kích)|Danh từ|N1|{批判:ひはん}の {矛先:ほこさき}が {社長:しゃちょう}に {向:む}かいました。|hihan no hokosaki ga shachou ni mukaimashita.|Mũi nhọn chỉ trích hướng vào giám đốc.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-419|根底|こんてい|kontei|nền tảng, gốc rễ|Danh từ|N1|この {考:かんが}えの {根底:こんてい}には {平等:びょうどう}が あります。|kono kangae no kontei ni wa byoudou ga arimasu.|Gốc rễ của suy nghĩ này là sự bình đẳng.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-420|概念|がいねん|gainen|khái niệm|Danh từ|N1|{時間:じかん}の {概念:がいねん}は {文化:ぶんか}に よって {違:ちが}います。|jikan no gainen wa bunka ni yotte chigaimasu.|Khái niệm thời gian khác nhau theo văn hóa.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-421|抽象的|ちゅうしょうてき|chuushouteki|trừu tượng|Tính từ な|N1|{説明:せつめい}が {抽象:ちゅうしょう}{的:てき}で {分:わ}かりにくいです。|setsumei ga chuushoutekide wakarinikui desu.|Lời giải thích trừu tượng nên khó hiểu.|Trước danh từ thêm な.|
+n1-422|本質|ほんしつ|honshitsu|bản chất|Danh từ|N1|{問題:もんだい}の {本質:ほんしつ}を {見:み}{失:うしな}っては いけません。|mondai no honshitsu o miushinatte wa ikemasen.|Không được đánh mất bản chất của vấn đề.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-423|側面|そくめん|sokumen|khía cạnh, mặt bên|Danh từ|N1|{人:ひと}には いろいろな {側面:そくめん}が あります。|hito ni wa iroiro na sokumen ga arimasu.|Con người có nhiều khía cạnh.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+n1-424|究明|きゅうめい|kyuumei|làm rõ, truy tìm nguyên nhân|Danh từ|N1|{事故:じこ}の {原因:げんいん}を {究明:きゅうめい}します。|jiko no gen'in o kyuumei shimasu.|Chúng tôi sẽ làm rõ nguyên nhân tai nạn.|Thêm します thành động từ.|
+n1-425|弁明|べんめい|benmei|biện minh|Danh từ|N1|{彼:かれ}は {弁明:べんめい}の {機会:きかい}を {求:もと}めました。|kare wa benmei no kikai o motomemashita.|Anh ấy xin cơ hội biện minh.|Từ của bài “Vì là dịp, dẫu là, còn cái thằng này thì”.|
+#L6-33 
+n1-426|財政|ざいせい|zaisei|tài chính (công)|Danh từ|N1|{市:し}の {財政:ざいせい}は {厳:きび}しい {状態:じょうたい}です。|shi no zaisei wa kibishii joutai desu.|Tài chính của thành phố đang khó khăn.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-427|税収|ぜいしゅう|zeishuu|nguồn thu thuế|Danh từ|N1|{景気:けいき}が よく なり、{税収:ぜいしゅう}が {増:ふ}えました。|keiki ga yoku nari, zeishuu ga fuemashita.|Kinh tế khá lên nên thu thuế tăng.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-428|歳出|さいしゅつ|saishutsu|chi ngân sách|Danh từ|N1|{政府:せいふ}は {歳出:さいしゅつ}を {見:み}{直:なお}しました。|seifu wa saishutsu o minaoshimashita.|Chính phủ đã xem lại chi ngân sách.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-429|削減|さくげん|sakugen|cắt giảm|Danh từ|N1|{費用:ひよう}を {一割:いちわり} {削減:さくげん}しました。|hiyou o ichiwari sakugen shimashita.|Chúng tôi đã cắt giảm mười phần trăm chi phí.|Thêm します thành động từ.|
+n1-430|投資|とうし|toushi|đầu tư|Danh từ|N1|{教育:きょういく}への {投資:とうし}は {大切:たいせつ}です。|kyouiku e no toushi wa taisetsu desu.|Đầu tư cho giáo dục rất quan trọng.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-431|融資|ゆうし|yuushi|cho vay vốn|Danh từ|N1|{銀行:ぎんこう}から {融資:ゆうし}を {受:う}けました。|ginkou kara yuushi o ukemashita.|Tôi được ngân hàng cho vay vốn.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-432|株価|かぶか|kabuka|giá cổ phiếu|Danh từ|N1|{会社:かいしゃ}の {株価:かぶか}が {急:きゅう}に {下:さ}がりました。|kaisha no kabuka ga kyuuni sagarimashita.|Giá cổ phiếu công ty tụt đột ngột.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-433|為替|かわせ|kawase|hối đoái|Danh từ|N1|{為替:かわせ}の {影響:えいきょう}で {輸入:ゆにゅう}{品:ひん}が {高:たか}く なりました。|kawase no eikyou de yunyuuhin ga takaku narimashita.|Do tỷ giá hối đoái, hàng nhập đắt lên.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-434|金利|きんり|kinri|lãi suất|Danh từ|N1|{金利:きんり}が {上:あ}がると、{借:か}りる {人:ひと}が {減:へ}ります。|kinri ga agaru to, kariru hito ga herimasu.|Lãi suất tăng thì ít người vay hơn.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-435|停滞|ていたい|teitai|đình trệ|Danh từ|N1|{経済:けいざい}の {停滞:ていたい}が {続:つづ}いて います。|keizai no teitai ga tsuzuite imasu.|Kinh tế đình trệ kéo dài.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-436|促進|そくしん|sokushin|thúc đẩy|Danh từ|N1|{市:し}は {観光:かんこう}を {促進:そくしん}して います。|shi wa kankou o sokushin shite imasu.|Thành phố đang thúc đẩy du lịch.|Thêm します thành động từ.|
+n1-437|規制|きせい|kisei|quy chế, hạn chế|Danh từ|N1|{車:くるま}の {通行:つうこう}を {規制:きせい}します。|kuruma no tsuukou o kisei shimasu.|Hạn chế xe cộ lưu thông.|Thêm します thành động từ.|
+n1-438|緩和|かんわ|kanwa|nới lỏng, làm dịu|Danh từ|N1|{政府:せいふ}は {規制:きせい}を {緩和:かんわ}しました。|seifu wa kisei o kanwa shimashita.|Chính phủ nới lỏng quy chế.|Thêm します thành động từ.|
+n1-439|独自|どくじ|dokuji|độc đáo, riêng|Tính từ な|N1|{会社:かいしゃ}は {独自:どくじ}の {技術:ぎじゅつ}を {持:も}って います。|kaisha wa dokuji no gijutsu o motte imasu.|Công ty có công nghệ riêng.|Trước danh từ thêm な.|
+n1-440|見込み|みこみ|mikomi|triển vọng, dự kiến|Danh từ|N1|{工事:こうじ}は {来月:らいげつ} {終:お}わる {見込:みこ}みです。|kouji wa raigetsu owaru mikomi desu.|Công trình dự kiến xong tháng sau.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-441|打撃|だげき|dageki|đòn giáng, thiệt hại|Danh từ|N1|{台風:たいふう}は {農家:のうか}に {大:おお}きな {打撃:だげき}を {与:あた}えました。|taifuu wa nouka ni ookina dageki o ataemashita.|Cơn bão giáng đòn nặng vào nhà nông.|Từ của bài “Có làm cũng chẳng, kể từ khi, rốt cuộc không”.|
+n1-442|破綻|はたん|hatan|đổ vỡ, phá sản|Danh từ|N1|{計画:けいかく}は {途中:とちゅう}で {破綻:はたん}しました。|keikaku wa tochuu de hatan shimashita.|Kế hoạch đổ vỡ giữa chừng.|Thêm します thành động từ.|
+#L6-34 
+n1-443|遺伝|いでん|iden|di truyền|Danh từ|N1|{目:め}の {色:いろ}は {遺伝:いでん}します。|me no iro wa iden shimasu.|Màu mắt có tính di truyền.|Thêm します thành động từ.|
+n1-444|細胞|さいぼう|saibou|tế bào|Danh từ|N1|{体:からだ}は {多:おお}くの {細胞:さいぼう}から できて います。|karada wa ooku no saibou kara dekite imasu.|Cơ thể gồm nhiều tế bào.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-445|免疫|めんえき|men'eki|miễn dịch|Danh từ|N1|よく {眠:ねむ}ると {免疫:めんえき}が {高:たか}まります。|yoku nemuru to men'eki ga takamarimasu.|Ngủ ngon thì miễn dịch tăng.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-446|治癒|ちゆ|chiyu|chữa khỏi, lành|Danh từ|N1|{傷:きず}は {自然:しぜん}に {治癒:ちゆ}しました。|kizu wa shizenni chiyu shimashita.|Vết thương tự lành.|Thêm します thành động từ.|
+n1-447|臨床|りんしょう|rinshou|lâm sàng|Danh từ|N1|{新:あたら}しい {薬:くすり}の {臨床:りんしょう}{試験:しけん}が {始:はじ}まりました。|atarashii kusuri no rinshoushiken ga hajimarimashita.|Bắt đầu thử nghiệm lâm sàng thuốc mới.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-448|発症|はっしょう|hasshou|phát bệnh|Danh từ|N1|{感染:かんせん}しても {発症:はっしょう}しない {人:ひと}が います。|kansen shite mo hasshou shinai hito ga imasu.|Có người nhiễm mà không phát bệnh.|Thêm します thành động từ.|
+n1-449|潜伏|せんぷく|senpuku|ủ bệnh, ẩn náu|Danh từ|N1|{潜伏期間:せんぷくきかん}は {約:やく} {一週間:いっしゅうかん}です。|senpukukikan wa yaku isshuukan desu.|Thời gian ủ bệnh khoảng một tuần.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-450|投与|とうよ|touyo|cho dùng thuốc|Danh từ|N1|{医者:いしゃ}は {患者:かんじゃ}に {薬:くすり}を {投与:とうよ}しました。|isha wa kanja ni kusuri o touyo shimashita.|Bác sĩ cho bệnh nhân dùng thuốc.|Thêm します thành động từ.|
+n1-451|処方|しょほう|shohou|kê đơn|Danh từ|N1|{医師:いし}が {薬:くすり}を {処方:しょほう}します。|ishi ga kusuri o shohou shimasu.|Bác sĩ kê đơn thuốc.|Thêm します thành động từ.|
+n1-452|摂取|せっしゅ|sesshu|hấp thụ, nạp vào|Danh từ|N1|{塩分:えんぶん}の {摂取:せっしゅ}を {控:ひか}えて います。|enbun no sesshu o hikaete imasu.|Tôi đang hạn chế nạp muối.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-453|蓄積|ちくせき|chikuseki|tích tụ|Danh từ|N1|{疲労:ひろう}の {蓄積:ちくせき}に {注意:ちゅうい}して ください。|hirou no chikuseki ni chuui shite kudasai.|Hãy chú ý mệt mỏi tích tụ.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-454|衛生|えいせい|eisei|vệ sinh|Danh từ|N1|{店:みせ}の {衛生:えいせい}を {保:たも}つ ことが {大切:たいせつ}です。|mise no eisei o tamotsu koto ga taisetsu desu.|Giữ vệ sinh cho quán là quan trọng.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-455|清潔|せいけつ|seiketsu|sạch sẽ|Tính từ な|N1|{台所:だいどころ}は いつも {清潔:せいけつ}です。|daidokoro wa itsumo seiketsu desu.|Bếp lúc nào cũng sạch sẽ.|Trước danh từ thêm な.|
+n1-456|飢餓|きが|kiga|nạn đói|Danh từ|N1|{世界:せかい}には {飢餓:きが}に {苦:くる}しむ {人:ひと}が います。|sekai ni wa kiga ni kurushimu hito ga imasu.|Trên thế giới có người khổ vì nạn đói.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-457|寿命|じゅみょう|jumyou|tuổi thọ|Danh từ|N1|{日本人:にほんじん}の {平均:へいきん} {寿命:じゅみょう}は {長:なが}いです。|nihonjin no heikin jumyou wa nagai desu.|Tuổi thọ trung bình của người Nhật cao.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-458|老化|ろうか|rouka|lão hóa|Danh từ|N1|{運動:うんどう}は {老化:ろうか}を {遅:おく}らせます。|undou wa rouka o okurasemasu.|Vận động làm chậm lão hóa.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+n1-459|持病|じびょう|jibyou|bệnh mạn tính sẵn có|Danh từ|N1|{父:ちち}は {持病:じびょう}が あります。|chichi wa jibyou ga arimasu.|Bố tôi có bệnh mạn tính.|Từ của bài “Trái hẳn, hơn cả, đến mức như”.|
+#L6-35 
+n1-460|随筆|ずいひつ|zuihitsu|tùy bút|Danh từ|N1|{古:ふる}い {随筆:ずいひつ}を {読:よ}むのが {好:す}きです。|furui zuihitsu o yomu no ga suki desu.|Tôi thích đọc tùy bút cổ.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-461|風刺|ふうし|fuushi|châm biếm|Danh từ|N1|この {漫画:まんが}は {政治:せいじ}を {風刺:ふうし}して います。|kono manga wa seiji o fuushi shite imasu.|Truyện tranh này châm biếm chính trị.|Thêm します thành động từ.|
+n1-462|比喩|ひゆ|hiyu|phép ẩn dụ, ví von|Danh từ|N1|{詩:し}には {比喩:ひゆ}が {多:おお}く {使:つか}われます。|shi ni wa hiyu ga ooku tsukawaremasu.|Trong thơ dùng nhiều phép ví von.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-463|描写|びょうしゃ|byousha|miêu tả|Danh từ|N1|{雪:ゆき}の {描写:びょうしゃ}が {美:うつく}しい {小説:しょうせつ}です。|yuki no byousha ga utsukushii shousetsu desu.|Đó là tiểu thuyết có đoạn tả tuyết rất đẹp.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-464|執筆|しっぴつ|shippitsu|chấp bút, viết|Danh từ|N1|{作家:さっか}は {毎朝:まいあさ} {四時:よじ}から {執筆:しっぴつ}します。|sakka wa maiasa yoji kara shippitsu shimasu.|Nhà văn viết từ bốn giờ mỗi sáng.|Thêm します thành động từ.|
+n1-465|題材|だいざい|daizai|đề tài, chất liệu|Danh từ|N1|{戦争:せんそう}を {題材:だいざい}に した {映画:えいが}を {見:み}ました。|sensou o daizai ni shita eiga o mimashita.|Tôi xem phim lấy đề tài chiến tranh.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-466|筆者|ひっしゃ|hissha|người viết|Danh từ|N1|{筆者:ひっしゃ}の {言:い}いたい ことを まとめましょう。|hissha no iitai koto o matomemashou.|Hãy tóm lại điều người viết muốn nói.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-467|叙述|じょじゅつ|jojutsu|tường thuật|Danh từ|N1|{歴史:れきし}の {叙述:じょじゅつ}は {正確:せいかく}で なければ なりません。|rekishi no jojutsu wa seikakude nakereba narimasen.|Tường thuật lịch sử phải chính xác.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-468|文体|ぶんたい|buntai|văn phong|Danh từ|N1|{彼:かれ}の {文体:ぶんたい}は {簡潔:かんけつ}です。|kare no buntai wa kanketsu desu.|Văn phong của ông ấy ngắn gọn.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-469|古典|こてん|koten|cổ điển, tác phẩm cổ|Danh từ|N1|{学校:がっこう}で {古典:こてん}を {学:まな}びました。|gakkou de koten o manabimashita.|Tôi học văn cổ ở trường.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-470|口語|こうご|kougo|khẩu ngữ|Danh từ|N1|{口語:こうご}と {文語:ぶんご}は {違:ちが}います。|kougo to bungo wa chigaimasu.|Khẩu ngữ và văn viết khác nhau.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-471|朗読|ろうどく|roudoku|đọc diễn cảm|Danh từ|N1|{子:こ}どもたちに {物語:ものがたり}を {朗読:ろうどく}しました。|kodomotachi ni monogatari o roudoku shimashita.|Tôi đọc truyện diễn cảm cho các em.|Thêm します thành động từ.|
+n1-472|感受性|かんじゅせい|kanjusei|độ nhạy cảm|Danh từ|N1|{若:わか}い {人:ひと}は {感受:かんじゅ}{性:せい}が {豊:ゆた}かです。|wakai hito wa kanjusei ga yutaka desu.|Người trẻ giàu cảm nhận.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-473|創作|そうさく|sousaku|sáng tác|Danh từ|N1|この {話:はなし}は {私:わたし}の {創作:そうさく}です。|kono hanashi wa watashi no sousaku desu.|Câu chuyện này do tôi sáng tác.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-474|盗作|とうさく|tousaku|đạo văn|Danh từ|N1|{盗作:とうさく}の {疑:うたが}いで {本:ほん}の {販売:はんばい}が {止:と}まりました。|tousaku no utagai de hon no hanbai ga tomarimashita.|Sách bị ngừng bán vì nghi đạo văn.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+n1-475|簡潔|かんけつ|kanketsu|ngắn gọn, súc tích|Tính từ な|N1|{要点:ようてん}を {簡潔:かんけつ}に {話:はな}して ください。|youten o kanketsuni hanashite kudasai.|Hãy nói ngắn gọn ý chính.|Trước danh từ thêm な.|
+n1-476|味わい|あじわい|ajiwai|hương vị, ý vị|Danh từ|N1|{古:ふる}い {建物:たてもの}には {味:あじ}わいが あります。|furui tatemono ni wa ajiwai ga arimasu.|Tòa nhà cổ có nét riêng đáng thưởng thức.|Từ của bài “Có phải ... đâu, hằng mong, không khỏi”.|
+#L6-36 
+n1-477|開拓|かいたく|kaitaku|khai phá, mở mang|Danh từ|N1|{祖先:そせん}は この {土地:とち}を {開拓:かいたく}しました。|sosen wa kono tochi o kaitaku shimashita.|Tổ tiên đã khai phá vùng đất này.|Thêm します thành động từ.|
+n1-478|開発|かいはつ|kaihatsu|phát triển, khai thác|Danh từ|N1|{新:あたら}しい {薬:くすり}を {開発:かいはつ}して います。|atarashii kusuri o kaihatsu shite imasu.|Họ đang phát triển thuốc mới.|Thêm します thành động từ.|
+n1-479|過疎|かそ|kaso|thưa dân|Danh từ|N1|{過疎:かそ}の {村:むら}に {若者:わかもの}が {戻:もど}って きました。|kaso no mura ni wakamono ga modotte kimashita.|Người trẻ quay lại ngôi làng thưa dân.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-480|集落|しゅうらく|shuuraku|xóm, cụm dân cư|Danh từ|N1|{山:やま}の {奥:おく}に {小:ちい}さな {集落:しゅうらく}が あります。|yama no oku ni chiisana shuuraku ga arimasu.|Sâu trong núi có một xóm nhỏ.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-481|伐採|ばっさい|bassai|đốn cây|Danh từ|N1|{森:もり}の {伐採:ばっさい}が {問題:もんだい}に なって います。|mori no bassai ga mondai ni natte imasu.|Việc đốn rừng đang thành vấn đề.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-482|漁業|ぎょぎょう|gyogyou|ngư nghiệp|Danh từ|N1|この {町:まち}は {漁業:ぎょぎょう}で {栄:さか}えました。|kono machi wa gyogyou de sakaemashita.|Thị trấn này phồn thịnh nhờ ngư nghiệp.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-483|農耕|のうこう|noukou|canh tác|Danh từ|N1|{農耕:のうこう}が {始:はじ}まり、{人:ひと}は {村:むら}を {作:つく}りました。|noukou ga hajimari, hito wa mura o tsukurimashita.|Canh tác ra đời, con người lập làng.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-484|豊作|ほうさく|housaku|được mùa|Danh từ|N1|{今年:ことし}は {米:こめ}が {豊作:ほうさく}です。|kotoshi wa komega housaku desu.|Năm nay lúa được mùa.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-485|凶作|きょうさく|kyousaku|mất mùa|Danh từ|N1|{夏:なつ}が {寒:さむ}くて {凶作:きょうさく}に なりました。|natsu ga samukute kyousaku ni narimashita.|Mùa hè lạnh nên mất mùa.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-486|肥料|ひりょう|hiryou|phân bón|Danh từ|N1|{畑:はたけ}に {肥料:ひりょう}を まきました。|hatake ni hiryou o makimashita.|Tôi rải phân bón ra ruộng.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-487|土壌|どじょう|dojou|thổ nhưỡng, đất|Danh từ|N1|この {土壌:どじょう}は {野菜:やさい}に {向:む}いて います。|kono dojou wa yasai ni muite imasu.|Đất này hợp trồng rau.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-488|栽培|さいばい|saibai|trồng trọt|Danh từ|N1|{温室:おんしつ}で いちごを {栽培:さいばい}して います。|onshitsu de ichigo o saibai shite imasu.|Tôi trồng dâu trong nhà kính.|Thêm します thành động từ.|
+n1-489|品種|ひんしゅ|hinshu|giống (cây, vật)|Danh từ|N1|{米:こめ}には {多:おお}くの {品種:ひんしゅ}が あります。|komeniha ooku no hinshu ga arimasu.|Lúa có nhiều giống.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-490|出荷|しゅっか|shukka|xuất hàng|Danh từ|N1|{朝:あさ}{早:はや}く {野菜:やさい}を {出荷:しゅっか}します。|asahayaku yasai o shukka shimasu.|Sáng sớm chúng tôi xuất rau đi.|Thêm します thành động từ.|
+n1-491|担い手|にないて|ninaite|người gánh vác|Danh từ|N1|{伝統:でんとう}の {担:にな}い{手:て}が {減:へ}って います。|dentou no ninaite ga hette imasu.|Người gánh vác truyền thống đang ít đi.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-492|後継者|こうけいしゃ|koukeisha|người kế nghiệp|Danh từ|N1|{店:みせ}の {後継:こうけい}{者:しゃ}が {見:み}つかりません。|mise no koukeisha ga mitsukarimasen.|Chưa tìm được người kế nghiệp quán.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+n1-493|恵み|めぐみ|megumi|ơn huệ, của trời cho|Danh từ|N1|{海:うみ}の {恵:めぐ}みに {感謝:かんしゃ}します。|umi no megumi ni kansha shimasu.|Chúng tôi biết ơn của cải từ biển.|Từ của bài “Như muốn nói, theo cách của mình, cốt để”.|
+#L6-37 
+n1-494|振る舞う|ふるまう|furumau|cư xử; thết đãi|Động từ nhóm 1|N1|{彼:かれ}は いつも {明:あか}るく {振:ふ}る{舞:ま}います。|kare wa itsumo akaruku furumaimasu.|Anh ấy luôn cư xử vui vẻ.|Thể て: ふるまって; thể ない: ふるまわない.|
+n1-495|装う|よそおう|yosoou|giả vờ; ăn vận|Động từ nhóm 1|N1|{平静:へいせい}を {装:よそお}って {話:はな}しました。|heisei o yosootte hanashimashita.|Tôi giả vờ bình tĩnh mà nói.|Thể て: よそおって; thể ない: よそおわない.|
+n1-496|欺く|あざむく|azamuku|lừa dối|Động từ nhóm 1|N1|{彼:かれ}は {友人:ゆうじん}を {欺:あざむ}きました。|kare wa yuujin o azamukimashita.|Anh ta lừa dối bạn mình.|Thể て: あざむいて; thể ない: あざむかない.|
+n1-497|仰ぐ|あおぐ|aogu|ngước nhìn; xin (chỉ dạy)|Động từ nhóm 1|N1|{空:そら}を {仰:あお}いで {深:ふか}く {息:いき}を {吸:す}いました。|sora o aoide fukaku iki o suimashita.|Tôi ngước nhìn trời, hít thật sâu.|Thể て: あおいで; thể ない: あおがない.|
+n1-498|慕う|したう|shitau|yêu mến, ngưỡng mộ|Động từ nhóm 1|N1|{生徒:せいと}は {先生:せんせい}を {慕:した}って います。|seito wa sensei o shitatte imasu.|Học trò yêu mến thầy.|Thể て: したって; thể ない: したわない.|
+n1-499|諭す|さとす|satosu|khuyên bảo|Động từ nhóm 1|N1|{母:はは}は {静:しず}かに {弟:おとうと}を {諭:さと}しました。|haha wa shizukani otouto o satoshimashita.|Mẹ nhẹ nhàng khuyên bảo em trai.|Thể て: さとして; thể ない: さとさない.|
+n1-500|促す|うながす|unagasu|giục, thúc|Động từ nhóm 1|N1|{医者:いしゃ}は {父:ちち}に {休養:きゅうよう}を {促:うなが}しました。|isha wa chichi ni kyuuyou o unagashimashita.|Bác sĩ giục bố tôi nghỉ ngơi.|Thể て: うながして; thể ない: うながさない.|
+n1-501|戒める|いましめる|imashimeru|răn, cảnh tỉnh|Động từ nhóm 2|N1|{自分:じぶん}の {油断:ゆだん}を {戒:いまし}めました。|jibun no yudan o imashimemashita.|Tôi tự răn mình chớ lơ là.|Thể て: いましめて; thể ない: いましめない.|
+n1-502|免れる|まぬがれる|manugareru|thoát, tránh được|Động từ nhóm 2|N1|{幸:さいわ}い {大:おお}きな {被害:ひがい}を {免:まぬが}れました。|saiwai ookina higai o manugaremashita.|May mà tránh được thiệt hại lớn.|Thể て: まぬがれて; thể ない: まぬがれない.|
+n1-503|委ねる|ゆだねる|yudaneru|giao phó|Động từ nhóm 2|N1|{判断:はんだん}を {専門:せんもん}{家:か}に {委:ゆだ}ねます。|handan o senmonka ni yudanemasu.|Tôi giao phó việc phán đoán cho chuyên gia.|Thể て: ゆだねて; thể ない: ゆだねない.|
+n1-504|携わる|たずさわる|tazusawaru|tham gia, làm (nghề)|Động từ nhóm 1|N1|{長年:ながねん} {教育:きょういく}に {携:たずさ}わって きました。|naganen kyouiku ni tazusawatte kimashita.|Tôi làm giáo dục đã nhiều năm.|Thể て: たずさわって; thể ない: たずさわらない.|
+n1-505|覆す|くつがえす|kutsugaesu|lật ngược|Động từ nhóm 1|N1|{新:あたら}しい {証拠:しょうこ}が {判決:はんけつ}を {覆:くつがえ}しました。|atarashii shouko ga hanketsu o kutsugaeshimashita.|Chứng cứ mới lật ngược phán quyết.|Thể て: くつがえして; thể ない: くつがえさない.|
+n1-506|滞る|とどこおる|todokooru|ứ đọng, trì trệ|Động từ nhóm 1|N1|{家賃:やちん}の {支払:しはら}いが {滞:とどこお}って います。|yachin no shiharai ga todokootte imasu.|Tiền nhà đang bị trả chậm.|Thể て: とどこおって; thể ない: とどこおらない.|
+n1-507|紛れる|まぎれる|magireru|lẫn vào; khuây khỏa|Động từ nhóm 2|N1|{犯人:はんにん}は {人混:ひとご}みに {紛:まぎ}れました。|hannin wa hitogomi ni magiremashita.|Tên tội phạm lẫn vào đám đông.|Thể て: まぎれて; thể ない: まぎれない.|
+n1-508|阻む|はばむ|habamu|cản trở|Động từ nhóm 1|N1|{大雪:おおゆき}が {救助:きゅうじょ}を {阻:はば}みました。|ooyuki ga kyuujo o habamimashita.|Tuyết lớn cản trở việc cứu hộ.|Thể て: はばんで; thể ない: はばまない.|
+n1-509|募る|つのる|tsunoru|kêu gọi; dồn lên|Động từ nhóm 1|N1|{不安:ふあん}が {日:ひ}ごとに {募:つの}ります。|fuan ga higoto ni tsunorimasu.|Nỗi lo mỗi ngày một dồn lên.|Thể て: つのって; thể ない: つのらない.|
+n1-510|潤う|うるおう|uruou|ẩm, thấm nhuần; khấm khá|Động từ nhóm 1|N1|{雨:あめ}で {畑:はたけ}が {潤:うるお}いました。|ame de hatake ga uruoimashita.|Ruộng thấm nước nhờ mưa.|Thể て: うるおって; thể ない: うるおわない.|
 `);

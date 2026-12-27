@@ -24,6 +24,7 @@ JP.skills = (() => {
     const extra = (JP.data.listening || []).map(t => ({id: t.id, group: "Nghe hiểu", title: t.title, lines: t.lines, qs: t.qs, lesson: t.lesson}));
     return talks.concat(extra, games, lessons);
   }
+  const male = (L, i) => [...new Set(L.map(l => l[0]))].indexOf(L[i][0]) % 2 === 1;
   const fullText = x => x.lines.map(l => u.yomi(l[1])).join(" ");
   function mc(kind, item, i) {
     const q = item.qs[i]; if (!q) return null;
@@ -39,7 +40,7 @@ JP.skills = (() => {
     m = /^listen:dict-([^#]+)#0$/.exec(src);
     if (m) return C.vocab[m[1]] ? dictQ(C.vocab[m[1]]) : null;
     m = /^listen:([^#]+)#(\d+)$/.exec(src);
-    if (m) { const x = listenings().find(y => y.id === m[1]), q = x && mc("listen", x, +m[2]); if (q) { q.listenOnly = true; q.say = fullText(x); q.sayAfter = false; } return q || null; }
+    if (m) { const x = listenings().find(y => y.id === m[1]), q = x && mc("listen", x, +m[2]); if (q) { q.listenOnly = true; q.say = fullText(x); q.sayLines = x.lines; q.sayAfter = false; } return q || null; }
     return null;
   }
 
@@ -141,8 +142,8 @@ JP.skills = (() => {
         <div id="skScript" hidden>${x.lines.map(l => `<div class="sk-line"><b>${u.esc(l[0])}</b><span><span class="jp" lang="ja">${u.ruby(l[1])}</span><small class="muted">${u.esc(l[2])}</small></span></div>`).join("")}</div></section>
       <div id="qz"></div>`;
     wireSpeeds(root);
-    u.$("#skAll", root).onclick = () => JP.speech.speak(fullText(x), rate);
-    u.$$("[data-line]", root).forEach(b => b.onclick = () => JP.speech.speak(x.lines[+b.dataset.line][1], rate));
+    u.$("#skAll", root).onclick = () => JP.speech.speakLines(x.lines, rate);
+    u.$$("[data-line]", root).forEach(b => b.onclick = () => JP.speech.speak(x.lines[+b.dataset.line][1], rate, male(x.lines, +b.dataset.line)));
     u.$$("[data-peek]", root).forEach(b => b.onclick = () => { const l = x.lines[+b.dataset.peek]; hinted = true; u.$("#skOne", root).innerHTML = `<div class="sk-line"><b>${u.esc(l[0])}</b><span><span class="jp" lang="ja">${u.ruby(l[1])}</span><small class="muted">${u.esc(l[2])}</small></span></div>`; });
     u.$("#skShow", root).onclick = e => { const p = u.$("#skScript", root); p.hidden = !p.hidden; if (!p.hidden) hinted = true; e.currentTarget.textContent = p.hidden ? "Xem lời thoại và bản dịch" : "Ẩn lời thoại"; };
     if (x.qs.length) quiz(u.$("#qz", root), x.qs.map((q, i) => mc("listen", x, i)), "Nghe hiểu", "listen", () => hinted);
@@ -170,7 +171,7 @@ JP.skills = (() => {
       ${words(text)}${grams.length ? `<p class="muted small">Ngữ pháp của bài liên quan: ${grams.map(g => u.esc(u.plain(g.title))).join(" · ")}</p>` : ""}
       <section class="card" id="skRole"><h2>Đóng vai</h2><p class="muted small">Chọn vai của bạn. Máy đọc vai kia; đến lượt bạn, hãy nói trước rồi mới xem câu mẫu.</p>
         <div class="row wrap">${roles.map(r => `<button class="btn" data-role="${u.esc(r)}">Tôi là ${u.esc(r)}</button>`).join("")}<a class="btn ghost" href="#listen/${t.id}">Nghe hiểu bài này</a></div></section>`;
-    u.$$("[data-line]", root).forEach(b => b.onclick = () => JP.speech.speak(t.lines[+b.dataset.line][1], rate));
+    u.$$("[data-line]", root).forEach(b => b.onclick = () => JP.speech.speak(t.lines[+b.dataset.line][1], rate, male(t.lines, +b.dataset.line)));
     const box = u.$("#skRole", root);
     u.$$("[data-role]", root).forEach(b => b.onclick = () => play(b.dataset.role));
     function play(role) {
