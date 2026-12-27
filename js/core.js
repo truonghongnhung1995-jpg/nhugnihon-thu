@@ -1,7 +1,7 @@
 /* Lõi ứng dụng: không gian tên, tiện ích, mạng, giọng nói. Không phụ thuộc thư viện ngoài. */
 window.JP = window.JP || {};
 JP.data = JP.data || {};
-JP.VERSION = "3.2.5-n4.1.9";
+JP.VERSION = "3.2.6-n4.1.10";
 
 /* ---------- Tiện ích ---------- */
 JP.u = (() => {
@@ -148,7 +148,7 @@ JP.speech = (() => {
     el.querySelector("button").onclick = () => speak(text, rate);
     clearTimeout(chip.t); chip.t = setTimeout(() => { el.hidden = true; }, 1000);
   }
-  function stop() { if (current) { current.pause(); current = null; } if (synth) synth.cancel(); }
+  function stop() { ++seq; /* tiếng đang tải dở cũng không được phát chen vào */ if (hearing) { hearing.off = true; try { hearing.r.abort(); } catch (e) {} } if (current) { current.pause(); current = null; } if (synth) synth.cancel(); }
   function speak(text, rate) {
     text = JP.u.yomi(text); /* Đọc theo furigana để giọng máy không đọc sai Kanji */
     const rec = recorded(text);
@@ -209,16 +209,42 @@ JP.speech = (() => {
     if (!JP.net.online) return {ok: false, reason: "Nhận diện giọng nói cần Internet. Bạn đang offline."};
     return {ok: true};
   }
-  function listen() {
+  /* Một lượt nghe. Trên iPhone, Safari đôi khi tự ngắt (lỗi "aborted"), nhất là khi vừa phát tiếng xong:
+     chờ tiếng tắt hẳn rồi mới nghe, bị ngắt thì tự thử lại một lần, và giữ phần chữ đã nghe được trước khi bị ngắt. */
+  let hearing = null;
+  const SAY = {"not-allowed": "Bạn chưa cho phép dùng micro.", "service-not-allowed": "Máy đang tắt phần nhận giọng nói.", "no-speech": "Không nghe thấy tiếng nói. Hãy thử lại gần micro hơn.", network: "Lỗi mạng khi nhận diện giọng nói.", aborted: "Máy ngắt micro giữa chừng. Hãy thử lại."};
+  const micErr = code => Object.assign(new Error(SAY[code] || "Không nhận diện được (" + code + ")."), {code});
+  function hearOnce() {
     return new Promise((resolve, reject) => {
-      const st = recStatus(); if (!st.ok) return reject(new Error(st.reason));
-      const r = new Rec(); r.lang = "ja-JP"; r.interimResults = false; r.maxAlternatives = 5;
-      let done = false;
-      r.onresult = e => { done = true; const alts = []; for (const res of e.results) for (const a of res) alts.push(a.transcript); resolve(alts); };
-      r.onerror = e => { done = true; reject(new Error(e.error === "not-allowed" ? "Bạn chưa cho phép dùng micro." : e.error === "no-speech" ? "Không nghe thấy tiếng nói. Hãy thử lại gần micro hơn." : e.error === "network" ? "Lỗi mạng khi nhận diện giọng nói." : "Không nhận diện được (" + e.error + ").")); };
-      r.onend = () => { if (!done) resolve([]); };
-      try { r.start(); } catch (e) { reject(new Error("Không khởi động được micro.")); }
+      const r = new Rec(); r.lang = "ja-JP"; r.interimResults = true; r.maxAlternatives = 5;
+      let done = false, got = [], t = 0; const me = hearing = {r, off: false};
+      const end = (f, v) => { if (done) return; done = true; clearTimeout(t); if (hearing === me) hearing = null; f(v); };
+      r.onresult = e => { got = []; let fin = false; for (const res of e.results) { fin = fin || res.isFinal; for (const a of res) if (a.transcript) got.push(a.transcript); } if (fin) end(resolve, got); };
+      r.onerror = e => (got.length || me.fin) && !me.off ? end(resolve, got) : end(reject, micErr(me.off ? "cancel" : e.error || "aborted"));
+      r.onend = () => me.off ? end(reject, micErr("cancel")) : end(resolve, got);
+      me.stop = () => { if (me.fin) return; me.fin = true; try { r.stop(); } catch (e) {} setTimeout(() => end(resolve, got), 1500); }; t = setTimeout(me.stop, 8000);
+      try { r.start(); } catch (e) { end(reject, micErr("aborted")); }
     });
   }
-  return {speak, stop, status, packed, pieces, packUrl, warm, unlock, machine, voices: () => voices, ranked, score, sourceLabel, recLabel, recorded, canSay, audioKey, audioFiles, savedCount, download, removeDownloads, recStatus, listen, reload: load, lastSource: null};
+  const listenStop = () => { if (hearing) hearing.stop(); }; /* người học bấm Dừng */
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  async function listen() {
+    const st = recStatus(); if (!st.ok) throw new Error(st.reason);
+    stop(); await pause(150);
+    const t0 = Date.now();
+    try { return await hearOnce(); } catch (e) { if (e.code !== "aborted" || Date.now() - t0 > 4000) throw e; }
+    await pause(500); return hearOnce();
+  }
+  /* Thu giọng để tự nghe lại: chỉ nằm trong máy, không gửi đi đâu, không chấm điểm */
+  const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  async function record(max = 8000) {
+    stop(); const stream = await navigator.mediaDevices.getUserMedia({audio: true}), chunks = [], r = new MediaRecorder(stream);
+    r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise(res => { r.onstop = () => { stream.getTracks().forEach(t => t.stop()); res(chunks.length ? URL.createObjectURL(new Blob(chunks, {type: r.mimeType || chunks[0].type})) : ""); }; });
+    r.start(); const t = setTimeout(() => { if (r.state === "recording") r.stop(); }, max);
+    return {done, stop: () => { clearTimeout(t); if (r.state === "recording") r.stop(); }};
+  }
+  /* Phát lại bản thu bằng máy phát đã mở khóa, vì iPhone chặn máy phát mới tạo sau khi thu */
+  function playUrl(url) { stop(); ++seq; const a = current = getPlayer(); a.src = url; a.playbackRate = 1; return a.play(); }
+  return {speak, stop, status, packed, pieces, packUrl, warm, unlock, machine, voices: () => voices, ranked, score, sourceLabel, recLabel, recorded, canSay, audioKey, audioFiles, savedCount, download, removeDownloads, recStatus, listen, listenStop, canRecord, record, playUrl, reload: load, lastSource: null};
 })();
