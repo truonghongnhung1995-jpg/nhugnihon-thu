@@ -259,6 +259,16 @@ JP.more = (() => {
     const draw = st => { box.innerHTML = ["signed-out", "error"].includes(st.state) && !st.user ? `<section class="card row between wrap"><span style="flex:1 1 200px"><b>Giữ tiến độ học</b><br><small class="muted">${st.state === "error" ? u.esc(st.msg) : "Đăng nhập Google để tự lưu lên mạng và học tiếp trên máy khác."}</small></span><button class="btn primary">Đăng nhập Google</button></section>` : ""; const b = box.querySelector("button"); if (b) b.onclick = () => JP.sync.signIn(); };
     const off = JP.sync.on(st => box.isConnected ? draw(st) : off()); draw(JP.sync.status);
   };
+  /* Trang chủ gọn: một nút học, một lối vào phố, phần còn lại nằm trong "Xem thêm" */
+  const home3 = JP.views.home;
+  JP.views.home = (root, ...rest) => {
+    home3(root, ...rest); const q = s => root.querySelector(s), coach = q("#coach"), greet = q(".greet"); if (!coach || !greet) return;
+    const sync = root.firstElementChild !== greet ? root.firstElementChild : null, wel = q(".welcome"), les = [...root.children].find(e => e.querySelector && e !== coach && e.matches(".lesson-next, .lesson-card, [data-lesson]")) || [...root.children].find(e => /Bài tiếp theo/i.test(e.textContent) && e !== coach && !e.contains(coach));
+    if (les) les.remove(); /* đã có trong Học hôm nay */ greet.classList.add("slim"); greet.after(coach);
+    if (wel) { const p = document.createElement("p"); p.className = "small center"; p.innerHTML = `Đã biết chút tiếng Nhật? <a href="#practice/placement">Kiểm tra đầu vào, 20 câu</a>`; wel.replaceWith(p); coach.after(p); }
+    const w = q(".w3d-card"), s0 = q(".adv"), keep = new Set([greet, coach, w, s0, sync, coach.nextElementSibling]); const d = document.createElement("details"); d.className = "home-more"; d.innerHTML = "<summary>Xem thêm: chữ cái, Kanji, từ vựng, luyện kỹ năng, thống kê</summary>"; let open = false; try { open = localStorage.getItem("nhug-home-more") === "1"; } catch (e) { } d.open = open; d.addEventListener("toggle", () => { try { localStorage.setItem("nhug-home-more", d.open ? "1" : "0"); } catch (e) { } });
+    [...root.children].filter(e => !keep.has(e)).forEach(e => d.append(e)); if (w) root.append(w); if (s0) root.append(s0); root.append(d); if (sync) root.append(sync);
+  };
   const profile = JP.views.profile;
   JP.views.profile = (root, tab) => {
     profile(root, tab);

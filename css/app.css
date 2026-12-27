@@ -943,3 +943,15 @@ body.forest-playing .view > * { max-width: 960px; }
 @media (min-width: 900px) { #flowBar { bottom: 18px; } }
 .flow-go b, .flow-go small { display: block; }
 body.flowing .net-badge.on { display: none; }
+
+/* Trang chủ gọn */
+.greet.slim{padding-top:10px;padding-bottom:10px}.greet.slim .greet-pig svg{max-height:84px}.center{text-align:center}
+.plan-list.slim{list-style:none;padding:0;margin:12px 0 4px}.plan-list.slim li{display:block;padding:0;border:0}.plan-list.slim a{display:flex;align-items:center;gap:12px;padding:10px 4px;color:inherit;text-decoration:none;min-height:48px}.plan-list.slim a>span:nth-child(2){flex:1;min-width:0}.plan-list.slim b{display:block;font-weight:600;line-height:1.35}.plan-list.slim small{display:block}.plan-list.slim i{font-style:normal;font-size:22px;opacity:.45}
+.plan-edit summary,.home-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14.5px}.plan-edit summary::after,.home-more summary::after{content:"▾";margin-left:8px;opacity:.6}.plan-edit[open] summary::after,.home-more[open]>summary::after{content:"▴"}.home-more{margin:4px 0 16px}.home-more>summary{padding:4px 4px}.home-more>*+*{margin-top:14px}
+
+/* Học từng bước */
+.ls-sw{margin:0 0 12px}.ls-p{display:flex;align-items:center;gap:5px;margin:0 0 12px}.ls-p i{flex:1;height:6px;border-radius:6px;background:rgba(110,86,180,.18)}.ls-p i.on{background:var(--primary,#6b57b8)}.ls-p span{font-size:13px;font-weight:700;margin-left:6px;opacity:.75}
+.ls-b{min-height:40vh}.ls-b h2{line-height:1.35}.ls-o{display:grid;gap:10px;margin:14px 0 6px}.ls-o .opt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid rgba(110,86,180,.2);background:#fff;font:inherit;font-weight:600;font-size:17px;min-height:52px;cursor:pointer;color:inherit}.ls-o .right{border-color:#3f9270;background:#e4f4ec}.ls-o .wrong{border-color:#d98a84;background:#fdeceb}.ls-show{font-size:21px;margin:8px 0}.ls-f{min-height:1.5em}
+.ls-bar{position:sticky;bottom:12px;display:flex;gap:10px;padding:10px;margin-top:14px;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 4px 18px rgba(80,60,120,.16);z-index:5}.ls-bar .btn{flex:1;min-height:50px}.ls-bar [data-n]{flex:2}
+@media(max-width:760px){.ls-bar{bottom:calc(72px + env(safe-area-inset-bottom))}}
+.ls-on .net-badge.on{display:none}.ls-in .lesson-head p,.ls-in .lesson-head svg,.ls-in .lesson-head .mascot,.ls-in .lesson-head~.callout.warn{display:none}.ls-in .lesson-head h1{font-size:1.15rem;margin:0}

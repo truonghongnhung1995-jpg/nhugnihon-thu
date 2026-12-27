@@ -4,6 +4,26 @@
   const W = window.W3D;
   W.PLACE = W.PLACE || {}; W.TALKS = W.TALKS || {};
   W.PLACE.N3 = `
+plaza.info: 祭り 祝日 賑わう 抽選 当選
+plaza.cam: 観光 記念 髪型 化粧
+plaza.hana: 紅葉 森林 流れる 波
+plaza.sora: 蒸し暑い 涼む 日差し 日焼け 湿る 快晴 梅雨 湿気
+maingoi.yubin: 招待状 年賀状 贈る お返し
+maingoi.kazoku: 親戚 双子 育児 お年玉 新年 大人しい
+maingoi.apato: 大家 間取り 敷金 礼金 隣人 日当たり 新築 不動産 引っ越し
+maingoi.kagu: 居間 天井 大掃除 削る 積む 重ねる
+maingoi.daidoko: 自炊 食欲 空腹
+maingoi.ofuro: 粗大ごみ 分別 乾かす 干す 濡れる 流す
+huongvi.resto: 宴会 忘年会 披露宴
+ga.jikoku: 駅前 徒歩 横切る
+ga.kuko: 両替 通訳 訳す
+doiden.kimono: 縫う 編む 針 布 畳む 縮む 伸びる 緩い きつい 派手 地味 流行る
+doiden.jinja: 初詣 飾り
+doiden.matsuri: 相撲 遊園地 水族館 前売り
+thaoduoc.karada: 肩 筋肉 骨 血液型 曲げる 老人 若者
+thaoduoc.undo: 登山 釣り 決勝 勝利 逆転
+thapchu.toshokan: 詩 感想 囲碁 将棋
+thapchu.rekishi: 発見 宇宙 砂漠 沖
 plaza.info: 地域 参加 協力 募集 活動 団体 申し込む 申込書 締め切り 開催 中止 延期 交流 代表
 plaza.cam: 外見 印象 表情 様子 笑顔 似合う 恋人 瞬間
 plaza.hana: 自然 種 枯れる 環境 地球 保護

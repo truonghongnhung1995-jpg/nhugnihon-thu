@@ -112,18 +112,20 @@ JP.coach = (() => {
     return u.shuffle(filled.flatMap(ids => u.sample(ids, per))).slice(0, n).map(id => JP.gen.forMistake({item: id})).filter(Boolean);
   }
 
+  let editOpen = false;
   function card() {
     const p = plan(), list = status(p), shown = list.filter(t => !t.skipped), nextTask = shown.find(t => !t.done);
     const today = S.daily[u.dayKey()] || {}, spent = Math.round(Object.values(today).reduce((a, b) => a + b, 0) / 60);
     return `<section class="card plan" id="coach">
-      <div class="plan-head"><div><p class="eyebrow">Kế hoạch hôm nay</p><h2>Khoảng ${p.total} phút</h2><p class="muted small">${u.esc(p.note)} Đây là gợi ý, không bắt buộc.</p></div>
+      <div class="plan-head"><div><p class="eyebrow">Kế hoạch hôm nay</p><h2>Khoảng ${p.total} phút</h2></div>
         ${JP.views.ring(p.minutes ? spent / p.minutes : 0, spent + "/" + p.minutes, "phút")}</div>
       <button class="btn primary flow-go" data-flow><b>Học hôm nay</b><small>${flowSteps().map(x => x.short).join(" → ")}</small></button>
-      ${nextTask ? `<a class="btn ghost" id="coachGo" href="${nextTask.href}">Tiếp tục: ${u.esc(nextTask.title)}</a>` : `<p class="ok-text">Đã xong kế hoạch hôm nay.</p>`}
-      <ol class="plan-list">${shown.map(t => `<li class="${t.done ? "done" : ""}"><span class="plan-dot" aria-hidden="true">${t.done ? "✓" : ""}</span><div><b>${u.esc(t.title)}</b><span class="muted small">${t.minutes} phút${t.done ? " · đã xong" : ""} · ${u.esc(t.why)}</span></div>
-        <span class="plan-act"><a class="btn small ${t.done ? "ghost" : ""}" href="${t.href}">${t.done ? "Làm thêm" : "Bắt đầu"}</a>${t.done ? "" : `<button class="btn small ghost" data-skip="${t.id}">Bỏ qua</button>`}</span></li>`).join("")}</ol>
-      ${list.length > shown.length ? `<button class="btn small ghost" id="coachUnskip">Hiện lại ${list.length - shown.length} việc đã bỏ qua</button>` : ""}
-      <div class="row wrap" role="group" aria-label="Thời gian học mỗi ngày">${[15, 30, 45, 60].map(m => `<button class="chip" data-min="${m}" aria-pressed="${p.minutes === m}">${m} phút</button>`).join("")}</div>
+      ${nextTask ? "" : `<p class="ok-text">Đã xong kế hoạch hôm nay. Muốn học thêm thì bấm nút trên hoặc chọn một việc.</p>`}
+      <ol class="plan-list slim">${shown.map(t => `<li class="${t.done ? "done" : ""}"><a href="${t.href}"${t === nextTask ? ' id="coachGo"' : ""}><span class="plan-dot" aria-hidden="true">${t.done ? "✓" : ""}</span><span><b>${u.esc(t.title)}</b><small class="muted">${t.done ? "Đã xong" : t.minutes + " phút"}</small></span><i aria-hidden="true">›</i></a></li>`).join("")}</ol>
+      <details class="plan-edit"${editOpen ? " open" : ""}><summary>Chỉnh kế hoạch</summary><p class="small muted">Thời gian học mỗi ngày</p>
+        <div class="row wrap" role="group" aria-label="Thời gian học mỗi ngày">${[15, 30, 45, 60].map(m => `<button class="chip" data-min="${m}" aria-pressed="${p.minutes === m}">${m} phút</button>`).join("")}</div>
+        ${shown.some(t => !t.done) ? `<p class="small muted">Bỏ qua trong hôm nay</p>` : ""}<div class="row wrap">${shown.filter(t => !t.done).map(t => `<button class="btn small ghost" data-skip="${t.id}">${u.esc(t.title)} ×</button>`).join("")}</div>
+        ${list.length > shown.length ? `<button class="btn small ghost" id="coachUnskip">Hiện lại ${list.length - shown.length} việc đã bỏ qua</button>` : ""}<p class="small muted">${u.esc(p.note)}</p></details>
     </section>`;
   }
   /* Học hôm nay: nối ôn → bài mới → vào phố thành một mạch. Thanh nhỏ phía dưới dẫn sang bước kế; lúc nào cũng thoát được */
@@ -150,7 +152,7 @@ JP.coach = (() => {
   /* Một bộ bắt sự kiện chung cho khối kế hoạch */
   document.addEventListener("click", e => {
     const b = e.target.closest("#coach [data-skip], #coach [data-min], #coachUnskip"); if (!b) return;
-    if (b.dataset.skip) skip(b.dataset.skip);
+    editOpen = true; if (b.dataset.skip) skip(b.dataset.skip);
     else if (b.dataset.min) S.setSetting("minutes", +b.dataset.min);
     else S.setSetting("coachSkip", {day: u.dayKey(), ids: []});
     const box = document.getElementById("coach"); if (box) box.outerHTML = card();

@@ -90,3 +90,4 @@ button,a.b{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14p
 @media(max-width:760px) and (orientation:portrait){.show3 .dlg.n{left:10px;right:10px;width:auto;max-height:32vh}.show3 .dlg.y{left:10px;right:10px;width:auto;max-height:38vh}}
 @media(orientation:landscape),(min-width:761px){.show3 .dlg.n,.show3 .dlg.y{left:auto;right:max(10px,env(safe-area-inset-right));width:min(370px,43vw)}.show3 .dlg.n{max-height:44vh}.show3 .dlg.y{max-height:50vh;bottom:max(10px,env(safe-area-inset-bottom))}}
 .dlg.y:empty{display:none}
+.rb{font:700 21px/2.1 "Hiragino Maru Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;text-align:center}.rb rt{font-size:12px;font-weight:600;color:var(--mut)}

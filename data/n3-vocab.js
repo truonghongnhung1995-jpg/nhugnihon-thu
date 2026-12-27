@@ -294,7 +294,7 @@ n3-274|雷|かみなり|kaminari|sấm sét|Danh từ|N3|{雷:かみなり}の {
 n3-275|津波|つなみ|tsunami|sóng thần|Danh từ|N3|{地震:じしん}の {後:あと}は {津波:つなみ}に {気:き}を つけて ください。|jishin no ato wa tsunami ni ki o tsukete kudasai.|Sau động đất hãy đề phòng sóng thần.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
 n3-276|洪水|こうずい|kouzui|lũ lụt|Danh từ|N3|{大雨:おおあめ}で {洪水:こうずい}に なりました。|ooame de kouzui ni narimashita.|Mưa lớn gây lũ lụt.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
 n3-277|避難|ひなん|hinan|sơ tán, lánh nạn|Danh từ|N3|すぐに {高:たか}い {所:ところ}へ {避難:ひなん}して ください。|sugu ni takai tokoro e hinan shite kudasai.|Hãy lánh ngay đến chỗ cao.|Thêm します thành động từ.|
-n3-278|避難所|ひなんじょ|hinanjo|nơi lánh nạn|Danh từ|N3|{避難:ひなん}{所:しょ}は {小:しょう}{学校:がっこう}です。|hinansho wa shougakkou desu.|Nơi lánh nạn là trường tiểu học.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
+n3-278|避難所|ひなんじょ|hinanjo|nơi lánh nạn|Danh từ|N3|{避難所:ひなんじょ}は {小:しょう}{学校:がっこう}です。|hinanjo wa shougakkou desu.|Nơi lánh nạn là trường tiểu học.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
 n3-279|警報|けいほう|keihou|cảnh báo|Danh từ|N3|{大雨:おおあめ}の {警報:けいほう}が {出:で}ました。|ooame no keihou ga demashita.|Đã có cảnh báo mưa lớn.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
 n3-280|被害|ひがい|higai|thiệt hại|Danh từ|N3|{地震:じしん}の {被害:ひがい}は {大:おお}きかったです。|jishin no higai wa ookikatta desu.|Thiệt hại động đất rất lớn.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
 n3-281|救急車|きゅうきゅうしゃ|kyuukyuusha|xe cứu thương|Danh từ|N3|{救急:きゅうきゅう}{車:しゃ}を {呼:よ}んで ください。|kyuukyuusha o yonde kudasai.|Hãy gọi xe cứu thương.|Từ của bài “Vừa mới ... thì, kể từ khi, hễ mà”.|
@@ -429,4 +429,112 @@ n3-402|検討|けんとう|kentou|xem xét|Danh từ|N3|この {案:あん}を {
 n3-403|担当者|たんとうしゃ|tantousha|người phụ trách|Danh từ|N3|{担当:たんとう}{者:しゃ}に {代:か}わります。|tantousha ni kawarimasu.|Tôi chuyển máy cho người phụ trách.|Từ của bài “Xin phép, là, đúng hơn là”.|
 n3-404|名札|なふだ|nafuda|bảng tên|Danh từ|N3|{名札:なふだ}を {付:つ}けて ください。|nafuda o tsukete kudasai.|Hãy đeo bảng tên.|Từ của bài “Xin phép, là, đúng hơn là”.|
 n3-405|失礼|しつれい|shitsurei|thất lễ|Tính từ な|N3|お{先:さき}に {失礼:しつれい}します。|osaki ni shitsurei shimasu.|Tôi xin phép về trước.|Trước danh từ thêm な.|
+#L4-32 
+n3-406|観光|かんこう|kankou|tham quan|Danh từ|N3|{京都:きょうと}は {観光:かんこう}で {有名:ゆうめい}です。|kyouto wa kankou de yuumei desu.|Kyoto nổi tiếng về du lịch.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-407|記念|きねん|kinen|kỷ niệm|Danh từ|N3|{記念:きねん}に {写真:しゃしん}を {撮:と}りました。|kinen ni shashin o torimashita.|Tôi chụp ảnh làm kỷ niệm.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-408|祭り|まつり|matsuri|lễ hội|Danh từ|N3|{夏:なつ}は {祭:まつ}りが {多:おお}いです。|natsu wa matsuri ga ooi desu.|Mùa hè có nhiều lễ hội.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-409|飾り|かざり|kazari|đồ trang trí|Danh từ|N3|{門:もん}に {飾:かざ}りを {付:つ}けました。|mon ni kazari o tsukemashita.|Tôi gắn đồ trang trí lên cổng.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-410|宴会|えんかい|enkai|tiệc|Danh từ|N3|{会社:かいしゃ}の {宴会:えんかい}に {出:で}ました。|kaisha no enkai ni demashita.|Tôi dự tiệc của công ty.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-411|招待状|しょうたいじょう|shoutaijou|thiệp mời|Danh từ|N3|{友:とも}だちに {招待:しょうたい}{状:じょう}を {送:おく}りました。|tomodachi ni shoutaijou o okurimashita.|Tôi gửi thiệp mời cho bạn.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-412|披露宴|ひろうえん|hirouen|tiệc cưới|Danh từ|N3|{姉:あね}の {披露:ひろう}{宴:えん}で {歌:うた}いました。|ane no hirouen de utaimashita.|Tôi hát ở tiệc cưới của chị.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-413|贈る|おくる|okuru|tặng|Động từ nhóm 1|N3|{先生:せんせい}に {花:はな}を {贈:おく}りました。|sensei ni hana o okurimashita.|Chúng tôi tặng hoa cô giáo.|Thể て: おくって; thể ない: おくらない.|
+n3-414|お返し|おかえし|okaeshi|quà đáp lễ|Danh từ|N3|お{祝:いわ}いの お{返:かえ}しを {選:えら}びました。|oiwai no okaeshi o erabimashita.|Tôi chọn quà đáp lễ.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-415|新年|しんねん|shinnen|năm mới|Danh từ|N3|{新年:しんねん}の {挨拶:あいさつ}を しました。|shinnen no aisatsu o shimashita.|Tôi chúc mừng năm mới.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-416|年賀状|ねんがじょう|nengajou|thiệp năm mới|Danh từ|N3|{年賀:ねんが}{状:じょう}を {三十枚:さんじゅうまい} {書:か}きました。|nengajou o sanjuumai kakimashita.|Tôi viết ba mươi tấm thiệp năm mới.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-417|お年玉|おとしだま|otoshidama|tiền mừng tuổi|Danh từ|N3|{子:こ}どもに お{年玉:としだま}を あげます。|kodomo ni otoshidama o agemasu.|Tôi cho trẻ con tiền mừng tuổi.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-418|大掃除|おおそうじ|oosouji|tổng vệ sinh|Danh từ|N3|{年末:ねんまつ}に {家族:かぞく}で {大掃除:おおそうじ}を します。|nenmatsu ni kazoku de oosouji o shimasu.|Cuối năm cả nhà tổng vệ sinh.|Thêm します thành động từ.|
+n3-419|初詣|はつもうで|hatsumoude|đi lễ đầu năm|Danh từ|N3|{元日:がんじつ}に {初詣:はつもうで}に {行:い}きました。|ganjitsu ni hatsumoude ni ikimashita.|Mùng một tôi đi lễ đầu năm.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-420|忘年会|ぼうねんかい|bounenkai|tiệc tất niên|Danh từ|N3|{忘年:ぼうねん}{会:かい}は {金曜日:きんようび}です。|bounenkai wa kin'youbi desu.|Tiệc tất niên vào thứ sáu.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-421|祝日|しゅくじつ|shukujitsu|ngày lễ|Danh từ|N3|{祝日:しゅくじつ}は {銀行:ぎんこう}が {休:やす}みです。|shukujitsu wa ginkou ga yasumi desu.|Ngày lễ ngân hàng nghỉ.|Từ của bài “Dành cho ai, tại nơi nào, trải dài bao lâu”.|
+n3-422|賑わう|にぎわう|nigiwau|đông vui, nhộn nhịp|Động từ nhóm 1|N3|{通:とお}りは {人:ひと}で {賑:にぎ}わって います。|toori wa hito de nigiwatte imasu.|Đường phố đông vui người qua lại.|Thể て: にぎわって; thể ない: にぎわわない.|
+#L4-33 
+n3-423|居間|いま|ima|phòng khách, phòng sinh hoạt|Danh từ|N3|{家族:かぞく}は {居間:いま}で テレビを {見:み}ます。|kazoku wa ima de terebi o mimasu.|Cả nhà xem ti vi ở phòng khách.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-424|天井|てんじょう|tenjou|trần nhà|Danh từ|N3|この {部屋:へや}は {天井:てんじょう}が {高:たか}いです。|kono heya wa tenjou ga takai desu.|Phòng này trần cao.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-425|大家|おおや|ooya|chủ nhà cho thuê|Danh từ|N3|{大家:おおや}さんに {家賃:やちん}を {払:はら}います。|ooya san ni yachin o haraimasu.|Tôi trả tiền nhà cho chủ nhà.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-426|不動産|ふどうさん|fudousan|bất động sản|Danh từ|N3|{駅前:えきまえ}の {不動産:ふどうさん}{屋:や}で {部屋:へや}を {探:さが}しました。|ekimae no fudousanya de heya o sagashimashita.|Tôi tìm phòng ở văn phòng nhà đất trước ga.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-427|間取り|まどり|madori|bố trí phòng|Danh từ|N3|{間取:まど}りを {見:み}て {決:き}めました。|madori o mite kimemashita.|Tôi xem bố trí phòng rồi quyết định.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-428|駅前|えきまえ|ekimae|trước ga|Danh từ|N3|{駅前:えきまえ}に {新:あたら}しい {店:みせ}が できました。|ekimae ni atarashii mise ga dekimashita.|Trước ga có tiệm mới mở.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-429|徒歩|とほ|toho|đi bộ|Danh từ|N3|{駅:えき}から {徒歩:とほ} {十分:じゅっぷん}です。|eki kara toho juppundesu.|Từ ga đi bộ mười phút.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-430|日当たり|ひあたり|hiatari|có nắng chiếu|Danh từ|N3|{日当:ひあ}たりの いい {部屋:へや}に {住:す}みたいです。|hiatari no ii heya ni sumitai desu.|Tôi muốn ở phòng có nhiều nắng.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-431|新築|しんちく|shinchiku|nhà mới xây|Danh từ|N3|{新築:しんちく}の アパートは {高:たか}いです。|shinchiku no apaato wa takai desu.|Căn hộ mới xây thì đắt.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-432|敷金|しききん|shikikin|tiền đặt cọc nhà|Danh từ|N3|{敷金:しききん}は {家賃:やちん}の {二:に}か{月:げつ}{分:ぶん}です。|shikikin wa yachin no nikagetsubun desu.|Tiền cọc bằng hai tháng tiền nhà.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-433|礼金|れいきん|reikin|tiền lễ cho chủ nhà|Danh từ|N3|この {部屋:へや}は {礼金:れいきん}が {要:い}りません。|kono heya wa reikin ga irimasen.|Phòng này không cần tiền lễ.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-434|隣人|りんじん|rinjin|người hàng xóm|Danh từ|N3|{隣人:りんじん}は {親切:しんせつ}な {人:ひと}です。|rinjin wa shinsetsu na hito desu.|Người hàng xóm tử tế.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-435|粗大ごみ|そだいごみ|sodaigomi|rác cỡ lớn|Danh từ|N3|{古:ふる}い {机:つくえ}を {粗大:そだい}ごみに {出:だ}しました。|furui tsukue o sodaigomi ni dashimashita.|Tôi bỏ cái bàn cũ vào rác cỡ lớn.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-436|分別|ぶんべつ|bunbetsu|phân loại (rác)|Danh từ|N3|ごみの {分別:ぶんべつ}を {守:まも}って ください。|gomi no bunbetsu o mamotte kudasai.|Hãy tuân thủ phân loại rác.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+n3-437|横切る|よこぎる|yokogiru|băng ngang qua|Động từ nhóm 1|N3|{猫:ねこ}が {道:みち}を {横切:よこぎ}りました。|neko ga michi o yokogirimashita.|Con mèo băng ngang đường.|Thể て: よこぎって; thể ない: よこぎらない.|
+n3-438|両替|りょうがえ|ryougae|đổi tiền|Danh từ|N3|{空港:くうこう}で {両替:りょうがえ}を しました。|kuukou de ryougae o shimashita.|Tôi đổi tiền ở sân bay.|Thêm します thành động từ.|
+n3-439|引っ越し|ひっこし|hikkoshi|chuyển nhà|Danh từ|N3|{引:ひ}っ{越:こ}しを {友:とも}だちに {手伝:てつだ}って もらいました。|hikkoshi o tomodachi ni tetsudatte moraimashita.|Bạn giúp tôi chuyển nhà.|Từ của bài “Đang dở, làm lại, mà không làm”.|
+#L4-34 
+n3-440|蒸し暑い|むしあつい|mushiatsui|oi bức|Tính từ い|N3|{日本:にほん}の {夏:なつ}は {蒸:む}し{暑:あつ}いです。|nihon no natsu wa mushiatsui desu.|Mùa hè Nhật oi bức.|Phủ định: むしあつくない; quá khứ: むしあつかった.|
+n3-441|涼む|すずむ|suzumu|hóng mát|Động từ nhóm 1|N3|{川:かわ}の そばで {涼:すず}みました。|kawa no soba de suzumimashita.|Tôi hóng mát bên sông.|Thể て: すずんで; thể ない: すずまない.|
+n3-442|日差し|ひざし|hizashi|ánh nắng|Danh từ|N3|{今日:きょう}は {日差:ひざ}しが {強:つよ}いです。|kyou wa hizashi ga tsuyoi desu.|Hôm nay nắng gắt.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-443|日焼け|ひやけ|hiyake|cháy nắng|Danh từ|N3|{海:うみ}で {日焼:ひや}けを しました。|umi de hiyake o shimashita.|Tôi bị cháy nắng ở biển.|Thêm します thành động từ.|
+n3-444|湿る|しめる|shimeru|ẩm, ướt nhẹ|Động từ nhóm 1|N3|{雨:あめ}で {服:ふく}が {湿:しめ}りました。|ame de fuku ga shimerimashita.|Quần áo bị ẩm vì mưa.|Thể て: しめって; thể ない: しめらない.|
+n3-445|快晴|かいせい|kaisei|trời quang đãng|Danh từ|N3|{運動:うんどう}{会:かい}の {日:ひ}は {快晴:かいせい}でした。|undoukai no hi wa kaisei deshita.|Hôm hội thao trời quang đãng.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-446|梅雨|つゆ|tsuyu|mùa mưa|Danh từ|N3|{六月:ろくがつ}に {梅雨:つゆ}が {始:はじ}まります。|rokugatsu ni tsuyu ga hajimarimasu.|Tháng sáu mùa mưa bắt đầu.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-447|湿気|しっけ|shikke|hơi ẩm|Danh từ|N3|この {部屋:へや}は {湿気:しっけ}が {多:おお}いです。|kono heya wa shikke ga ooi desu.|Phòng này nhiều hơi ẩm.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-448|紅葉|こうよう|kouyou|lá đỏ mùa thu|Danh từ|N3|{山:やま}の {紅葉:こうよう}が {美:うつく}しいです。|yama no kouyou ga utsukushii desu.|Lá đỏ trên núi rất đẹp.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-449|森林|しんりん|shinrin|rừng|Danh từ|N3|{森林:しんりん}を {守:まも}る {活動:かつどう}を して います。|shinrin o mamoru katsudou o shite imasu.|Tôi tham gia hoạt động bảo vệ rừng.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-450|砂漠|さばく|sabaku|sa mạc|Danh từ|N3|{砂漠:さばく}は {夜:よる} とても {寒:さむ}いです。|sabaku wa yoru totemo samui desu.|Sa mạc ban đêm rất lạnh.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-451|沖|おき|oki|ngoài khơi|Danh từ|N3|{沖:おき}に {船:ふね}が {見:み}えます。|oki ni fune ga miemasu.|Thấy con tàu ngoài khơi.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-452|波|なみ|nami|sóng|Danh từ|N3|{今日:きょう}は {波:なみ}が {高:たか}いです。|kyou wa nami ga takai desu.|Hôm nay sóng cao.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-453|流れる|ながれる|nagareru|chảy, trôi|Động từ nhóm 2|N3|{町:まち}の {中:なか}を {川:かわ}が {流:なが}れて います。|machi no naka o kawa ga nagarete imasu.|Con sông chảy qua thành phố.|Thể て: ながれて; thể ない: ながれない.|
+n3-454|流す|ながす|nagasu|làm chảy, xả|Động từ nhóm 1|N3|お{風呂:ふろ}の {水:みず}を {流:なが}しました。|ofuro no mizu o nagashimashita.|Tôi xả nước bồn tắm.|Thể て: ながして; thể ない: ながさない.|
+n3-455|宇宙|うちゅう|uchuu|vũ trụ|Danh từ|N3|{宇宙:うちゅう}から {地球:ちきゅう}を {見:み}たいです。|uchuu kara chikyuu o mitai desu.|Tôi muốn ngắm Trái Đất từ vũ trụ.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+n3-456|発見|はっけん|hakken|phát hiện|Danh từ|N3|{新:あたら}しい {星:ほし}が {発見:はっけん}されました。|atarashii hoshi ga hakken saremashita.|Một ngôi sao mới được phát hiện.|Từ của bài “Không chịu nổi, tự nhiên thấy, có gì lạ đâu”.|
+#L4-35 
+n3-457|肩|かた|kata|vai|Danh từ|N3|{肩:かた}が {痛:いた}くて {腕:うで}が {上:あ}がりません。|kata ga itakute ude ga agarimasen.|Vai đau nên không giơ tay lên được.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-458|筋肉|きんにく|kinniku|cơ bắp|Danh từ|N3|{毎日:まいにち} {走:はし}って、{足:あし}に {筋肉:きんにく}が {付:つ}きました。|mainichi hashitte, ashi ni kinniku ga tsukimashita.|Ngày nào cũng chạy nên chân có cơ.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-459|骨|ほね|hone|xương|Danh từ|N3|{魚:さかな}の {骨:ほね}に {気:き}を つけて ください。|sakana no hone ni ki o tsukete kudasai.|Hãy cẩn thận xương cá.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-460|血液型|けつえきがた|ketsuekigata|nhóm máu|Danh từ|N3|{血液:けつえき}{型:がた}は {何:なん}ですか。|ketsuekigata wa nan desu ka.|Bạn nhóm máu gì?|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-461|髪型|かみがた|kamigata|kiểu tóc|Danh từ|N3|{髪型:かみがた}を {変:か}えました。|kamigata o kaemashita.|Tôi đã đổi kiểu tóc.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-462|化粧|けしょう|keshou|trang điểm|Danh từ|N3|{姉:あね}は {毎朝:まいあさ} {化粧:けしょう}を します。|ane wa maiasa keshou o shimasu.|Chị tôi sáng nào cũng trang điểm.|Thêm します thành động từ.|
+n3-463|派手|はで|hade|lòe loẹt, sặc sỡ|Tính từ な|N3|この {服:ふく}は {少:すこ}し {派手:はで}です。|kono fuku wa sukoshi hade desu.|Bộ này hơi sặc sỡ.|Trước danh từ thêm な.|
+n3-464|地味|じみ|jimi|giản dị, trầm|Tính từ な|N3|{地味:じみ}な {色:いろ}が {好:す}きです。|jimi na iro ga suki desu.|Tôi thích màu trầm.|Trước danh từ thêm な.|
+n3-465|流行る|はやる|hayaru|thịnh hành|Động từ nhóm 1|N3|この {歌:うた}は {今:いま} {流行:はや}って います。|kono uta wa ima hayatte imasu.|Bài hát này đang thịnh hành.|Thể て: はやって; thể ない: はやらない.|
+n3-466|双子|ふたご|futago|sinh đôi|Danh từ|N3|あの {二人:ふたり}は {双子:ふたご}です。|ano futari wa futago desu.|Hai người kia là sinh đôi.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-467|親戚|しんせき|shinseki|họ hàng|Danh từ|N3|{正月:しょうがつ}に {親戚:しんせき}が {集:あつ}まります。|shougatsu ni shinseki ga atsumarimasu.|Họ hàng tụ họp dịp năm mới.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-468|育児|いくじ|ikuji|nuôi con|Danh từ|N3|{夫:おっと}も {育児:いくじ}を して います。|otto mo ikuji o shite imasu.|Chồng tôi cũng chăm con.|Thêm します thành động từ.|
+n3-469|老人|ろうじん|roujin|người già|Danh từ|N3|{電車:でんしゃ}で {老人:ろうじん}に {席:せき}を {譲:ゆず}りました。|densha de roujin ni seki o yuzurimashita.|Tôi nhường ghế cho người già trên tàu.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-470|若者|わかもの|wakamono|người trẻ|Danh từ|N3|この {町:まち}は {若者:わかもの}が {少:すく}ないです。|kono machi wa wakamono ga sukunai desu.|Thị trấn này ít người trẻ.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-471|大人しい|おとなしい|otonashii|hiền, ngoan|Tính từ い|N3|うちの {犬:いぬ}は {大人:おとな}しいです。|uchi no inu wa otonashii desu.|Con chó nhà tôi hiền.|Phủ định: おとなしくない; quá khứ: おとなしかった.|
+n3-472|空腹|くうふく|kuufuku|bụng đói|Danh từ|N3|{空腹:くうふく}で {薬:くすり}を {飲:の}まないで ください。|kuufukude kusuri o nomanaide kudasai.|Đừng uống thuốc lúc đói.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+n3-473|食欲|しょくよく|shokuyoku|thèm ăn, cảm giác ngon miệng|Danh từ|N3|{熱:ねつ}が あって {食欲:しょくよく}が ありません。|netsu ga atte shokuyoku ga arimasen.|Tôi bị sốt nên không muốn ăn.|Từ của bài “Không cần phải, từ việc đó mà, tại vì”.|
+#L4-36 
+n3-474|縫う|ぬう|nuu|may, khâu|Động từ nhóm 1|N3|{母:はは}が {着物:きもの}を {縫:ぬ}って くれました。|haha ga kimono o nutte kuremashita.|Mẹ may kimono cho tôi.|Thể て: ぬって; thể ない: ぬわない.|
+n3-475|編む|あむ|amu|đan|Động từ nhóm 1|N3|{祖母:そぼ}は {毛糸:けいと}で セーターを {編:あ}みます。|sobo wa keito de seetaa o amimasu.|Bà tôi đan áo len.|Thể て: あんで; thể ない: あまない.|
+n3-476|針|はり|hari|kim|Danh từ|N3|{針:はり}と {糸:いと}を {貸:か}して ください。|hari to ito o kashite kudasai.|Cho tôi mượn kim chỉ.|Từ của bài “Thay mặt, gửi gắm, sau bao lâu”.|
+n3-477|布|ぬの|nuno|vải|Danh từ|N3|きれいな {布:ぬの}を {買:か}いました。|kirei na nuno o kaimashita.|Tôi mua vải đẹp.|Từ của bài “Thay mặt, gửi gắm, sau bao lâu”.|
+n3-478|畳む|たたむ|tatamu|gấp (quần áo)|Động từ nhóm 1|N3|{洗濯:せんたく}{物:もの}を {畳:たた}んで ください。|sentakumono o tatande kudasai.|Hãy gấp quần áo đã giặt.|Thể て: たたんで; thể ない: たたまない.|
+n3-479|干す|ほす|hosu|phơi|Động từ nhóm 1|N3|{布団:ふとん}を {外:そと}に {干:ほ}しました。|futon o soto ni hoshimashita.|Tôi phơi chăn đệm ở ngoài.|Thể て: ほして; thể ない: ほさない.|
+n3-480|乾かす|かわかす|kawakasu|sấy, làm khô|Động từ nhóm 1|N3|{髪:かみ}を {乾:かわ}かしてから {寝:ね}ます。|kami o kawakashite kara nemasu.|Tôi sấy tóc rồi mới ngủ.|Thể て: かわかして; thể ない: かわかさない.|
+n3-481|濡れる|ぬれる|nureru|bị ướt|Động từ nhóm 2|N3|{雨:あめ}で {靴:くつ}が {濡:ぬ}れました。|ame de kutsu ga nuremashita.|Giày bị ướt vì mưa.|Thể て: ぬれて; thể ない: ぬれない.|
+n3-482|積む|つむ|tsumu|chất, xếp chồng|Động từ nhóm 1|N3|{車:くるま}に {荷物:にもつ}を {積:つ}みました。|kuruma ni nimotsu o tsumimashita.|Tôi chất hành lý lên xe.|Thể て: つんで; thể ない: つまない.|
+n3-483|重ねる|かさねる|kasaneru|chồng lên|Động từ nhóm 2|N3|お{皿:さら}を {重:かさ}ねて {置:お}いて ください。|osara o kasanete oite kudasai.|Hãy xếp chồng đĩa lại.|Thể て: かさねて; thể ない: かさねない.|
+n3-484|曲げる|まげる|mageru|bẻ cong, gập|Động từ nhóm 2|N3|{膝:ひざ}を {曲:ま}げると {痛:いた}いです。|hiza o mageru to itai desu.|Gập gối lại thì đau.|Thể て: まげて; thể ない: まげない.|
+n3-485|削る|けずる|kezuru|gọt, bào|Động từ nhóm 1|N3|{鉛筆:えんぴつ}を {削:けず}りました。|enpitsu o kezurimashita.|Tôi gọt bút chì.|Thể て: けずって; thể ない: けずらない.|
+n3-486|縮む|ちぢむ|chijimu|co lại|Động từ nhóm 1|N3|{洗:あら}ったら セーターが {縮:ちぢ}みました。|arattara seetaa ga chijimimashita.|Giặt xong áo len bị co.|Thể て: ちぢんで; thể ない: ちぢまない.|
+n3-487|伸びる|のびる|nobiru|dài ra, giãn|Động từ nhóm 2|N3|{髪:かみ}が {伸:の}びました。|kami ga nobimashita.|Tóc dài ra rồi.|Thể て: のびて; thể ない: のびない.|
+n3-488|緩い|ゆるい|yurui|lỏng, rộng|Tính từ い|N3|この ズボンは {緩:ゆる}いです。|kono zubon wa yurui desu.|Cái quần này rộng.|Phủ định: ゆるくない; quá khứ: ゆるかった.|
+n3-489|きつい|きつい|kitsui|chật; vất vả|Tính từ い|N3|{靴:くつ}が きつくて {足:あし}が {痛:いた}いです。|kutsu ga kitsukute ashi ga itai desu.|Giày chật nên đau chân.|Phủ định: きつくない; quá khứ: きつかった.|
+n3-490|自炊|じすい|jisui|tự nấu ăn|Danh từ|N3|{一人:ひとり}{暮:ぐ}らしなので {自炊:じすい}して います。|hitorigurashi na node jisui shite imasu.|Tôi sống một mình nên tự nấu ăn.|Thêm します thành động từ.|
+#L4-37 
+n3-491|登山|とざん|tozan|leo núi|Danh từ|N3|{父:ちち}の {趣味:しゅみ}は {登山:とざん}です。|chichi no shumi wa tozan desu.|Sở thích của bố là leo núi.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-492|釣り|つり|tsuri|câu cá|Danh từ|N3|{日曜日:にちようび}は {川:かわ}へ {釣:つ}りに {行:い}きます。|nichiyoubi wa kawa e tsuri ni ikimasu.|Chủ nhật tôi ra sông câu cá.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-493|囲碁|いご|igo|cờ vây|Danh từ|N3|{祖父:そふ}と {囲碁:いご}を します。|sofu to igo o shimasu.|Tôi chơi cờ vây với ông.|Thêm します thành động từ.|
+n3-494|将棋|しょうぎ|shougi|cờ shogi|Danh từ|N3|{将棋:しょうぎ}の ルールを {覚:おぼ}えました。|shougi no ruuru o oboemashita.|Tôi đã nhớ luật cờ shogi.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-495|決勝|けっしょう|kesshou|chung kết|Danh từ|N3|{日本:にほん}は {決勝:けっしょう}に {進:すす}みました。|nihon wa kesshou ni susumimashita.|Nhật vào chung kết.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-496|勝利|しょうり|shouri|chiến thắng|Danh từ|N3|チームの {勝利:しょうり}を みんなで {祝:いわ}いました。|chiimu no shouri o minna de iwaimashita.|Mọi người cùng mừng chiến thắng của đội.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-497|逆転|ぎゃくてん|gyakuten|lội ngược dòng|Danh từ|N3|{最後:さいご}の {五分:ごふん}で {逆転:ぎゃくてん}しました。|saigo no gofun de gyakuten shimashita.|Đội lội ngược dòng trong năm phút cuối.|Thêm します thành động từ.|
+n3-498|相撲|すもう|sumou|sumo|Danh từ|N3|{国技:こくぎ}{館:かん}で {相撲:すもう}を {見:み}ました。|kokugikan de sumou o mimashita.|Tôi xem sumo ở nhà thi đấu Kokugikan.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-499|水族館|すいぞくかん|suizokukan|thủy cung|Danh từ|N3|{水族:すいぞく}{館:かん}で ペンギンを {見:み}ました。|suizokukan de pengin o mimashita.|Tôi xem chim cánh cụt ở thủy cung.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-500|遊園地|ゆうえんち|yuuenchi|công viên trò chơi|Danh từ|N3|{遊園:ゆうえん}{地:ち}は {子:こ}どもで いっぱいです。|yuuenchi wa kodomo de ippai desu.|Công viên trò chơi đầy trẻ em.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-501|前売り|まえうり|maeuri|bán vé trước|Danh từ|N3|{前売:まえう}り{券:けん}は {二百円:にひゃくえん} {安:やす}いです。|maeuriken wa nihyakuen yasui desu.|Vé mua trước rẻ hơn 200 yên.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-502|抽選|ちゅうせん|chuusen|rút thăm|Danh từ|N3|{抽選:ちゅうせん}で {旅行:りょこう}が {当:あ}たりました。|chuusen de ryokou ga atarimashita.|Tôi rút thăm trúng chuyến du lịch.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-503|当選|とうせん|tousen|trúng thưởng, trúng cử|Danh từ|N3|{当選:とうせん}の {知:し}らせが {届:とど}きました。|tousen no shirase ga todokimashita.|Tin trúng thưởng đã đến.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-504|詩|し|shi|bài thơ|Danh từ|N3|この {詩:し}は {短:みじか}いです。|kono shi wa mijikai desu.|Bài thơ này ngắn.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
+n3-505|通訳|つうやく|tsuuyaku|phiên dịch (nói)|Danh từ|N3|{会議:かいぎ}で {通訳:つうやく}を しました。|kaigi de tsuuyaku o shimashita.|Tôi phiên dịch ở cuộc họp.|Thêm します thành động từ.|
+n3-506|訳す|やくす|yakusu|dịch|Động từ nhóm 1|N3|{日本語:にほんご}を ベトナム{語:ご}に {訳:やく}しました。|nihongo o betonamugo ni yakushimashita.|Tôi dịch tiếng Nhật sang tiếng Việt.|Thể て: やくして; thể ない: やくさない.|
+n3-507|感想|かんそう|kansou|cảm nghĩ|Danh từ|N3|{本:ほん}の {感想:かんそう}を {書:か}きました。|hon no kansou o kakimashita.|Tôi viết cảm nghĩ về quyển sách.|Từ của bài “Ấy nhỉ, nghe nói, mấy thứ như”.|
 `);
