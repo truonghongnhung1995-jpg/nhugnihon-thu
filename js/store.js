@@ -383,16 +383,51 @@ JP.S = (() => {
     });
   };
   /* Gộp từ tệp: điền thêm phần máy này còn trống (tên, bộ sưu tập, xu quán cà phê); không đổi thứ người học đã tự chỉnh ở đây */
-  S.fillFrom = o => {
+  const fillFrom = o => {
     const from = (o.kv && o.kv.settings) || {}, to = S.settings;
     Object.entries(from).forEach(([k, v]) => { if (k !== "mode" && (to[k] === undefined || to[k] === "")) to[k] = JSON.parse(JSON.stringify(v)); });
-    const a = to.cafe, b = from.cafe;
-    if (isObj(a) && isObj(b)) { a.coins = Math.max(a.coins || 0, b.coins || 0); a.own = u.uniq((a.own || []).concat(b.own || [])); }
     S.setSetting("name", to.name || "");
   };
+  /* Tiến độ trong phố và bộ sưu tập nằm trong cài đặt: gộp riêng để hai máy không mất phần của nhau.
+     Số lấy lớn hơn, đã mở thì giữ mở, danh sách lấy đủ của cả hai; tùy chọn từng máy (đồ họa, chỗ đứng…) không đụng tới. */
+  const GAME = ["w3d", "cafe", "worldMeta", "worldQuest", "worldFlags", "worldEv"];
+  const deep = (a, b) => {
+    Object.keys(b).forEach(k => {
+      const x = a[k], y = b[k];
+      if (k === "__proto__") return;
+      if (x === undefined || x === null) { if (y !== undefined && y !== null) a[k] = copy(y); }
+      else if (isNum(x) && isNum(y)) a[k] = Math.max(x, y);
+      else if (typeof x === "boolean" && typeof y === "boolean") a[k] = x || y;
+      else if (Array.isArray(x) && Array.isArray(y)) { if (x.concat(y).every(v => !isBox(v))) a[k] = u.uniq(x.concat(y)); }
+      else if (isObj(x) && isObj(y)) deep(x, y);
+    });
+    return a;
+  };
+  S.mergeGame = (to, from) => {
+    if (!isObj(from)) return to;
+    GAME.forEach(k => {
+      if (!isObj(from[k])) return;
+      const y = copy(from[k]); if (k === "w3d" && isObj(to.w3d)) S.W3PREF.forEach(p => { delete y[p]; });
+      to[k] = deep(isObj(to[k]) ? to[k] : {}, y);
+    });
+    return to;
+  };
+  /* Máy này có tiến độ trò chơi mà bản kia chưa có không */
+  S.gameAhead = (local, remote) => { const r = (isObj(remote) && copy(remote)) || {}, before = JSON.stringify(r); return JSON.stringify(S.mergeGame(r, local)) !== before; };
   /* Nhập tệp luôn làm trên tiến độ thật, không trộn kết quả chơi thử */
   const importReal = S.importData;
-  S.importData = async (o, mode) => { if (real) restoreReal(); try { await importReal(o, mode); } finally { S.syncMode(); } };
+  S.importData = async (o, mode, from) => {
+    if (real) restoreReal();
+    try {
+      await importReal(o, mode);
+      if (mode === "merge") {
+        const set = o.kv.settings || {};
+        /* Máy mới chưa đặt tên → dùng cài đặt từ bản online, trừ giọng đọc và chế độ chơi vì tùy từng máy */
+        if (from === "sync" && !S.settings.name && set.name) Object.keys(set).forEach(k => { if (!isBox(set[k]) && !["voice", "mode", "maxView", "pathDef"].includes(k)) S.settings[k] = set[k]; });
+        if (from === "sync" || from === "file") { S.mergeGame(S.settings, set); fillFrom(o); }
+      }
+    } finally { S.syncMode(); }
+  };
   return S;
 })();
 

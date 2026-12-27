@@ -1,7 +1,7 @@
 /* Nhugnihon World: cách ly dữ liệu khỏi bản cũ (cùng tên miền GitHub Pages).
    - localStorage: mọi khóa được thêm tiền tố "w:"; lần đầu mở, sao chép các khóa "jp-" từ bản cũ (bản cũ không bị đổi).
    - IndexedDB: kho riêng "nihongo-world", nhập một lần từ "nihongo-app" ở js/store.js (chỉ đọc bản cũ).
-   - Đồng bộ Firebase tắt trong bản này (js/sync-config.js) để không ghi chồng lên tài khoản của bản cũ. */
+   - Đồng bộ Firebase dùng ngăn riêng trên mạng (js/sync.js), không ghi vào ngăn của bản cũ. */
 (() => {
   const PRE = "w:";
   let ls = null;

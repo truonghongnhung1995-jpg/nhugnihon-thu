@@ -3,7 +3,8 @@
    - Dữ liệu trên máy (IndexedDB) vẫn là bản chính: mất mạng vẫn học bình thường, có mạng lại thì tự gửi lên.
    - Mỗi lần đồng bộ: tải bản online (nếu máy khác vừa thay đổi) → gộp vào máy này → gửi bản đã gộp lên.
      Cách gộp giống "Nhập dữ liệu → Gộp": giữ phần tốt hơn/mới hơn, không mất câu trả lời của máy nào.
-   - Trên Firestore: users/{uid} (thông tin) + users/{uid}/chunks/{i} (bản sao lưu đã nén, chia nhỏ). */
+   - Trên Firestore, Nhugnihon World có ngăn riêng: users/{uid}/chunks/world (thông tin) + users/{uid}/chunks/world-{i}
+     (bản sao lưu đã nén, chia nhỏ). Ngăn của app cũ (users/{uid} + chunks/{i}) chỉ ĐỌC để lấy tiến độ sang, không bao giờ ghi. */
 JP.sync = (() => {
   const u = JP.u, S = JP.S;
   const CDN = "https://www.gstatic.com/firebasejs/10.12.2/";
@@ -17,6 +18,8 @@ JP.sync = (() => {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
   };
+  /* Khóa của bản này được thêm tiền tố "w:" (js/world-iso.js); khóa không tiền tố là của app cũ, không đụng */
+  const syncKeys = re => Object.keys(localStorage).filter(k => k.startsWith("w:")).map(k => k.slice(2)).filter(k => re.test(k));
   st.last = +ls.get("jp-sync-last") || 0;
   /* Chưa từng ghi cờ (bản cũ) → coi như còn dữ liệu chưa gửi, để gửi lại một lần */
   dirty = ls.get("jp-sync-dirty") !== "0";
@@ -102,11 +105,15 @@ JP.sync = (() => {
     return new TextDecoder().decode(bytes);
   }
 
+  /* Ngăn của bản này và ngăn của app cũ */
+  const NEW = {meta: () => ["users", user.uid, "chunks", "world"], part: i => ["users", user.uid, "chunks", "world-" + i]};
+  const OLD = {meta: () => ["users", user.uid], part: i => ["users", user.uid, "chunks", String(i)]};
+  const ref = p => fb.fs.doc(fb.D, ...p);
   const conflict = () => Object.assign(new Error("Bản online vừa được máy khác thay đổi. App sẽ tải lại và gộp."), {code: "sync-conflict"});
-  async function pull(meta) {
-    const {fs, D} = fb, parts = [];
+  async function pull(meta, at = NEW) {
+    const {fs} = fb, parts = [];
     for (let i = 0; i < meta.chunks; i++) {
-      const s = await fs.getDoc(fs.doc(D, "users", user.uid, "chunks", String(i)));
+      const s = await fs.getDoc(ref(at.part(i)));
       if (!s.exists()) throw new Error("Bản online bị thiếu một phần. Sẽ gửi lại bản trên máy này.");
       /* Nhiều phần phải cùng một lần gửi; lệch tức là đang có máy khác ghi dở: đọc lại, không ghép lẫn */
       if (meta.chunks > 1 && s.data().rev !== meta.rev) throw conflict();
@@ -150,15 +157,22 @@ JP.sync = (() => {
     if (bytes.length > 9e6) throw new Error("Dữ liệu đồng bộ quá lớn. Hãy xuất tệp sao lưu và báo người làm app.");
     const n = Math.max(1, Math.ceil(bytes.length / CHUNK));
     const rev = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    const meta = fs.doc(D, "users", user.uid);
+    const meta = ref(NEW.meta());
     /* Đọc lại phiên bản và ghi mọi phần trong cùng một giao dịch: máy khác gửi chen vào thì hủy, không ghi đè */
     await fs.runTransaction(D, async tx => {
       const s = await tx.get(meta);
       if ((s.exists() ? s.data().rev : null) !== expected) throw conflict();
-      for (let j = 0; j < n; j++) tx.set(fs.doc(D, "users", user.uid, "chunks", String(j)), {d: fs.Bytes.fromUint8Array(bytes.subarray(j * CHUNK, (j + 1) * CHUNK)), rev});
+      for (let j = 0; j < n; j++) tx.set(ref(NEW.part(j)), {d: fs.Bytes.fromUint8Array(bytes.subarray(j * CHUNK, (j + 1) * CHUNK)), rev});
       tx.set(meta, {rev, chunks: n, enc, size: bytes.length, schema: 1, app: JP.VERSION, updatedAt: fs.serverTimestamp()});
     });
     ls.set("jp-sync-rev-" + user.uid, rev);
+  }
+  /* Gộp một bản online vào máy này. Đang ở trong phố thì phố ghi tiến độ của nó xuống trước, gộp xong nạp lại tại chỗ */
+  const town = () => { const f = document.querySelector("iframe.w3d"); try { return (f && f.contentWindow.W3Sync) || null; } catch (e) { return null; } };
+  async function take(o) {
+    const t = town();
+    applying = true;
+    try { if (t) t.flush(); await S.importData(o, "merge", "sync"); S.save("settings"); if (JP.applyTheme) JP.applyTheme(); if (t) t.reload(); } finally { applying = false; }
   }
   async function syncNow(manual) {
     if (!user || !fb) { if (manual) u.toast("Hãy đăng nhập trước."); return; }
@@ -168,8 +182,14 @@ JP.sync = (() => {
     busy = true; clearTimeout(timer); timer = null; set("syncing");
     let merged = false, localHasMore = false;
     try {
-      const {fs, D} = fb;
-      const snap = await fs.getDoc(fs.doc(D, "users", user.uid));
+      const {fs} = fb;
+      /* App cũ có gì mới thì lấy sang trước (một chiều). Lỗi ở đây không được chặn việc lưu của bản này */
+      const os = await fs.getDoc(ref(OLD.meta())), om = os.exists() ? os.data() : null;
+      if (om && om.rev !== ls.get("jp-sync-old-" + user.uid)) {
+        try { await take(await pull(om, OLD)); merged = true; localHasMore = true; ls.set("jp-sync-old-" + user.uid, om.rev); }
+        catch (e) { console.warn("Chưa lấy được tiến độ của app cũ", e); }
+      }
+      const snap = await fs.getDoc(ref(NEW.meta()));
       const meta = snap.exists() ? snap.data() : null;
       const known = ls.get("jp-sync-rev-" + user.uid);
       if (meta && meta.rev !== known) {
@@ -179,16 +199,9 @@ JP.sync = (() => {
         try { remote = await pull(meta); } catch (e) { if (!/thiếu một phần/.test(e.message)) throw e; console.warn(e); localHasMore = true; }
         if (remote) {
           const remoteSig = signature(remote); /* tính trước khi gộp */
-          applying = true;
-          try {
-            await S.importData(remote, "merge");
-            /* Máy mới chưa đặt tên → dùng cài đặt từ bản online (trừ giọng đọc, vì giọng khác nhau theo máy) */
-            if (!S.settings.name && remote.kv.settings && remote.kv.settings.name) {
-              const keep = S.settings.voice; Object.assign(S.settings, remote.kv.settings, {voice: keep}); S.save("settings"); JP.applyTheme();
-            }
-          } finally { applying = false; }
+          await take(remote);
           merged = true;
-          if (signature(S.parseImport(S.exportData())) !== remoteSig) localHasMore = true;
+          if (signature(S.parseImport(S.exportData())) !== remoteSig || S.gameAhead(JSON.parse(S.exportData()).kv.settings, remote.kv.settings)) localHasMore = true;
         }
       }
       if (dirty || !meta || localHasMore) await push(meta ? meta.rev : null);
@@ -217,7 +230,7 @@ JP.sync = (() => {
     if (otherOwner()) throw new Error("Máy này đang chờ bạn chọn cách xử lý khi đổi tài khoản.");
     busy = true; clearTimeout(timer); timer = null; set("syncing");
     try {
-      const snap = await fb.fs.getDoc(fb.fs.doc(fb.D, "users", user.uid)), meta = snap.exists() ? snap.data() : null;
+      const snap = await fb.fs.getDoc(ref(NEW.meta())), meta = snap.exists() ? snap.data() : null;
       if (meta) u.download("nhugnihon-ban-tren-mang-truoc-khi-ghi-de-" + u.dayKey() + ".json", JSON.stringify(await pull(meta)));
       await push(meta ? meta.rev : null);
       st.last = Date.now(); ls.set("jp-sync-last", String(st.last)); ls.set("jp-sync-owner", user.uid);
@@ -229,7 +242,7 @@ JP.sync = (() => {
   /* Tài khoản mà dữ liệu trên máy này đang thuộc về (bản cũ chưa ghi: suy ra từ lần đồng bộ trước) */
   function owner() {
     const o = ls.get("jp-sync-owner"); if (o) return o;
-    try { const ks = Object.keys(localStorage).filter(k => k.startsWith("jp-sync-rev-")); return ks.length === 1 ? ks[0].slice(12) : ""; } catch (e) { return ""; }
+    try { const ks = syncKeys(/^jp-sync-rev-/); return ks.length === 1 ? ks[0].slice(12) : ""; } catch (e) { return ""; }
   }
   const hasLocalData = () => S.events.length > 0 || Object.keys(S.srs).length > 0 || S.notes.length > 0;
   function otherOwner() { const o = owner(); return !!(user && o && o !== user.uid && hasLocalData()); }
@@ -239,10 +252,10 @@ JP.sync = (() => {
     try {
       /* Quên mọi mốc đã đồng bộ: dữ liệu máy này sắp đổi chủ, nên phải đọc lại bản online trước khi gửi,
          nếu không bản online (kể cả của tài khoản từng đăng nhập) có thể bị ghi đè. */
-      try { Object.keys(localStorage).filter(k => k.startsWith("jp-sync-rev-")).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+      try { syncKeys(/^jp-sync-(rev|old)-/).forEach(k => localStorage.removeItem(k)); } catch (e) {}
       if (choice === "download") {
         u.download("nhugnihon-truoc-khi-doi-tai-khoan-" + u.dayKey() + ".json", S.exportData());
-        const snap = await fb.fs.getDoc(fb.fs.doc(fb.D, "users", user.uid));
+        const snap = await fb.fs.getDoc(ref(NEW.meta()));
         const meta = snap.exists() ? snap.data() : null;
         const remote = meta ? await pull(meta) : {kv: {settings: S.settings, lessons: {}, favs: [], daily: {}, tests: [], placement: null}, srs: [], events: [], notes: []};
         applying = true;
@@ -258,7 +271,7 @@ JP.sync = (() => {
 
   /* Vẽ lại trang sau khi nhận dữ liệu từ máy khác (trừ khi đang làm bài) */
   function refreshView() {
-    if (u.$(".quiz, .flash", u.$("#view"))) return;
+    if (u.$(".quiz, .flash", u.$("#view")) || document.querySelector("iframe.w3d")) return; /* đang ở trong phố: đã nạp lại tại chỗ */
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
 

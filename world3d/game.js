@@ -17,6 +17,8 @@
   let saveT = 0; const save = now => { clearTimeout(saveT); const f = () => { S.setSetting("w3d", JSON.parse(JSON.stringify(st))); try { localStorage.setItem(OLD, JSON.stringify(Object.assign({}, old, {kind: st.av.kind, style: BACK[st.av.set] || "default", accessory: st.av.acc.length > 0, earned: S.trial() ? old.earned : st.earned, quality: st.quality}))); } catch (e) {} }; now ? f() : saveT = setTimeout(f, 600); };
   /* Đổi giữa chơi thử và học thật: lấy lại tiến độ trong phố từ bản đã lưu, giữ nguyên tùy chọn và chỗ đứng */
   const pull = () => { const w = JSON.parse(JSON.stringify(S.settings.w3d || {})), n = Object.assign(base(), w), own = k => !S.W3PREF.includes(k); Object.keys(st).filter(own).forEach(k => { delete st[k]; }); Object.keys(n).filter(own).forEach(k => { st[k] = n[k]; }); st.earned = Object.assign({}, old.earned, w.earned); };
+  /* Đồng bộ giữa các máy gọi khi đang ở trong phố (js/sync.js) */
+  window.W3Sync = {flush: () => save(1), reload: () => { pull(); idxC = null; try { hud(); } catch (e) {} }};
   const today = () => u.dayKey(), goal = () => Math.min(180, Math.max(1, Number(S.settings.minutes) || 30)), sec = d => S.dayTotal ? S.dayTotal(d) : 0;
   let courseIds = [], idxC = null, idxT = 0;
   const idx = () => { if (!idxC || Date.now() - idxT > 4000) { idxC = GC.skillIndex(); idxT = Date.now(); } return idxC; };

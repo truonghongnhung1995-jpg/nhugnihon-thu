@@ -140,7 +140,7 @@
       const head = `<div class="row between"><h2>Đồng bộ online</h2><span class="badge">Cần Internet</span></div>`;
       const last = s.last ? new Date(s.last).toLocaleString("vi-VN") : "chưa lần nào";
       let body;
-      if (s.state === "unconfigured") body = `<p class="small">Bản app này chưa bật đồng bộ online. Tiến độ chỉ lưu trên máy này.</p><p class="muted small">Người cài đặt app cần điền cấu hình Firebase vào <code>js/sync-config.js</code> (xem tệp HUONG-DAN-ONLINE.md).</p>`;
+      if (s.state === "unconfigured") body = `<p class="small">Bản này không có đồng bộ online, tiến độ chỉ lưu trên máy này. Muốn học trên nhiều máy, hãy dùng app ở địa chỉ github.io rồi đăng nhập Google.</p>`;
       else if (s.state === "offline" && !s.user) body = `<p class="small">Đang offline. Cần Internet để đăng nhập. Bạn vẫn học bình thường, tiến độ được lưu trên máy.</p>`;
       else if (s.state === "loading") body = `<p class="small muted">Đang kết nối…</p>`;
       else if (!s.user) body = `<p class="small">Đăng nhập bằng tài khoản Google để <b>tự lưu tiến độ online</b> và học tiếp trên bất kỳ máy nào (máy tính, điện thoại).</p>
@@ -229,7 +229,7 @@
           <p class="muted small">Gộp: giữ cả hai, phần nào mới hơn được ưu tiên. Thay thế: xóa dữ liệu hiện tại trên máy này và dùng dữ liệu trong tệp. Nên xuất bản sao lưu hiện tại trước khi thay thế.</p></div>`;
         const empty = S.isEmptyBackup(o);
         if (empty) box.insertAdjacentHTML("afterbegin", `<div class="callout warn"><b>Tệp này không có tiến độ nào</b><p>Nếu chọn “Thay thế toàn bộ”, tiến độ trên máy này sẽ bị xóa trống. Khi xác nhận, app tải trước một bản sao lưu của dữ liệu hiện tại.</p></div>`);
-        u.$("#impMerge", box).onclick = async () => { try { await S.backupBeforeImport(); await S.importData(o, "merge"); S.fillFrom(o); u.toast("Đã gộp dữ liệu. Có thể hoàn tác ở mục Sao lưu."); JP.views.profile(u.$("#view"), "data"); } catch (err) { u.toast("Không gộp được: " + err.message, 6000); } };
+        u.$("#impMerge", box).onclick = async () => { try { await S.backupBeforeImport(); await S.importData(o, "merge", "file"); u.toast("Đã gộp dữ liệu. Có thể hoàn tác ở mục Sao lưu."); JP.views.profile(u.$("#view"), "data"); } catch (err) { u.toast("Không gộp được: " + err.message, 6000); } };
         u.$("#impRep", box).onclick = async ev => {
           const b = ev.currentTarget; if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = empty ? "Xác nhận: xóa trống toàn bộ tiến độ" : "Xác nhận: xóa dữ liệu hiện tại và thay thế"; return; }
           if (empty) u.download("nhugnihon-truoc-khi-thay-" + u.dayKey() + ".json", S.exportData());

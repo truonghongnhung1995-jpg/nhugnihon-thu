@@ -251,6 +251,14 @@ JP.more = (() => {
   /* Gợi ý trong ngày đã gộp vào Kế hoạch hôm nay (js/coach.js); trang chủ chỉ thêm ô tra cứu */
   const searchRow = `<section class="adv"><a class="card sk-row" href="#search"><span class="sk-g jp">索</span><span class="sk-t"><b>Tra cứu</b><small class="muted">Từ, Kanji, ngữ pháp, Kana</small></span></a></section>`;
   JP.views.home = (root, ...rest) => { home(root, ...rest); { const w = S.settings.w3d, n = w && w.eps ? Object.keys(w.eps).length : 0, h = `<a class="card w3d-card" href="#world3d"><img src="world3d/map.webp" alt=""><span><b>Vào Sakura-machi</b><small class="muted">${n ? `Đã xong ${n}/10 tập truyện. ` : ""}Đi dạo 8 khu phố 3D và dùng tiếng Nhật với cư dân.</small></span></a>`, c = root.querySelector("#coach"); if (c) c.insertAdjacentHTML("beforebegin", h); else root.insertAdjacentHTML("beforeend", h); } const at = root.querySelector("#coach"); if (at) at.insertAdjacentHTML("afterend", searchRow); else root.insertAdjacentHTML("beforeend", searchRow); };
+  /* Chưa đăng nhập thì nhắc ở đầu trang chủ: học trên máy nào cũng tiếp được, đổi máy không mất */
+  const home2 = JP.views.home;
+  JP.views.home = (root, ...rest) => {
+    home2(root, ...rest); if (!JP.sync.configured()) return;
+    const box = document.createElement("div"); root.prepend(box);
+    const draw = st => { box.innerHTML = ["signed-out", "error"].includes(st.state) && !st.user ? `<section class="card row between wrap"><span style="flex:1 1 200px"><b>Giữ tiến độ học</b><br><small class="muted">${st.state === "error" ? u.esc(st.msg) : "Đăng nhập Google để tự lưu lên mạng và học tiếp trên máy khác."}</small></span><button class="btn primary">Đăng nhập Google</button></section>` : ""; const b = box.querySelector("button"); if (b) b.onclick = () => JP.sync.signIn(); };
+    const off = JP.sync.on(st => box.isConnected ? draw(st) : off()); draw(JP.sync.status);
+  };
   const profile = JP.views.profile;
   JP.views.profile = (root, tab) => {
     profile(root, tab);
