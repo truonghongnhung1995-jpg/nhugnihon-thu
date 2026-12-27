@@ -25,6 +25,8 @@ window.W3Rooms = (T, CH, K) => {
   /* Đặt một mẫu vào cảnh (dùng cho kệ ngoài phố và ảnh kiểm tra) */
   const item = (D, n, x, y, z, k = 1, ry = 0) => { const f = M[n]; if (!f) return false; const m0 = D.b.base, m = m0.clone().multiply(mx(x, y, z, 0, ry, 0, k, k, k)); D.b.base = D.glow.base = D.sg.base = m; f(prim(D)); D.b.base = D.glow.base = D.sg.base = m0; return true; };
   const one = L => { const D = begin({id: "room", seed: 7}); L.forEach(([n, x, y, z, k, ry]) => item(D, n, x, y, z, k, ry)); D.sp = [6, 11, 9]; return finish(D, "medium", 1); };
+  /* Như one() nhưng ghi lại từng khối ghép thành món, để khi ăn thì bớt từng miếng (show.js) */
+  const parts = n => { if (!M[n]) return null; const D = begin({id: "room", seed: 7}), b = D.b, add = b.add, L = []; b.add = (g, c, m) => { const a = b.i.length, q = add(g, c, m); L.push([a, b.i.length]); return q; }; item(D, n, 0, 0, 0, 1, 0); const o = finish(D, "medium", 1); return {group: o.group, mesh: o.group.children[0], R: L, dispose: o.dispose}; };
   /* ----- Mẫu đồ vật. Gốc ở đáy; b = hộp, c = trụ, s = cầu, g = phát sáng ----- */
   const M = {}, def = (names, f, big) => f && names.split(" ").forEach(n => M[n] = Object.assign((...a) => f(...a), {big: !!big}));
   const legs = (o, k, w, d, h, r = .03) => { for (const x of [-1, 1]) for (const z of [-1, 1]) o.c(k, x * w, h / 2, z * d, r, r, h, 8); };
@@ -137,7 +139,7 @@ window.W3Rooms = (T, CH, K) => {
   if (window.W3Items) W3Items(def); /* mẫu dựng kỹ, thay mẫu cũ cùng tên */
   /* phần 2, 3: chỉ thêm từ chưa có mẫu, không đè mẫu đã có */
   const more = (n, f, big) => { const L = n.split(" ").filter(x => x && !M[x]); if (f && L.length) def(L.join(" "), f, big); };
-  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more); if (window.W3Items4) W3Items4(more); if (window.W3Items5) W3Items5(more); if (window.W3Items6) W3Items6(more);
+  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more); if (window.W3Items4) W3Items4(more); if (window.W3Items5) W3Items5(more); if (window.W3Items6) W3Items6(more); if (window.W3Items7) W3Items7(more);
 
   /* ----- Khung cảnh theo loại nơi ----- */
   const KIND = {home: "kazoku apato kagu ocha hotel onsen kimono shodo kosodate", kitchen: "daidoko", bath: "ofuro", shop: "yubin yaoya panya sakana okashi niku super bunbogu honya kusuri miyage furuhon kampo obento", eat: "ramen resto", office: "kaisha ginko yotei kuko kippu jikoku yubinkyoku shinbun rekishi clinic karada", class: "kyoshitsu kaiwa toshokan ongaku", shrine: "jinja"}, kindOf = id => Object.keys(KIND).find(k => KIND[k].split(" ").includes(id)) || "shop";
@@ -192,5 +194,5 @@ window.W3Rooms = (T, CH, K) => {
     D.sp = [6, 11, 9]; return finish(D, q, 1);
   }
   const floors = p => Math.max(1, (p.lvs || [["N5", p.w]]).reduce((n, [, L]) => n + Math.ceil(L.length / PER), 0));
-  return {build, floors, item, one, big: n => !!(M[n] && M[n].big), names: () => Object.keys(M), PER, has: p => !!p && !!p.w && !OUT.has(p.id), model: r => !!M[r], count: Object.keys(M).length};
+  return {build, floors, item, one, parts, big: n => !!(M[n] && M[n].big), names: () => Object.keys(M), PER, has: p => !!p && !!p.w && !OUT.has(p.id), model: r => !!M[r], count: Object.keys(M).length};
 };
