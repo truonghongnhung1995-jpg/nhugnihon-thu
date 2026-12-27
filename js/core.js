@@ -1,7 +1,7 @@
 /* Lõi ứng dụng: không gian tên, tiện ích, mạng, giọng nói. Không phụ thuộc thư viện ngoài. */
 window.JP = window.JP || {};
 JP.data = JP.data || {};
-JP.VERSION = "3.2.1-n4.1.5";
+JP.VERSION = "3.2.2-n4.1.6";
 
 /* ---------- Tiện ích ---------- */
 JP.u = (() => {
@@ -146,7 +146,7 @@ JP.speech = (() => {
     el.className = native ? "native" : "machine"; el.hidden = false;
     el.querySelector("span").textContent = label;
     el.querySelector("button").onclick = () => speak(text, rate);
-    clearTimeout(chip.t); chip.t = setTimeout(() => { el.hidden = true; }, 6000);
+    clearTimeout(chip.t); chip.t = setTimeout(() => { el.hidden = true; }, 1000);
   }
   function stop() { if (current) { current.pause(); current = null; } if (synth) synth.cancel(); }
   function speak(text, rate) {
