@@ -4,22 +4,22 @@
   const W = window.W3D;
   W.PLACE = W.PLACE || {}; W.TALKS = W.TALKS || {};
   W.PLACE.N3 = `
-plaza.info: 祭り 祝日 賑わう 抽選 当選
-plaza.cam: 観光 記念 髪型 化粧
-plaza.hana: 紅葉 森林 流れる 波
-plaza.sora: 蒸し暑い 涼む 日差し 日焼け 湿る 快晴 梅雨 湿気
+plaza.info: 祭り 祝日 賑わう 抽選 当選 消防 非常食 飲み水 毛布 高台 川沿い 暖まる
+plaza.cam: 観光 記念 髪型 化粧 録画 登場 結末 作者
+plaza.hana: 紅葉 森林 流れる 波 親友 友情 仲直り 喧嘩 嘘 尊敬 口調 無視
+plaza.sora: 蒸し暑い 涼む 日差し 日焼け 湿る 快晴 梅雨 湿気 震度 余震 大雨 強風 にわか雨 注意報 積もる 乾燥
 maingoi.yubin: 招待状 年賀状 贈る お返し
-maingoi.kazoku: 親戚 双子 育児 お年玉 新年 大人しい
-maingoi.apato: 大家 間取り 敷金 礼金 隣人 日当たり 新築 不動産 引っ越し
-maingoi.kagu: 居間 天井 大掃除 削る 積む 重ねる
-maingoi.daidoko: 自炊 食欲 空腹
+maingoi.kazoku: 親戚 双子 育児 お年玉 新年 大人しい 人見知り 真面目 わがまま 陽気 気まずい 照れくさい 頼る 付き合う 言い返す
+maingoi.apato: 大家 間取り 敷金 礼金 隣人 日当たり 新築 不動産 引っ越し 段ボール 不用品 収納 設置 解約 模様替え ほこり 拭き掃除
+maingoi.kagu: 居間 天井 大掃除 削る 積む 重ねる 家電 照明 重たい 持ち上げる 取り付ける 詰める 敷く
+maingoi.daidoko: 自炊 食欲 空腹 小麦粉 酢 調味料 食器 箸 炊飯器 洗剤 冷凍 味見
 maingoi.ofuro: 粗大ごみ 分別 乾かす 干す 濡れる 流す
-huongvi.resto: 宴会 忘年会 披露宴
+huongvi.resto: 宴会 忘年会 披露宴 手料理 好き嫌い 濃い 煮る 焦げる 冷める 注ぐ
 ga.jikoku: 駅前 徒歩 横切る
 ga.kuko: 両替 通訳 訳す
 doiden.kimono: 縫う 編む 針 布 畳む 縮む 伸びる 緩い きつい 派手 地味 流行る
 doiden.jinja: 初詣 飾り
-doiden.matsuri: 相撲 遊園地 水族館 前売り
+doiden.matsuri: 相撲 遊園地 水族館 前売り 入場料 満席 指定席 自由席
 thaoduoc.karada: 肩 筋肉 骨 血液型 曲げる 老人 若者
 thaoduoc.undo: 登山 釣り 決勝 勝利 逆転
 thapchu.toshokan: 詩 感想 囲碁 将棋
@@ -41,7 +41,7 @@ huongvi.panya: 重さ 数 数える 合計
 huongvi.sakana: 凍る 溺れる
 huongvi.okashi: 幸せ 憧れる 夢中 満足
 huongvi.niku: 割引 価格 約 余る
-huongvi.super: 商品 製品 包装 配達 返品 交換 不良品 保証 偽物 本物
+huongvi.super: 商品 製品 包装 配達 返品 交換 不良品 保証 偽物 本物 賞味期限 半額
 huongvi.resto: 担当 態度 失礼 流行 魅力 個性
 ga.kippu: 料金 運賃 往復 片道 改札口 終電 乗客 混む 追い越す
 ga.jikoku: 時刻表 到着 慌てる 追いつく 渋滞 車内 座席
@@ -50,13 +50,13 @@ ga.kuko: 警報 停電 津波 洪水 避難 避難所 被害 助ける 助かる
 ga.hotel: 眺める 余裕 例外 知らん顔
 ga.yubinkyoku: 伝言 確認 状況
 ga.obento: 忘れ物 気づく 偶然
-congso.kaisha: 通勤 給料 上司 部下 同僚 残業 出張 営業 企業 取引 打ち合わせ 担当者 名札 訪問 検討 資料 書類 配る 提出 責任 役割 辞める
+congso.kaisha: 通勤 給料 上司 部下 同僚 残業 出張 営業 企業 取引 打ち合わせ 担当者 名札 訪問 検討 資料 書類 配る 提出 責任 役割 辞める 勤務 出勤 夜勤 欠勤 転勤 転職 時給 休憩 交代
 congso.bunbogu: 貼る 長さ 高さ 破る 破れる 押さえる 印刷
 congso.ginko: 貯金 借金 収入 支払う 費用 予算 節約 無駄 増やす 減らす 減る 景気 税金
 congso.honya: 作家 作品 物語 主人公 場面 出版 題名 内容 批評 描く 想像力 想像 表現
 congso.kyoshitsu: 目標 努力 合格 不合格 集中 答案 記録 結果 実力 才能 計算 平均 仮定 割る 例 退屈 怠ける
 congso.kaiwa: 携帯電話 留守番電話 断る 誘う 慰める 励ます 言い訳 誤解 感謝 後悔 面倒
-congso.yotei: 期限 決心 決定 選択 不足 人数 制限 面接 履歴書 応募 就職 職業 資格 長所 短所 欠点 能力 得意 苦手 苦労
+congso.yotei: 期限 決心 決定 選択 不足 人数 制限 面接 履歴書 応募 就職 職業 資格 長所 短所 欠点 能力 得意 苦手 苦労 企画 引き継ぎ 名簿 人手 納品 給与 受け持つ こなす
 thaoduoc.kusuri: 効く めまい 吐く 疲れ
 thaoduoc.karada: 体重 身長 栄養 睡眠
 thaoduoc.clinic: 症状 診察 検査 手術 患者 保険 予防 気絶
@@ -71,7 +71,8 @@ thapchu.rekishi: 変化 都会 土地 農業 畑 田んぼ 収穫 豊か 貧し�
 doiden.jinja: 願う 願い 叶う 理想 現実 可能性 期待 完全
 doiden.matsuri: 伝統 行事 舞台 演技 演奏 俳優 芸術
 doiden.miyage: 機械 電池 操作 画面 動作 修理
-`;
+maingoi.kinjo: 回覧板 工夫 断水 見回り
+doiden.ongaku: 歌手 歌詞 曲 開演 出演 録音 迫力 盛り上がる`;
   W.TALKS.N3 = {
     "plaza.info": `おまつりの ボランティアに さんか して みませんか。|Bạn thử tham gia tình nguyện cho lễ hội không?
 はい、 いちど やって みたかったんです。|Vâng, mình muốn thử từ lâu rồi.|では、 こんげつまつまでに もうしこんで ください。|Vậy đăng ký trước cuối tháng này nhé.

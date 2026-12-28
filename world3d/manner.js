@@ -1,5 +1,5 @@
 /* Nói cho phải: cùng một ý, ba cách nói. Chọn xong thì người đối diện phản ứng thật (vui, sững lại, quay đi) và app nói vì sao.
-   Mỗi cấp 4 tình huống. Câu do Claude soạn, CHƯA có người bản ngữ rà. Không tính điểm, không ghi vào tiến độ. */
+   N5, N4 mỗi cấp 4 tình huống; N3, N2, N1 mỗi cấp 6. Câu do Claude soạn, CHƯA có người bản ngữ rà. Không tính điểm, không ghi vào tiến độ. */
 (() => {
   const W = window.W3D, PI = Math.PI;
   /* cảnh ~ người nói ~ bối cảnh; dòng 2: câu của họ; các dòng sau: + hoặc - | câu của bạn | nghĩa | họ đáp | nghĩa | vì sao */
@@ -72,7 +72,19 @@ office ~ Khách gọi tới ~ Bạn nghe điện thoại nhưng không rõ tên 
 さくらしょうじの たなかと もうします。|Tôi là Tanaka của công ty Sakura.
 +|おそれいりますが、 もういちど おなまえを うかがえますか。|Xin lỗi, cho phép tôi hỏi lại tên được không ạ?|はい、 たなかです。|Vâng, tôi là Tanaka.|おそれいりますが là câu đệm chuẩn trên điện thoại công việc.
 -|え、 だれですか。|Ơ, ai đấy?|…たなか、 ですが。|…Tanaka, thưa anh chị.|だれ với khách là thất lễ. Nói どちらさま nếu cần hỏi là ai.
--|なまえ、 もういちど いって。|Tên, nói lại đi.|…はあ。|…Ờ.|Thể て trống không chỉ dùng với bạn bè, người nhà.`, N2: `
+-|なまえ、 もういちど いって。|Tên, nói lại đi.|…はあ。|…Ờ.|Thể て trống không chỉ dùng với bạn bè, người nhà.
+
+shop ~ Nhân viên ~ Bạn mua áo hôm qua, về nhà thấy có vết bẩn.
+いらっしゃいませ。 どう なさいましたか。|Xin chào quý khách. Có chuyện gì ạ?
++|きのう かったんですが、 よごれが あって…。 こうかんして いただけますか。|Tôi mua hôm qua nhưng có vết bẩn… Đổi giúp tôi được không ạ?|もうしわけ ございません。 すぐに こうかんします。|Thành thật xin lỗi. Chúng tôi đổi ngay ạ.|Kể sự việc trước, bỏ lửng ở あって…, rồi mới nhờ. Người ta xin lỗi ngay mà không bị dồn.
+-|よごれた ふくを うらないで ください。|Đừng bán đồ bẩn.|…しつれいしました。|…Xin thất lễ.|Trách người bán trước khi nói mình cần gì. Đúng lý nhưng nặng.
+-|かねを かえせ。|Trả tiền đây.|…しょうしょう おまちください。|…Xin chờ một chút.|かえせ là mệnh lệnh cộc cằn. Nói へんきんして いただけますか nếu muốn lấy lại tiền.
+
+home ~ Bạn cùng phòng ~ Bạn cùng phòng hay để bát đĩa bẩn trong bồn.
+ただいま。 あー、 つかれた。|Mình về rồi. Ôi, mệt quá.
++|おかえり。 わるいけど、 おさらだけ あらって おいて くれると たすかる。|Về rồi à. Phiền bạn chút, bạn rửa giúp chỗ bát đĩa thì mình đỡ lắm.|あ、 ごめん。 すぐ やるね。|À, xin lỗi. Mình làm ngay.|わるいけど mở đầu nhẹ, 〜と たすかる nói điều mình mong thay vì chê họ.
+-|いつも きたないよね。|Lúc nào cũng bẩn nhỉ.|…え、 なに、 きゅうに。|…Ơ, gì vậy, tự dưng.|いつも biến một việc thành tính nết. Người nghe sẽ cãi thay vì rửa.
+-|おさら、 あらえよ。|Rửa bát đi.|…わかったよ。|…Biết rồi.|あらえ là thể mệnh lệnh. Chỉ dùng khi đùa với bạn rất thân.`, N2: `
 office ~ Khách hàng ~ Khách gọi vì nhận nhầm hàng.
 ちゅうもんした ものと ちがうんですけど。|Hàng này khác với hàng tôi đặt.
 +|たいへん もうしわけ ございません。 すぐに おとりかえいたします。|Thành thật xin lỗi. Chúng tôi sẽ đổi ngay ạ.|じゃあ、 おねがいします。|Vậy nhờ anh chị.|Xin lỗi về sự bất tiện trước, rồi nói ngay việc sẽ làm.
@@ -95,7 +107,19 @@ office ~ Trưởng phòng ~ Trưởng phòng vừa thuyết trình xong và hỏ
 さっきの はっぴょう、 どうでしたか。|Bài thuyết trình vừa rồi thế nào?
 +|とても べんきょうに なりました。|Tôi học được rất nhiều ạ.|それは よかったです。|Thế thì tốt quá.|Với cấp trên, nói điều mình nhận được thay vì chấm điểm họ.
 -|ぶちょう、 おじょうずですね。|Trưởng phòng giỏi ghê.|…まあ、 ありがとう。|…Ờ, cảm ơn.|Khen じょうず là đánh giá, thường từ trên xuống. Với sếp nghe ngược vai.
--|ごくろうさまでした。|Vất vả cho anh rồi.|…ああ、 どうも。|…À, cảm ơn.|ごくろうさま là lời cấp trên nói với cấp dưới. Nói おつかれさまでした.`, N1: `
+-|ごくろうさまでした。|Vất vả cho anh rồi.|…ああ、 どうも。|…À, cảm ơn.|ごくろうさま là lời cấp trên nói với cấp dưới. Nói おつかれさまでした.
+
+office ~ Đồng nghiệp ~ Đồng nghiệp nộp tài liệu trễ, làm chậm phần việc của bạn.
+すみません、 しりょう、 まだ できて いなくて。|Xin lỗi, tài liệu tôi vẫn chưa làm xong.
++|おつかれさまです。 なにか てつだえる ことは ありますか。 ごごには ほしいのですが。|Vất vả rồi. Tôi giúp được gì không? Buổi chiều thì tôi cần có.|たすかります。 さんじまでには だします。|Đỡ quá. Ba giờ tôi sẽ nộp.|Hỏi giúp trước rồi nêu hạn cụ thể. Vừa giữ quan hệ vừa giữ tiến độ.
+-|また ですか。|Lại nữa à?|…すみません。|…Xin lỗi.|また nhắc lại lỗi cũ. Người nghe chỉ thấy bị mỉa.
+-|ひとの めいわくを かんがえて ください。|Hãy nghĩ đến phiền phức của người khác.|…そこまで いわなくても。|…Đâu cần nói đến mức đó.|めいわく nói thẳng mặt là lời buộc tội nặng ở chỗ làm.
+
+shop ~ Khách ngồi bàn bên ~ Trong quán yên tĩnh, người bàn bên gọi điện rất to.
+もしもし? うん、 いま カフェ。|A lô? Ừ, đang ở quán cà phê.
++|おそれいりますが、 もう すこし こえを おとして いただけると ありがたいのですが。|Xin lỗi, bạn nói nhỏ hơn một chút thì tôi biết ơn lắm.|あ、 しつれいしました。|A, tôi thất lễ quá.|〜て いただけると ありがたい biến lời nhắc thành lời nhờ. のですが để ngỏ.
+-|でんわは そとで おねがいします。|Gọi điện thì xin ra ngoài.|…はあ。|…Ờ.|Có おねがいします nhưng là giọng nhân viên nhắc khách. Khách với khách nghe chướng.
+-|うるさくて ほんが よめません。|Ồn quá tôi không đọc sách được.|…すみませんね。|…Xin lỗi nhé.|Nói cảm giác khó chịu của mình trước. Người kia dễ tự ái.`, N1: `
 home ~ Khách của gia đình ~ Trong bữa tiệc, người mới gặp hỏi chuyện riêng của bạn.
 ごけっこんは まだなんですか。|Bạn vẫn chưa kết hôn à?
 +|ごそうぞうに おまかせします。|Tôi để tùy bạn tưởng tượng ạ.|これは しつれいしました。|Tôi thất lễ rồi.|Cười và né bằng câu có sẵn. Người hỏi tự hiểu là không nên hỏi tiếp.
@@ -118,7 +142,19 @@ home ~ Người nhà ~ Bạn tới lễ tang người thân của đồng nghi�
 ほんじつは おこし いただき、 ありがとう ございます。|Hôm nay cảm ơn bạn đã tới.
 +|この たびは ごしゅうしょうさまで ございます。|Tôi xin chia buồn cùng gia đình.|ごていねいに おそれいります。|Cảm ơn bạn đã chu đáo.|Câu chia buồn chuẩn. Nói nhỏ, ngắn, không hỏi thêm về nguyên nhân.
 -|はやく げんきを だして ください。|Mau vui lên nhé.|…はい。|…Vâng.|Có ý tốt, nhưng はやく như giục người ta hết buồn.
--|たびたび たいへんですね。|Liên tục vất vả nhỉ.|…。|…|たびたび, かさねがさね là từ kiêng ở đám tang vì gợi chuyện buồn lặp lại.`};
+-|たびたび たいへんですね。|Liên tục vất vả nhỉ.|…。|…|たびたび, かさねがさね là từ kiêng ở đám tang vì gợi chuyện buồn lặp lại.
+
+office ~ Khách hàng lớn ~ Khách đòi giảm giá quá mức có thể.
+もう すこし べんきょうして いただけませんかね。|Bên bạn bớt thêm chút nữa được không?
++|ごようぼうは じゅうぶん りかいして おりますが、 これが せいいっぱいの かかくで ございます。|Chúng tôi rất hiểu yêu cầu của quý khách, nhưng đây là mức giá cố gắng nhất rồi ạ.|そうですか。 では、 その かかくで おねがいします。|Vậy à. Thế thì theo giá đó.|Công nhận yêu cầu rồi mới nêu giới hạn. べんきょうする ở đây là "bớt giá".
+-|これいじょうは むりです。|Hơn nữa thì không thể.|…そうですか。 ほかも あたって みます。|…Vậy à. Tôi sẽ hỏi chỗ khác.|むり với khách là đóng cửa. Dùng いたしかねます nếu phải từ chối.
+-|うちも あかじなんですよ。|Bên tôi cũng lỗ đây.|…それは そちらの ごじじょうでしょう。|…Đó là chuyện của bên bạn chứ.|Đem khó khăn nội bộ ra than với khách không làm họ thông cảm.
+
+office ~ Cấp dưới ~ Người của bạn vừa mắc lỗi lớn và tự báo với bạn.
+わたしの かくにんぶそくで、 ちがう しなものを おくって しまいました。|Do tôi kiểm tra thiếu sót nên đã giao nhầm hàng.
++|すぐに しらせて くれて ありがとう。 まず たいおうを いっしょに かんがえましょう。|Cảm ơn bạn đã báo ngay. Trước hết cùng nghĩ cách xử lý.|…はい。 ありがとうございます。|…Vâng. Tôi cảm ơn ạ.|Ghi nhận việc báo sớm rồi nói bước tiếp theo. Lần sau họ vẫn dám báo.
+-|なんで そんな ことに なるんですか。|Sao lại ra nông nỗi đó?|…もうしわけ ありません。|…Tôi xin lỗi.|なんで… んですか nghe như tra hỏi. Người ta chỉ biết xin lỗi, không nói thêm nguyên nhân.
+-|もう あなたには まかせられません。|Không thể giao cho bạn được nữa.|…。|…|Phán xét con người ngay lúc nóng. Việc xử lý lỗi bị bỏ quên.`};
   const LV = {}; for (const k in RAW) LV[k] = RAW[k].trim().split("\n\n").map(b => { const L = b.split("\n").map(x => x.trim()), [set, who, ctx] = L[0].split(" ~ "), q = L[1].split("|"); return {set, who, ctx, ja: q[0], vi: q[1], o: L.slice(2).map(x => { const a = x.split("|"); return {ok: a[0] === "+", ja: a[1], vi: a[2], rj: a[3], rv: a[4], why: a[5]}; })}; });
   W.MANNER = LV; W.mannerTexts = () => ["いいかたを くらべる。"].concat(Object.values(LV).flat().flatMap(m => [m.ja, ...m.o.flatMap(x => [x.ja, x.rj])])).filter(t => /[ぁ-んァ-ヶ]/.test(t));
   /* phông nền gọn cho từng nơi */
