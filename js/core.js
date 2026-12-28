@@ -1,7 +1,7 @@
 /* Lõi ứng dụng: không gian tên, tiện ích, mạng, giọng nói. Không phụ thuộc thư viện ngoài. */
 window.JP = window.JP || {};
 JP.data = JP.data || {};
-JP.VERSION = "4.0.0";
+JP.VERSION = "4.1.0";
 
 /* ---------- Tiện ích ---------- */
 JP.u = (() => {
@@ -96,7 +96,7 @@ JP.speech = (() => {
   const packs = new Map(), urls = new Map(), VI = () => JP.data.voice || null;
   const packed = text => { const v = VI(); if (!v) return null; let k = audioKey(text); if (v.alias[k]) k = v.alias[k]; return Object.prototype.hasOwnProperty.call(v.at, k) ? v.at[k] : null; };
   /* giọng nam (V.m) cho lời của nhân vật nam; câu chưa có giọng nam thì dùng giọng chung */
-  const packedM = text => { const v = VI(); if (!v || !v.m) return packed(text); let k = audioKey(text); if (v.alias[k]) k = v.alias[k]; return Object.prototype.hasOwnProperty.call(v.m, k) ? v.m[k] : packed(text); };
+  const packedM = (text, who) => { const v = VI(); if (!v || !v.m) return packed(text); let k = audioKey(text); if (v.alias[k]) k = v.alias[k]; /* giọng riêng của nhân vật chính (V.c), rồi mới tới giọng nam chung */ if (typeof who === "string") { const c = v.c && v.c[who]; if (c && c[k]) return c[k]; if (!/^(m\d?|kenta|daigo|gen)$/.test(who)) return packed(text); } return Object.prototype.hasOwnProperty.call(v.m, k) ? v.m[k] : packed(text); };
   const GAP = "ー休ー";
   /* cả đoạn hội thoại: người thứ nhất giọng nữ, người thứ hai giọng nam, nghỉ một nhịp giữa hai lượt */
   const turns = lines => { const who = [...new Set(lines.map(l => l[0]))], gap = VI() && VI().at[GAP], out = []; for (const l of lines) { const at = who.indexOf(l[0]) % 2 ? packedM(l[1]) : packed(l[1]); if (!at) return null; if (out.length && gap) out.push(gap); out.push(at); } return out.length ? out : null; };
@@ -167,7 +167,7 @@ JP.speech = (() => {
         return true;
       } catch (e) { /* rơi xuống giọng máy */ }
     }
-    const at = (male ? packedM(text) : packed(text)) || pieces(text); if (at) return playPacked(at, text, rate);
+    const at = (male ? packedM(text, male) : packed(text)) || pieces(text); if (at) return playPacked(at, text, rate);
     return tts(text, rate);
   }
   function tts(text, rate, why) {
