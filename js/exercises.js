@@ -66,7 +66,8 @@ JP.gen = (() => {
       explain: v => v === w.vi ? `${w.reading} = ${w.vi}.` : `${w.reading} nghĩa là "${w.vi}". "${v}" là nghĩa của ${(C.vocabList.find(x => x.vi === v) || {}).reading || "từ khác"}.`};
   }
   function wordFromVi(w) {
-    const other = x => !sameMeaning(x, w) && x.reading !== w.reading; /* không đưa từ cùng nghĩa vào làm đáp án sai */
+    const alike = new Set(C.vocabList.filter(v => sameMeaning(v, w)).map(v => v.reading)); /* chữ kana trùng âm với một từ cùng nghĩa cũng coi là đúng, vd きく = 聞く và 効く */
+    const other = x => !sameMeaning(x, w) && !alike.has(x.reading) && x.reading !== w.reading; /* không đưa từ cùng nghĩa vào làm đáp án sai */
     const ds = distinct(wordsOfScript(w).filter(other), C.vocabList.filter(other), 3, x => x.reading, w);
     return {kind: "mc", skill: "vocab", itemId: w.id, ask: "Chọn từ tiếng Nhật có nghĩa:", bigVi: w.vi, say: w.reading, sayAfter: true,
       opts: u.shuffle([w, ...ds]).map(x => ({val: x.reading, label: x.reading, jp: true})), answer: w.reading,

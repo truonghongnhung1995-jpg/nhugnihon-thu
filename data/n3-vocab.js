@@ -617,7 +617,7 @@ n3-579|欠勤|けっきん|kekkin|nghỉ làm (vắng)|Danh từ|N3|{熱:ねつ}
 n3-580|転勤|てんきん|tenkin|chuyển nơi công tác|Danh từ|N3|{父:ちち}は {大阪:おおさか}へ {転勤:てんきん}します。|chichi wa oosaka e tenkin shimasu.|Bố tôi chuyển công tác tới Osaka.|Thêm します thành động từ.|
 n3-581|転職|てんしょく|tenshoku|đổi việc|Danh từ|N3|{来年:らいねん} {転職:てんしょく}する つもりです。|rainen tenshoku suru tsumori desu.|Tôi định sang năm đổi việc.|Từ của bài “Chính vì, đương nhiên thôi, ngay cả tôi cũng”.|
 n3-582|時給|じきゅう|jikyuu|lương giờ|Danh từ|N3|この {店:みせ}の {時給:じきゅう}は {千二百円:せんにひゃくえん}です。|kono mise no jikyuu wa sennihyakuen desu.|Lương giờ của quán này là 1.200 yên.|Từ của bài “Chính vì, đương nhiên thôi, ngay cả tôi cũng”.|
-n3-583|休憩|きゅうけい|kyuukei|nghỉ giải lao|Danh từ|N3|{十分:じゅうふん}だけ {休憩:きゅうけい}しましょう。|juufun dake kyuukei shimashou.|Nghỉ giải lao mười phút thôi nhé.|Thêm します thành động từ.|
+n3-583|休憩|きゅうけい|kyuukei|nghỉ giải lao|Danh từ|N3|{十分:じゅっぷん}だけ {休憩:きゅうけい}しましょう。|juppundake kyuukei shimashou.|Nghỉ giải lao mười phút thôi nhé.|Thêm します thành động từ.|
 n3-584|交代|こうたい|koutai|đổi ca, thay phiên|Danh từ|N3|{二人:ふたり}で {運転:うんてん}を {交代:こうたい}しました。|futari de unten o koutai shimashita.|Hai người thay nhau lái xe.|Thêm します thành động từ.|
 n3-585|企画|きかく|kikaku|kế hoạch, dự án|Danh từ|N3|{新:あたら}しい {企画:きかく}を {考:かんが}えて います。|atarashii kikaku o kangaete imasu.|Tôi đang nghĩ một kế hoạch mới.|Từ của bài “Chính vì, đương nhiên thôi, ngay cả tôi cũng”.|
 n3-586|引き継ぎ|ひきつぎ|hikitsugi|bàn giao|Danh từ|N3|{辞:や}める {前:まえ}に {引:ひ}き{継:つ}ぎを します。|yameru mae ni hikitsugi o shimasu.|Trước khi nghỉ việc tôi bàn giao.|Thêm します thành động từ.|

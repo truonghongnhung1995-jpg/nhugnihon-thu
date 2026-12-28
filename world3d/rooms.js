@@ -139,7 +139,7 @@ window.W3Rooms = (T, CH, K) => {
   if (window.W3Items) W3Items(def); /* mẫu dựng kỹ, thay mẫu cũ cùng tên */
   /* phần 2, 3: chỉ thêm từ chưa có mẫu, không đè mẫu đã có */
   const more = (n, f, big) => { const L = n.split(" ").filter(x => x && !M[x]); if (f && L.length) def(L.join(" "), f, big); };
-  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more); if (window.W3Items4) W3Items4(more); if (window.W3Items5) W3Items5(more); if (window.W3Items6) W3Items6(more); if (window.W3Items7) W3Items7(more);
+  if (window.W3Items2) W3Items2(more); if (window.W3Items3) W3Items3(more); if (window.W3Items4) W3Items4(more); if (window.W3Items5) W3Items5(more); if (window.W3Items6) W3Items6(more); if (window.W3Items7) W3Items7(more); if (window.W3Items8) W3Items8(more);
 
   /* ----- Khung cảnh theo loại nơi ----- */
   const KIND = {home: "kazoku apato kagu ocha hotel onsen kimono shodo kosodate", kitchen: "daidoko", bath: "ofuro", shop: "yubin yaoya panya sakana okashi niku super bunbogu honya kusuri miyage furuhon kampo obento", eat: "ramen resto", office: "kaisha ginko yotei kuko kippu jikoku yubinkyoku shinbun rekishi clinic karada", class: "kyoshitsu kaiwa toshokan ongaku", shrine: "jinja"}, kindOf = id => Object.keys(KIND).find(k => KIND[k].split(" ").includes(id)) || "shop";

@@ -10,7 +10,7 @@ plaza.hana: 紅葉 森林 流れる 波 親友 友情 仲直り 喧嘩 嘘 尊�
 plaza.sora: 蒸し暑い 涼む 日差し 日焼け 湿る 快晴 梅雨 湿気 震度 余震 大雨 強風 にわか雨 注意報 積もる 乾燥
 maingoi.yubin: 招待状 年賀状 贈る お返し
 maingoi.kazoku: 親戚 双子 育児 お年玉 新年 大人しい 人見知り 真面目 わがまま 陽気 気まずい 照れくさい 頼る 付き合う 言い返す
-maingoi.apato: 大家 間取り 敷金 礼金 隣人 日当たり 新築 不動産 引っ越し 段ボール 不用品 収納 設置 解約 模様替え ほこり 拭き掃除
+maingoi.apato: 大家 間取り 敷金 礼金 隣人 日当たり 新築 不動産 引っ越し 段ボール 不用品 収納 設置 解約 模様替え ほこり 拭き掃除 回覧板 工夫 断水 見回り
 maingoi.kagu: 居間 天井 大掃除 削る 積む 重ねる 家電 照明 重たい 持ち上げる 取り付ける 詰める 敷く
 maingoi.daidoko: 自炊 食欲 空腹 小麦粉 酢 調味料 食器 箸 炊飯器 洗剤 冷凍 味見
 maingoi.ofuro: 粗大ごみ 分別 乾かす 干す 濡れる 流す
@@ -71,7 +71,6 @@ thapchu.rekishi: 変化 都会 土地 農業 畑 田んぼ 収穫 豊か 貧し�
 doiden.jinja: 願う 願い 叶う 理想 現実 可能性 期待 完全
 doiden.matsuri: 伝統 行事 舞台 演技 演奏 俳優 芸術
 doiden.miyage: 機械 電池 操作 画面 動作 修理
-maingoi.kinjo: 回覧板 工夫 断水 見回り
 doiden.ongaku: 歌手 歌詞 曲 開演 出演 録音 迫力 盛り上がる`;
   W.TALKS.N3 = {
     "plaza.info": `おまつりの ボランティアに さんか して みませんか。|Bạn thử tham gia tình nguyện cho lễ hội không?
