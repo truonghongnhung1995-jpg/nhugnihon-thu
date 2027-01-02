@@ -227,7 +227,7 @@ window.W3Chars = T => {
     if (A.includes("bag") && kind !== "hood") { box(B.hips, "#ef9fb0", -.2, .0, .05, .06, .15, .19, [0, .15, 0], .025); box(B.hips, "#d97f94", -.235, .035, .05, .02, .08, .19, [0, .15, 0], .008); ball(B.hips, "#f0d070", -.248, .0, .05, .012, .018, .018, [0, 0, 0], 8); box(B.chest, "#d97f94", .0, .15, f ? .165 : .18, .026, .5, .014, [0, 0, -.68]); }
     if (A.includes("bell")) { ball(B.hips, "#eac04e", .13, -.06, .155, .034, .034, .034); cyl(B.hips, "#8f79d6", .13, .0, .15, .008, .008, .1, [0, 0, 0], 1, 6); cyl(B.hips, "#8f79d6", .16, -.09, .15, .016, .022, .08, [0, 0, 0], 1, 8); }
     if (A.includes("pin")) sakura(B.chest, -.085, .27, .165, .034, "#f2c14e", -.3);
-    if (A.includes("umbrella")) { const g = B.foreR; cyl(g, "#8f79d6", 0, .32, .06, .009, .009, 1.2, [0, 0, 0], 1, 8); lathe(g, v => Math.sin(Math.atan2(v.x, v.z - .06) * 4) > 0 ? "#a78fe0" : "#c3b0ec", [[.5, .7], [.42, .84], [.24, .94], [.01, .98]], 1, 0, Math.PI * 2, mx(0, 0, .06), 32); }
+    if (A.includes("umbrella")) { const g = B.foreR; cyl(g, "#8f79d6", 0, .4, .06, .009, .009, 1.36, [0, 0, 0], 1, 8); lathe(g, v => Math.sin(Math.atan2(v.x, v.z - .06) * 4) > 0 ? "#a78fe0" : "#c3b0ec", [[.5, .7], [.42, .84], [.24, .94], [.01, .98]], 1, 0, Math.PI * 2, mx(0, .16, .06), 32); }
     for (const n in J) if (B[n].p.length) { const m = B[n].mesh(mat); if (n === "head") m.receiveShadow = false; J[n].add(m); }
     if (A.includes("umbrella")) root.userData.hold = true;
     root.scale.setScalar(o.h || 1); root.userData.J = J; root.userData.stride = stride; root.userData.face = head.children.find(m => m.material.map); root.userData.kind = "human"; root.userData.male = o.body === "m"; root.userData.top = 1.95 * (o.h || 1);
@@ -280,7 +280,7 @@ window.W3Chars = T => {
       J.armL.rotation.set(s * .62 * w, 0, .13 + br * .01); J.armR.rotation.set(-s * .62 * w, 0, -.13 - br * .01); J.foreL.rotation.set(-.18 - .35 * w - .95 * rn, 0, 0); J.foreR.rotation.set(-.18 - .35 * w - .95 * rn, 0, 0);
       if (d.hold) { J.armR.rotation.set(-.5, 0, -.12); J.foreR.rotation.set(.5, 0, .12); }
       if (k > 0 && A === "wave") { J.armL.rotation.set(0, 0, .13 + 2.35 * k); J.foreL.rotation.set(-.1, 0, k * (.35 + Math.sin(t * 9) * .35)); }
-      if (k > 0 && A === "cheer") for (const [q, m] of [["L", 1], ["R", -1]]) { J["arm" + q].rotation.set(0, 0, m * (.13 + 2.2 * k)); J["fore" + q].rotation.set(-.3 * k, 0, m * .3 * k); }
+      if (k > 0 && A === "cheer") for (const [q, m] of d.hold ? [["L", 1]] : [["L", 1], ["R", -1]]) { J["arm" + q].rotation.set(0, 0, m * (.13 + 2.2 * k)); J["fore" + q].rotation.set(-.3 * k, 0, m * .3 * k); }
       if (k > 0 && A === "talk") { J.foreL.rotation.x = -.18 - k * (.95 + Math.sin(t * 4) * .2); J.armL.rotation.x = -.15 * k; }
     }
     const m = d.face && d.face.material.map; if (m) m.offset.x = A === "cheer" && k > .3 ? 2 / 3 : ((t + (d.off || 0)) % 4.3) < .13 ? 1 / 3 : 0;
